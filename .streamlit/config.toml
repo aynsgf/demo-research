@@ -1,17 +1,45 @@
+# LUMEN dashboard configuration.
 # No telemetry: the dashboard must not send data anywhere.
 [browser]
 gatherUsageStats = false
 
 [server]
 headless = true
+# Serves ./static (self-hosted fonts, SIL OFL) at app/static/. No font CDN.
+enableStaticServing = true
 
 [client]
 toolbarMode = "minimal"
 
 [theme]
 base = "dark"
-primaryColor = "#38BDF8"
-backgroundColor = "#0B1120"
-secondaryBackgroundColor = "#111827"
+primaryColor = "#F472B6"
+backgroundColor = "#07070B"
+secondaryBackgroundColor = "#13101A"
 textColor = "#F9FAFB"
-font = "sans serif"
+font = "Plus Jakarta Sans, sans-serif"
+headingFont = "Playfair Display, serif"
+codeFont = "JetBrains Mono, monospace"
+borderColor = "#24202C"
+baseRadius = "large"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Playfair Display"
+url = "app/static/fonts/playfair-display-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
+weight = 400
+
+[theme.sidebar]
+backgroundColor = "#0A0A0F"
+secondaryBackgroundColor = "#13101A"

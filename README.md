@@ -124,7 +124,7 @@ Raw SEC downloads live in the Actions cache (`cache/` is not committed: about
 1 GB for 50 companies), so `check.py` can be re-run in Actions or locally
 after `fetch.py`, but not straight from a fresh clone.
 
-## Dashboard (app.py)
+## Dashboard (app.py) — "LUMEN"
 
 ```bash
 pip install -r requirements.txt     # dashboard only; the pipeline needs nothing
@@ -139,6 +139,13 @@ risk-factor diffs (new / reworded with word-level highlighting / removed),
 and review.md as a session-only checklist. It makes no network requests;
 Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
 the canary test enforces both.
+
+The LUMEN fonts (Playfair Display, Instrument Serif, Plus Jakarta Sans,
+JetBrains Mono) are self-hosted from `static/fonts/` (copied from the
+@fontsource packages, SIL Open Font License; licence files alongside) and
+served through Streamlit static serving, so the browser does not contact a
+font CDN. The "Item 1A Delta" label describes a word-overlap comparison
+(see `brief.py`), not an AI model.
 
 ## About the committed outputs
 
