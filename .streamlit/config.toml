@@ -1,4 +1,4 @@
-# LUMEN dashboard configuration.
+# LUMEN dashboard configuration (monochrome: black canvas, stepped grey panels, chrome accents).
 # No telemetry: the dashboard must not send data anywhere.
 [browser]
 gatherUsageStats = false
@@ -13,33 +13,36 @@ toolbarMode = "minimal"
 
 [theme]
 base = "dark"
-primaryColor = "#F472B6"
-backgroundColor = "#07070B"
-secondaryBackgroundColor = "#13101A"
-textColor = "#F9FAFB"
-font = "Plus Jakarta Sans, sans-serif"
-headingFont = "Playfair Display, serif"
+primaryColor = "#FFFFFF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#141414"
+textColor = "#FFFFFF"
+font = "Space Grotesk, sans-serif"
+headingFont = "Archivo Wide, sans-serif"
 codeFont = "JetBrains Mono, monospace"
-borderColor = "#24202C"
-baseRadius = "large"
+borderColor = "#2A2A2A"
+linkColor = "#FFFFFF"
+baseRadius = "none"
+baseFontSize = 15
 
 [[theme.fontFaces]]
-family = "Plus Jakarta Sans"
-url = "app/static/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-400-normal.woff2"
 weight = 400
 [[theme.fontFaces]]
-family = "Plus Jakarta Sans"
-url = "app/static/fonts/plus-jakarta-sans-latin-600-normal.woff2"
-weight = 600
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-500-normal.woff2"
+weight = 500
 [[theme.fontFaces]]
-family = "Playfair Display"
-url = "app/static/fonts/playfair-display-latin-600-normal.woff2"
-weight = 600
+family = "Archivo Wide"
+url = "app/static/fonts/archivo-wdth.woff2"
+weight = 400
 [[theme.fontFaces]]
 family = "JetBrains Mono"
 url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
 weight = 400
 
 [theme.sidebar]
-backgroundColor = "#0A0A0F"
-secondaryBackgroundColor = "#13101A"
+backgroundColor = "#0A0A0A"
+secondaryBackgroundColor = "#141414"
+borderColor = "#2A2A2A"

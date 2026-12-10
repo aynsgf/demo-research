@@ -188,8 +188,18 @@ if check.py fails for a company, its failures appear above the tabs. It makes no
 Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
 the canary test enforces both.
 
-The LUMEN fonts (Playfair Display, Plus Jakarta Sans,
-JetBrains Mono) are self-hosted from `static/fonts/` (copied from the
+The dashboard uses a monochrome terminal theme (black canvas, a stepped
+staircase of panel greys, hairline rules, no colour), following the reference
+images the owner picked: a framed masthead plate with a MEASURE / ANALYZE /
+IMPLEMENT / VERIFY rail, an oversized width-expanded ticker, and wide-tracked
+uppercase labels. Charts are deliberately colourless: each pair of series is an
+ordered light-to-dark pair, always labelled in the legend, so nothing on the
+page is read from hue alone. The chrome object and the contour mesh beside the
+ticker are ornament drawn in code (inline SVG, fixed geometry, no image files
+and no external URLs), identical for every company: they are not derived from
+any filing, and every figure on the page still carries its `[R#]` id. Its fonts
+(Archivo variable-width for headings, Space Grotesk for body, JetBrains Mono for
+figures and code) are self-hosted from `static/fonts/` (copied from the
 @fontsource packages, SIL Open Font License; licence files alongside) and
 served through Streamlit static serving, so the browser does not contact a
 font CDN. The "Item 1A Delta" label describes a word-overlap comparison
