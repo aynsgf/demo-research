@@ -1,0 +1,60 @@
+# 50 large US-listed companies that file 10-K/10-Q with the SEC (no 20-F
+# foreign filers, which this tool cannot read). Format: TICKER,Sector
+# Lines starting with # are ignored. Ticker spelling follows the SEC's
+# company_tickers.json (e.g. BRK-B, not BRK.B).
+#
+# Mega-Cap Tech
+AAPL,Mega-Cap Tech
+MSFT,Mega-Cap Tech
+NVDA,Mega-Cap Tech
+GOOGL,Mega-Cap Tech
+AMZN,Mega-Cap Tech
+META,Mega-Cap Tech
+AVGO,Mega-Cap Tech
+ORCL,Mega-Cap Tech
+CRM,Mega-Cap Tech
+ADBE,Mega-Cap Tech
+AMD,Mega-Cap Tech
+CSCO,Mega-Cap Tech
+INTC,Mega-Cap Tech
+IBM,Mega-Cap Tech
+QCOM,Mega-Cap Tech
+TXN,Mega-Cap Tech
+# Banks & Financials
+JPM,Banks & Financials
+BAC,Banks & Financials
+WFC,Banks & Financials
+GS,Banks & Financials
+MS,Banks & Financials
+C,Banks & Financials
+BRK-B,Banks & Financials
+V,Banks & Financials
+MA,Banks & Financials
+AXP,Banks & Financials
+BLK,Banks & Financials
+# Healthcare
+LLY,Healthcare
+UNH,Healthcare
+JNJ,Healthcare
+MRK,Healthcare
+ABBV,Healthcare
+PFE,Healthcare
+TMO,Healthcare
+ABT,Healthcare
+AMGN,Healthcare
+# Energy
+XOM,Energy
+CVX,Energy
+COP,Energy
+EOG,Energy
+# Consumer and Industrials
+WMT,Consumer
+PG,Consumer
+KO,Consumer
+PEP,Consumer
+HD,Consumer
+MCD,Consumer
+DIS,Consumer
+CAT,Industrials
+BA,Industrials
+HON,Industrials

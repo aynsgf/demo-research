@@ -13,7 +13,8 @@ views and does not guess. Anything it cannot find is written as `not found`.
 - **Data:** only `sec.gov` (EDGAR). No other websites, no firm, client or
   personal data. This is enforced in code (`sec_client.py`) and tested
   (`tests/test_canary.py`).
-- **Software:** Python 3.10+ standard library only. Nothing to install.
+- **Software:** the pipeline is Python 3.10+ standard library only. The
+  optional dashboard needs `requirements.txt` (Streamlit, Plotly, pandas).
 - **SEC fair-access rules:** every request sends a User-Agent containing a
   contact email read from the `SEC_CONTACT_EMAIL` environment variable
   (never stored in code or output), and requests are spaced at least 0.5 s
@@ -35,9 +36,9 @@ without the email and without internet.
 
 | Step | Script | Writes |
 |---|---|---|
-| 1. Download filings | `fetch.py` | `cache/` (raw files), `logs/retrieval_log.csv` (URL, form, filing date, retrieval time), `output/<T>/manifest.json` |
+| 1. Download filings | `fetch.py` | `cache/` (raw files, not committed), `logs/retrieval_log.csv` (URL, form, filing date, retrieval time), `output/<T>/manifest.json` |
 | 2. Extract numbers | `extract.py` | `output/<T>/financials.csv` |
-| 3. Write brief | `brief.py` | `output/<T>/brief.md`, `output/<T>/risk_factor_changes.md` |
+| 3. Write brief | `brief.py` | `output/<T>/brief.md`, `output/<T>/risk_factor_changes.md` / `.json` |
 | 4. Review checklist | `review.py` | `output/<T>/review.md` |
 | 5. Traceability check | `check.py` | `output/<T>/check_report.md`; exit code 1 on any failure |
 
@@ -82,11 +83,66 @@ with Item 2.02 and its Exhibit 99.1 (earnings release), and the SEC's XBRL
   review.md but not substituted.
 - Nothing has been verified by a human until someone works through review.md.
 
-## About the committed AAPL run
+## Daily multi-company run (50 companies)
 
-`output/AAPL/`, `cache/` and `logs/` are committed so a reviewer can re-run
-`check.py` offline and see exactly what was downloaded and when. That fetch
-was run with a **placeholder** contact (`@example.com`) in
-`SEC_CONTACT_EMAIL`, because a real address could not be passed in that
-session. The SEC asks for a real contact; re-run `fetch.py` with your own
-address (delete `cache/` first) before relying on or presenting results.
+```bash
+export SEC_CONTACT_EMAIL="you@example.com"
+python3 run_all.py --all            # every ticker in tickers.txt
+python3 run_all.py JPM XOM          # just these
+python3 run_all.py --all --force    # re-download even if nothing new was filed
+python3 run_all.py --all --rebuild  # regenerate outputs without re-downloading
+```
+
+- `tickers.txt`: 50 large US companies that file 10-K/10-Q (no 20-F foreign
+  filers), grouped by sector.
+- **Polite to the SEC:** per company, only the filing-history JSON is
+  re-downloaded each day. If the selected filings' accession numbers match
+  the last manifest and their cached files exist, nothing else is fetched.
+  Very active filers (big banks) push older 10-Ks out of EDGAR's "recent"
+  list; the tool then reads only the older history pages whose date range
+  should contain the missing filing (max 6, cached for 7 days).
+- Briefs are regenerated only when filings change, outputs are missing, or
+  the pipeline code changed. `output/status.json` records per company: last
+  checked, last changed, latest relevant filing date and check.py result.
+- One company failing never stops the batch; it is recorded in status.json.
+
+### Scheduled GitHub Actions run
+
+`.github/workflows/daily_update.yml` runs weekdays at 11:00 UTC (6:00 AM New
+York in winter, 7:00 AM in summer) and on demand (Actions tab -> "Daily SEC
+update" -> Run workflow). It:
+
+1. runs the canary test,
+2. runs `run_all.py --all` with `SEC_CONTACT_EMAIL` from the repository secret,
+3. commits `output/` and `logs/` back to `main`,
+4. fails (red X) if any company did not pass check.py, after committing.
+
+Setup: add the secret under Settings -> Secrets and variables -> Actions ->
+New repository secret, name `SEC_CONTACT_EMAIL`. GitHub only runs schedules
+for workflows on the default branch, so this file must be merged to `main`.
+Raw SEC downloads live in the Actions cache (`cache/` is not committed: about
+1 GB for 50 companies), so `check.py` can be re-run in Actions or locally
+after `fetch.py`, but not straight from a fresh clone.
+
+## Dashboard (app.py)
+
+```bash
+pip install -r requirements.txt     # dashboard only; the pipeline needs nothing
+streamlit run app.py
+```
+
+Read-only view of `output/`: sector filter and searchable company picker,
+filing metadata, KPI cards with year-on-year change, Plotly charts, the brief
+with expandable `[R#]`/`[S#]` citation badges (exact source URL and snippet),
+the searchable financials table with XBRL tags and inline snippets, Item 1A
+risk-factor diffs (new / reworded with word-level highlighting / removed),
+and review.md as a session-only checklist. It makes no network requests;
+Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
+the canary test enforces both.
+
+## About the committed outputs
+
+The outputs committed on this branch were fetched with a **placeholder**
+contact (`@example.com`) in `SEC_CONTACT_EMAIL`. The SEC asks for a real
+contact; the scheduled workflow uses the repository secret and, starting
+from an empty Actions cache, re-downloads everything with it on its first run.

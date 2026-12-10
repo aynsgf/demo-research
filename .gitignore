@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# Raw SEC downloads: large; kept in the GitHub Actions cache, not in git
+cache/

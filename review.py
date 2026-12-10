@@ -177,6 +177,12 @@ def main(ticker):
     L.append("- SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, "
              "monitored contact address at fetch time. Confirm before presenting.")
     L.append("- The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.")
+    hs = man.get("edgar_history_start", "")
+    if hs and hs != NOT_FOUND and (today - date.fromisoformat(hs)).days < 730:
+        L.append(f"- WARNING: this registrant's EDGAR history (CIK {man['cik']}) starts on {hs}. "
+                 "Earlier filings (older 10-Ks, prior-year 10-Qs) may be under a predecessor "
+                 "registrant, e.g. after a reorganisation or re-domiciling. This tool does not "
+                 "link registrants automatically; those items show 'not found'.")
     latest = max((d["filing_date"] for d in man["documents"]
                   if d.get("filing_date") and d["filing_date"] != NOT_FOUND), default="")
     r = sub["filings"]["recent"]

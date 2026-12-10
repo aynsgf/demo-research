@@ -1,6 +1,8 @@
 """Step 1: find and download the filings for one ticker.
 
-Usage:  python3 fetch.py AAPL      (needs SEC_CONTACT_EMAIL set)
+Usage:  python3 fetch.py AAPL [--force]   (needs SEC_CONTACT_EMAIL set)
+
+Re-runs only re-download the filing history unless a newer filing appeared.
 
 Downloads (all from sec.gov, all cached and logged):
   - SEC ticker -> CIK map
@@ -16,7 +18,8 @@ import json
 import os
 import re
 import sys
-from datetime import date, datetime, timezone
+import time
+from datetime import date, datetime, timedelta, timezone
 
 import sec_client
 from common import NOT_FOUND, out_dir
@@ -32,7 +35,10 @@ def _d(s):
 
 
 def recent_filings(sub):
-    r = sub["filings"]["recent"]
+    return filing_rows(sub["filings"]["recent"])
+
+
+def filing_rows(r):
     rows = []
     for i in range(len(r["form"])):
         rows.append({k: r[k][i] for k in ("form", "filingDate", "reportDate",
@@ -77,38 +83,46 @@ def find_ex991(index_html, cik, acc_nodash):
     return None, None
 
 
-def main(ticker):
-    ticker = ticker.upper()
-    run_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    docs = []
+TICKER_MAP_MAX_AGE_DAYS = 7
+MAX_EXTRA_PAGES = 6
+SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
 
-    raw, rel = sec_client.fetch(TICKER_URL, note="ticker->CIK map")
-    match = [v for v in json.loads(raw).values() if v["ticker"].upper() == ticker]
-    if not match:
-        sys.exit(f"{ticker}: not found in the SEC ticker list")
-    cik = str(match[0]["cik_str"])
-    cik10 = cik.zfill(10)
-    company = match[0]["title"]
-    docs.append({"role": "ticker_map", "description": "SEC ticker to CIK map",
-                 "form": "", "filing_date": "", "report_date": "",
-                 "accession": "", "url": TICKER_URL, "cache_file": rel})
 
-    url = SUBMISSIONS_URL.format(cik10=cik10)
-    raw, rel = sec_client.fetch(url, note="filing history")
-    sub = json.loads(raw)
-    docs.append({"role": "submissions", "description": "EDGAR filing history",
-                 "form": "", "filing_date": "", "report_date": "",
-                 "accession": "", "url": url, "cache_file": rel})
-    filings = recent_filings(sub)
+def _pages_needed(pages, picks, e8k):
+    """Older EDGAR history pages worth reading, newest first.
 
+    If the latest 10-K / 10-Q is known, only pages whose date range covers
+    the window where its year-earlier counterpart should have been filed
+    are read. Otherwise pages are read newest first. Capped at
+    MAX_EXTRA_PAGES so a very active filer cannot cause a request storm.
+    """
+    got = {role: f for role, _, f in picks}
+    windows, sequential = [], False
+    for latest, prior, lo, hi in (("annual_latest", "annual_prior", 400, 330),
+                                  ("quarterly_latest", "quarterly_prior_year", 400, 330)):
+        if got[latest] and not got[prior]:
+            d = _d(got[latest]["filingDate"])
+            windows.append(((d - timedelta(days=lo)).isoformat(), (d - timedelta(days=hi)).isoformat()))
+        elif not got[latest]:
+            sequential = True
+    if not e8k:
+        sequential = True
+    chosen = []
+    for p in pages:  # EDGAR lists pages newest first
+        overlaps = any(p["filingFrom"] <= hi and p["filingTo"] >= lo for lo, hi in windows)
+        if overlaps or (sequential and len(chosen) < 2):
+            chosen.append(p)
+    return chosen[:MAX_EXTRA_PAGES]
+
+
+def select_filings(filings):
+    """Pick the filings the brief needs from a newest-first filing list."""
     tenks = [f for f in filings if f["form"] == "10-K"]
     tenqs = [f for f in filings if f["form"] == "10-Q"]
     eightks = [f for f in filings if f["form"] == "8-K" and "2.02" in f["items"]]
-
-    picks = []
-    picks.append(("annual_latest", "Latest 10-K", tenks[0] if tenks else None))
-    picks.append(("annual_prior", "Prior 10-K (for risk-factor comparison)",
-                  tenks[1] if len(tenks) > 1 else None))
+    picks = [("annual_latest", "Latest 10-K", tenks[0] if tenks else None),
+             ("annual_prior", "Prior 10-K (for risk-factor comparison)",
+              tenks[1] if len(tenks) > 1 else None)]
     q_latest = tenqs[0] if tenqs else None
     picks.append(("quarterly_latest", "Latest 10-Q", q_latest))
     q_prior = None
@@ -120,8 +134,94 @@ def main(ticker):
                 q_prior = f
                 break
     picks.append(("quarterly_prior_year",
-                  "Comparable prior-year 10-Q (same quarter, one year earlier)",
-                  q_prior))
+                  "Comparable prior-year 10-Q (same quarter, one year earlier)", q_prior))
+    return picks, (eightks[0] if eightks else None)
+
+
+def _cache_fresh(url, max_age_days):
+    path = sec_client.cache_path_for(url)
+    return os.path.exists(path) and (time.time() - os.path.getmtime(path)) < max_age_days * 86400
+
+
+def _previous_manifest(ticker):
+    path = os.path.join(out_dir(ticker), "manifest.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def _cache_complete(man):
+    from common import ROOT
+    return all(d.get("cache_file") and os.path.exists(os.path.join(ROOT, d["cache_file"]))
+               for d in man["documents"] if d["url"] != NOT_FOUND)
+
+
+def main(ticker, force=False):
+    """Fetch filings for one ticker.
+
+    Returns {"status": "updated"|"unchanged", "latest_filing_date": ...}.
+    The SEC filing history is always re-downloaded (one small request).
+    Everything else is downloaded only if the set of selected filings
+    changed (a newer 10-K, 10-Q or earnings 8-K appeared), if a cached file
+    is missing, or if force=True.
+    """
+    ticker = ticker.upper().replace(".", "-")
+    run_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    docs = []
+
+    raw, rel = sec_client.fetch(TICKER_URL, note="ticker->CIK map",
+                                use_cache=_cache_fresh(TICKER_URL, TICKER_MAP_MAX_AGE_DAYS))
+    match = [v for v in json.loads(raw).values() if v["ticker"].upper() == ticker]
+    if not match:
+        raise LookupError(f"{ticker}: not found in the SEC ticker list")
+    cik = str(match[0]["cik_str"])
+    cik10 = cik.zfill(10)
+    company = match[0]["title"]
+    docs.append({"role": "ticker_map", "description": "SEC ticker to CIK map",
+                 "form": "", "filing_date": "", "report_date": "",
+                 "accession": "", "url": TICKER_URL, "cache_file": rel})
+
+    url = SUBMISSIONS_URL.format(cik10=cik10)
+    raw, rel = sec_client.fetch(url, note="filing history", use_cache=False)
+    sub = json.loads(raw)
+    docs.append({"role": "submissions", "description": "EDGAR filing history",
+                 "form": "", "filing_date": "", "report_date": "",
+                 "accession": "", "url": url, "cache_file": rel})
+    filings = recent_filings(sub)
+    picks, e8k = select_filings(filings)
+    # Very active filers (e.g. banks issuing structured notes) push older
+    # 10-Ks out of the "recent" block. EDGAR keeps them in extra pages.
+    pages = sub["filings"].get("files", [])
+    for page in _pages_needed(pages, picks, e8k):
+        page_url = SUBMISSIONS_PAGE_URL.format(name=page["name"])
+        raw, rel = sec_client.fetch(page_url, note="filing history (older page)",
+                                    use_cache=_cache_fresh(page_url, 7))
+        docs.append({"role": "submissions_page",
+                     "description": f"EDGAR filing history, {page['filingFrom']} to {page['filingTo']}",
+                     "form": "", "filing_date": "", "report_date": "", "accession": "",
+                     "url": page_url, "cache_file": rel})
+        filings += filing_rows(json.loads(raw))
+        filings.sort(key=lambda x: x["filingDate"], reverse=True)
+        picks, e8k = select_filings(filings)
+        if all(f for _, _, f in picks) and e8k:
+            break
+    # Earliest filing in the history we hold. If EDGAR has no extra pages,
+    # this is where this registrant's EDGAR history starts.
+    history_start = min((f["filingDate"] for f in filings), default=NOT_FOUND) if not pages else ""
+
+    # ---- skip the heavy downloads if nothing new was filed
+    selected = {role: (f["accessionNumber"] if f else NOT_FOUND) for role, _, f in picks}
+    selected["earnings_release"] = e8k["accessionNumber"] if e8k else NOT_FOUND
+    latest_date = max([f["filingDate"] for _, _, f in picks if f] +
+                      ([e8k["filingDate"]] if e8k else []), default=NOT_FOUND)
+    prev = _previous_manifest(ticker)
+    if prev and not force:
+        prev_sel = {d["role"]: d["accession"] for d in prev["documents"]
+                    if d["role"] in selected}
+        if prev_sel == selected and _cache_complete(prev):
+            print(f"{ticker}: no newer filing (latest relevant filing {latest_date}); skipped downloads")
+            return {"status": "unchanged", "latest_filing_date": latest_date, "company": company}
 
     for role, descr, f in picks:
         if f is None:
@@ -135,10 +235,10 @@ def main(ticker):
 
     # Earnings release: latest 8-K with Item 2.02, Exhibit 99.1
     descr = "Latest earnings release (8-K Item 2.02, Exhibit 99.1)"
-    if not eightks:
+    if not e8k:
         docs.append(not_found("earnings_release", descr, "no 8-K with Item 2.02"))
     else:
-        f = eightks[0]
+        f = e8k
         acc = f["accessionNumber"]
         acc_nodash = acc.replace("-", "")
         idx_url = ARCHIVE.format(cik=int(cik), acc_nodash=acc_nodash,
@@ -153,6 +253,7 @@ def main(ticker):
         if not ex_url:
             docs.append(not_found("earnings_release", descr,
                                   "latest Item 2.02 8-K has no EX-99.1 in its index"))
+            docs[-1]["accession"] = acc  # keep for change detection
         else:
             e = {"role": "earnings_release", "description": descr,
                  "form": "8-K EX-99.1", "filing_date": f["filingDate"],
@@ -162,15 +263,17 @@ def main(ticker):
                 accession=acc, note="earnings release")
             docs.append(e)
 
+    # Company facts change whenever anything new is filed: always refresh here.
     url = FACTS_URL.format(cik10=cik10)
-    raw, rel = sec_client.fetch(url, note="XBRL company facts")
+    raw, rel = sec_client.fetch(url, note="XBRL company facts", use_cache=False)
     docs.append({"role": "xbrl_companyfacts",
                  "description": "SEC XBRL company facts (all reported values)",
                  "form": "", "filing_date": "", "report_date": "",
                  "accession": "", "url": url, "cache_file": rel})
 
     manifest = {"ticker": ticker, "company": company, "cik": cik10,
-                "fetched_utc": run_utc, "documents": docs}
+                "fetched_utc": run_utc, "edgar_history_start": history_start,
+                "documents": docs}
     path = os.path.join(out_dir(ticker), "manifest.json")
     with open(path, "w") as fh:
         json.dump(manifest, fh, indent=2)
@@ -179,9 +282,14 @@ def main(ticker):
         print(f"  {d['role']:<22} {d['form']:<11} filed {d['filing_date'] or '-':<10} "
               f"{d.get('reason', '')}")
     print(f"wrote {os.path.relpath(path)}")
+    return {"status": "updated", "latest_filing_date": latest_date, "company": company}
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("usage: python3 fetch.py TICKER")
-    main(sys.argv[1])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        sys.exit("usage: python3 fetch.py TICKER [--force]")
+    try:
+        main(args[0], force="--force" in sys.argv)
+    except LookupError as e:
+        sys.exit(str(e))
