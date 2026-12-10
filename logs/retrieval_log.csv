@@ -1,0 +1,19 @@
+retrieved_utc,url,cache_file,bytes,from_cache,form,filing_date,accession,note
+2026-12-10T16:01:16+00:00,https://www.sec.gov/files/company_tickers.json,cache/www.sec.gov/ace4a0fb8e_company_tickers.json,791148,no,,,,ticker->CIK map
+2026-12-10T16:01:17+00:00,https://data.sec.gov/submissions/CIK0000320193.json,cache/data.sec.gov/91bdab619e_CIK0000320193.json,163708,no,,,,filing history
+2026-12-10T16:01:17+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm,cache/www.sec.gov/58614811a6_aapl-20260926.htm,1650118,no,10-K,2026-11-03,0000320193-26-000026,annual_latest
+2026-12-10T16:01:19+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,cache/www.sec.gov/9a1590d091_aapl-20250927.htm,1520323,no,10-K,2025-10-31,0000320193-25-000079,annual_prior
+2026-12-10T16:01:19+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm,cache/www.sec.gov/5c93994347_aapl-20260627.htm,1018325,no,10-Q,2026-07-31,0000320193-26-000020,quarterly_latest
+2026-12-10T16:01:20+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019325000073/aapl-20250628.htm,cache/www.sec.gov/47a68347b4_aapl-20250628.htm,888163,no,10-Q,2025-08-01,0000320193-25-000073,quarterly_prior_year
+2026-12-10T16:01:21+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm,cache/www.sec.gov/f10ee87e05_0000320193-26-000024-index.htm,10623,no,8-K,2026-11-02,0000320193-26-000024,8-K filing index
+2026-12-10T16:01:22+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm,cache/www.sec.gov/9a9cd36426_a8-kex991q4202609262026.htm,172151,no,8-K EX-99.1,2026-11-02,0000320193-26-000024,earnings release
+2026-12-10T16:01:22+00:00,https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json,cache/data.sec.gov/587c133c23_CIK0000320193.json,3859564,no,,,,XBRL company facts
+2026-12-10T16:03:02+00:00,https://www.sec.gov/files/company_tickers.json,cache/www.sec.gov/ace4a0fb8e_company_tickers.json,791148,yes,,,,ticker->CIK map
+2026-12-10T16:03:02+00:00,https://data.sec.gov/submissions/CIK0000320193.json,cache/data.sec.gov/91bdab619e_CIK0000320193.json,163708,yes,,,,filing history
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm,cache/www.sec.gov/58614811a6_aapl-20260926.htm,1650118,yes,10-K,2026-11-03,0000320193-26-000026,annual_latest
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,cache/www.sec.gov/9a1590d091_aapl-20250927.htm,1520323,yes,10-K,2025-10-31,0000320193-25-000079,annual_prior
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm,cache/www.sec.gov/5c93994347_aapl-20260627.htm,1018325,yes,10-Q,2026-07-31,0000320193-26-000020,quarterly_latest
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019325000073/aapl-20250628.htm,cache/www.sec.gov/47a68347b4_aapl-20250628.htm,888163,yes,10-Q,2025-08-01,0000320193-25-000073,quarterly_prior_year
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm,cache/www.sec.gov/f10ee87e05_0000320193-26-000024-index.htm,10623,yes,8-K,2026-11-02,0000320193-26-000024,8-K filing index
+2026-12-10T16:03:02+00:00,https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm,cache/www.sec.gov/9a9cd36426_a8-kex991q4202609262026.htm,172151,yes,8-K EX-99.1,2026-11-02,0000320193-26-000024,earnings release
+2026-12-10T16:03:02+00:00,https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json,cache/data.sec.gov/587c133c23_CIK0000320193.json,3859564,yes,,,,XBRL company facts

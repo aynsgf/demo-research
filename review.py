@@ -68,9 +68,14 @@ def main(ticker):
         if r["evidence_type"] == "text_snippet":
             L.append(f"- {r['row_id']} {r['metric']} comes from a press release found by text "
                      "pattern; it is unaudited and rounded. Check the snippet in the CSV.")
-        if r["evidence_type"] == "computed":
-            L.append(f"- {r['row_id']} {r['metric']} is computed by this tool ({r['note']}); "
-                     "the company did not report this number.")
+
+    comp = [r["row_id"] for r in rows if r["evidence_type"] == "computed"]
+    if comp:
+        L.append(f"- Computed by this tool, not reported by the company ({len(comp)} rows; formula "
+                 f"in the CSV `formula` column, re-checked by check.py): {', '.join(comp)}.")
+    L.append("- Risk-factor 'new / reworded / removed' labels come from a word-overlap "
+             "heuristic (see risk_factor_changes.md); a reworded heading can appear as one "
+             "new and one removed paragraph.")
     for d in man["documents"]:
         if d.get("reason"):
             L.append(f"- Document not found: {d['description']}: {d['reason']}.")
@@ -83,6 +88,7 @@ def main(ticker):
     # 3 -------------------------------------------------------------------
     L += ["## 3. Consistency checks run by this tool", ""]
     found_any = False
+    compared = differ = 0
     for new_role, old_role in FIN_PAIRS:
         new_doc = docs.get(new_role, {})
         if new_doc.get("accession", NOT_FOUND) == NOT_FOUND:
@@ -96,15 +102,17 @@ def main(ticker):
                 if f.get("accn") == new_doc["accession"] and f["end"] == r["period_end"] \
                         and f.get("start", "") == r["period_start"]:
                     found_any = True
+                    compared += 1
                     if Decimal(str(f["val"])) != Decimal(str(r["value"])):
                         L.append(f"- POSSIBLE RESTATEMENT: {r['metric']} for {r['period_start'] or ''}"
                                  f"–{r['period_end']} was {r['value']} as originally filed ({r['row_id']}), "
                                  f"but the {new_role} filing reports {f['val']} as its comparative. "
                                  "The brief's change figures use the as-originally-filed value.")
+                        differ += 1
                     break
     if found_any:
-        L.append("- Prior-period values in the latest filings were compared with the values "
-                 "as originally filed; any differences are listed above (none listed = none found).")
+        L.append(f"- Restatement check: {compared} prior-year values were compared with the same "
+                 f"values as reported in the latest filings' comparative columns; {differ} differ.")
     # period-length mismatch
     for new_role, old_role in FIN_PAIRS:
         for r in rows:
@@ -123,7 +131,11 @@ def main(ticker):
     imp = next((r for r in rows if r["metric"].startswith("Revenue, implied final quarter")), None)
     if rel and imp and rel["value"] != NOT_FOUND:
         L.append(f"- Release headline revenue ({rel['row_id']}: {rel['value']} {rel['units']}) vs implied "
-                 f"final quarter from filings ({imp['row_id']}: {imp['value']} USD). Compare by hand.")
+                 f"final quarter from filings ({imp['row_id']}: {imp['value']} USD): "
+                 + ("agree within the release's rounding." if rel["period_end"] == imp["period_end"] and
+                    abs(float(rel["value"]) * (1e9 if rel["units"] == "USD billions" else 1e6)
+                        - float(imp["value"])) <= (0.05e9 if rel["units"] == "USD billions" else 0.5e6)
+                    else "DO NOT agree or cover different periods; investigate."))
     else:
         L.append("- Release-vs-filings revenue cross-check: not possible (missing value or periods differ).")
     L.append("")
@@ -150,11 +162,20 @@ def main(ticker):
         if d.get("filing_date") and d["filing_date"] != NOT_FOUND:
             age = (today - date.fromisoformat(d["filing_date"])).days
             L.append(f"- {d['description']}: filed {d['filing_date']} ({age} days ago).")
-    sh = next((r for r in rows if r["metric"].startswith("Shares outstanding")
-               and r["source_role"] == "quarterly_latest" and r["value"] != NOT_FOUND), None)
+    sh = max((r for r in rows if r["metric"].startswith("Shares outstanding")
+              and r["value"] != NOT_FOUND), key=lambda r: r["period_end"], default=None)
     if sh:
         L.append(f"- Shares outstanding is as of {sh['period_end']} ({sh['row_id']}); it changes with buybacks.")
     L.append("- Risk factors are as of the latest 10-K filing date; events since then are not reflected.")
+    k, q = docs.get("annual_latest", {}), docs.get("quarterly_latest", {})
+    if k.get("report_date", NOT_FOUND) != NOT_FOUND and q.get("report_date", NOT_FOUND) != NOT_FOUND \
+            and k["report_date"] > q["report_date"]:
+        L.append(f"- The latest 10-Q (period ending {q['report_date']}) is OLDER than the latest 10-K "
+                 f"(period ending {k['report_date']}). The 'latest quarter' comparison is therefore not "
+                 "the most recent quarter; the most recent quarter appears only in the unaudited "
+                 "earnings release and as an implied figure (fiscal year minus nine months).")
+    L.append("- SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, "
+             "monitored contact address at fetch time. Confirm before presenting.")
     L.append("- The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.")
     latest = max((d["filing_date"] for d in man["documents"]
                   if d.get("filing_date") and d["filing_date"] != NOT_FOUND), default="")

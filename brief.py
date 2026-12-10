@@ -18,7 +18,8 @@ from common import (NOT_FOUND, display_value, find_section, first_sentences,
 SOURCE_ORDER = ["annual_latest", "quarterly_latest", "quarterly_prior_year",
                 "earnings_release", "annual_prior", "xbrl_companyfacts",
                 "earnings_8k_index", "submissions", "ticker_map"]
-SIM_SAME = 0.6  # word-overlap threshold for "same risk factor, reworded"
+SIM_SAME = 0.6  # Jaccard at/above this: same paragraph, reworded
+CONTAIN = 0.9  # else containment at/above this: split/merged/shortened
 
 
 def load_rows(ticker):
@@ -46,31 +47,63 @@ def _words(p):
     return set(re.findall(r"[a-z0-9']+", p.lower()))
 
 
-def jaccard(a, b):
-    return len(a & b) / len(a | b) if a | b else 0.0
+def overlap(a, b):
+    """(Jaccard overlap, containment) of two word sets.
+
+    Jaccard: share of all words used by both paragraphs.
+    Containment: share of the shorter paragraph's words found in the longer
+    one; high containment with low Jaccard means a paragraph was split,
+    merged or shortened rather than rewritten.
+    """
+    if not a or not b:
+        return 0.0, 0.0
+    inter = len(a & b)
+    return inter / len(a | b), inter / min(len(a), len(b))
+
+
+def sentences(p):
+    """Split on whitespace after . or ; so every piece is a verbatim substring."""
+    return re.split(r"(?<=[.;])\s+(?=[A-Z\u201c\"(])", p)
+
+
+def first_changed_sentence(p, other):
+    """First sentence of p that does not appear in other (else p's first)."""
+    others = set(sentences(other))
+    for s in sentences(p):
+        if s not in others and s[:1].isupper() and word_count(s) >= 6:
+            return s
+    return sentences(p)[0]
 
 
 def diff_risks(new_pars, old_pars):
     old_w = [_words(p) for p in old_pars]
     new_w = [_words(p) for p in new_pars]
-    old_set = set(old_pars)
-    out = {"new": [], "reworded": [], "removed": [], "unchanged": 0}
+    out = {"new": [], "reworded": [], "restructured": [], "removed": [], "unchanged": 0}
+
+    def best(w, pool):
+        scored = [(overlap(w, x), i) for i, x in enumerate(pool)]
+        j = max(scored, key=lambda t: t[0][0], default=((0, 0), -1))
+        c = max((t[0][1] for t in scored), default=0)
+        return j[0][0], j[1], c
+
+    old_set, new_set = set(old_pars), set(new_pars)
     for p, w in zip(new_pars, new_w):
         if p in old_set:
             out["unchanged"] += 1
             continue
-        best, bi = max(((jaccard(w, ow), i) for i, ow in enumerate(old_w)), default=(0, -1))
-        if best >= SIM_SAME:
-            out["reworded"].append((best, p, old_pars[bi]))
+        jac, bi, cont = best(w, old_w)
+        if jac >= SIM_SAME:
+            out["reworded"].append((jac, p, old_pars[bi]))
+        elif cont >= CONTAIN:
+            out["restructured"].append((cont, p))
         else:
-            out["new"].append((best, p))
-    new_set = set(new_pars)
+            out["new"].append((jac, p))
     for p, w in zip(old_pars, old_w):
         if p in new_set:
             continue
-        best = max((jaccard(w, nw) for nw in new_w), default=0)
-        if best < SIM_SAME:
-            out["removed"].append((best, p))
+        jac, _, cont = best(w, new_w)
+        if jac < SIM_SAME and cont < CONTAIN:
+            out["removed"].append((jac, p))
     out["reworded"].sort(key=lambda x: x[0])  # most-changed first
     return out
 
@@ -220,8 +253,9 @@ def main(ticker):
         diff = None
     else:
         diff = diff_risks(new_p, old_p)
-        L.append(f"Method: paragraphs of Item 1A compared by word overlap. Full list with scores "
-                 f"in risk_factor_changes.md [{sid('annual_latest')}] [{sid('annual_prior')}]")
+        L.append(f"Method: paragraphs of Item 1A compared by word overlap. Split, merged or shortened "
+                 f"paragraphs are not shown here. Full list with scores in risk_factor_changes.md "
+                 f"[{sid('annual_latest')}] [{sid('annual_prior')}]")
         L.append("")
         L.append(f"**New paragraphs** (no close match in the prior 10-K; first sentence shown) [{sid('annual_latest')}]:")
         L.append("")
@@ -239,9 +273,13 @@ def main(ticker):
         if not diff["reworded"]:
             L.append(f"- None detected [{sid('annual_latest')}]")
         for _, p, o in diff["reworded"][:5]:
-            L.append(quote_line(p, sid("annual_latest")))
-            L.append(">")
-            L.append(quote_line(o, sid("annual_prior")))
+            L.append(f"Latest wording (first changed sentence) [{sid('annual_latest')}]:")
+            L.append("")
+            L.append(quote_line(first_changed_sentence(p, o), sid("annual_latest")))
+            L.append("")
+            L.append(f"Prior wording (first changed sentence) [{sid('annual_prior')}]:")
+            L.append("")
+            L.append(quote_line(first_changed_sentence(o, p), sid("annual_prior")))
             L.append("")
         L.append(f"**Paragraphs in the prior 10-K with no close match in the latest** [{sid('annual_prior')}]:")
         L.append("")
@@ -299,13 +337,16 @@ def main(ticker):
              f"Prior 10-K [{sid('annual_prior')}] {doc('annual_prior')['url']}", "",
              f"Paragraphs (8+ words) in Item 1A: latest {len(new_p)}, prior {len(old_p)}; "
              f"unchanged word-for-word: {diff['unchanged']}.",
-             f"Word-overlap (Jaccard) threshold for 'reworded': {SIM_SAME}. This is a "
+             f"'Reworded' = Jaccard word overlap >= {SIM_SAME} with a prior paragraph; 'restructured' = "
+             f"otherwise >= {CONTAIN} of its words contained in a prior paragraph (split/merged/shortened). This is a "
              "heuristic: formatting or paragraph-split changes can look like rewording.", "",
              f"## New ({len(diff['new'])})", ""]
         R += [f"- (best overlap {s:.2f}) {p}" for s, p in diff["new"]]
         R += ["", f"## Reworded ({len(diff['reworded'])}), most-changed first", ""]
         for s, p, o in diff["reworded"]:
             R += [f"- (overlap {s:.2f})", f"  - LATEST: {p}", f"  - PRIOR:  {o}"]
+        R += ["", f"## Restructured: split, merged or shortened ({len(diff['restructured'])})", ""]
+        R += [f"- (containment {s:.2f}) {p}" for s, p in diff["restructured"]]
         R += ["", f"## Removed / no close match ({len(diff['removed'])})", ""]
         R += [f"- (best overlap {s:.2f}) {p}" for s, p in diff["removed"]]
         with open(os.path.join(out_dir(ticker), "risk_factor_changes.md"), "w") as f:

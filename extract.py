@@ -234,7 +234,7 @@ def main(ticker):
             ("Revenue (release headline)",
              r"revenue of \$(\d[\d,]*(?:\.\d+)?) (billion|million)", None),
             ("Diluted EPS (release headline)",
-             r"diluted earnings per share of \$(\d+\.\d+)", "USD/shares"),
+             r"[Dd]iluted earnings per share (?:of|was|were) \$(\d+\.\d+)", "USD/shares"),
         ]
         for label, pat, unit in patterns:
             m = re.search(pat, text)
@@ -275,8 +275,9 @@ def main(ticker):
         for pt in ("quarter", "six months YTD", "nine months YTD", "instant"):
             pct(idx.get(("quarterly_latest", label, pt)),
                 idx.get(("quarterly_prior_year", label, pt)), label, "vs prior year")
-        pct(idx.get(("annual_latest", label, "fiscal year")),
-            idx.get(("annual_prior", label, "fiscal year")), label, "vs prior year")
+        for pt in ("fiscal year", "instant"):
+            pct(idx.get(("annual_latest", label, pt)),
+                idx.get(("annual_prior", label, pt)), label, "vs prior year")
 
     # Implied final quarter = fiscal year (10-K) minus nine-month YTD (10-Q),
     # only when both cover the same fiscal year. Used to cross-check the release.

@@ -81,3 +81,12 @@ with Item 2.02 and its Exhibit 99.1 (earnings release), and the SEC's XBRL
 - Prior-year numbers are as originally filed; restatements are flagged in
   review.md but not substituted.
 - Nothing has been verified by a human until someone works through review.md.
+
+## About the committed AAPL run
+
+`output/AAPL/`, `cache/` and `logs/` are committed so a reviewer can re-run
+`check.py` offline and see exactly what was downloaded and when. That fetch
+was run with a **placeholder** contact (`@example.com`) in
+`SEC_CONTACT_EMAIL`, because a real address could not be passed in that
+session. The SEC asks for a real contact; re-run `fetch.py` with your own
+address (delete `cache/` first) before relying on or presenting results.
