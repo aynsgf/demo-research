@@ -1,0 +1,192 @@
+{
+  "ticker": "META",
+  "company": "Meta Platforms, Inc.",
+  "composite_score": 9,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 2,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "accession": "0001628280-26-077948",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession": "0001628280-26-075541",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "accession": "0001193125-26-458525",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession": "0001193125-26-450074",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "accession": "0001193125-26-438017",
+      "items": "1.01,3.03,5.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "accession": "0001628280-26-077948",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm",
+      "cache_file": "cache/www.sec.gov/6f04b8ccde_meta-20261203.htm",
+      "snippet": "On December 3, 2026, the Board determined that Andrew Bosworth, the Company’s Chief Technology Officer, is no longer required to be designated an “officer” in accordance with the Applicable Rules, effective immediately.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "1.01",
+      "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+      "subtype": "agreement",
+      "score": 9,
+      "score_rule": "Item 1.01 filed (fixed score 9)",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "accession": "0001193125-26-438017",
+      "items_listed": "1.01,3.03,5.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
+      "cache_file": "cache/www.sec.gov/ecacf17f5a_d183592d8k.htm",
+      "snippet": "Mandatory Convertible Preferred Stock Offering On October 26, 2026, Meta Platforms, Inc. (the “Company”) entered into an underwriting agreement (the “Underwriting Agreement (Depositary Shares)”) with Morgan Stanley & Co. LLC and Goldman Sachs & Co. LLC as the representatives of the several underwriters named therein (the “Depositary Shares Underwriters”), pursuant to which the Company agreed to issue and sell 250,000,000 Series A depositary shares (the “Depositary Shares”), each representing a 1/20th interest in a share of 6.50% Series A Mandatory Convertible Preferred Stock, liquidation preference $1,000.00 per share, par value $0.000006 per share (the “Preferred Stock” and such offering, the “Depositary Shares Offering”).",
+      "snippet_location": "Item 1.01 section",
+      "playbook": {
+        "group": "M&A Advisory + Leveraged Finance",
+        "actions": [
+          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
+          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
+          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 3,
+      "form": "10-K",
+      "filing_date": "2026-01-29",
+      "accession": "0001628280-26-003942",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "cache_file": "cache/www.sec.gov/97c9cd237d_meta-20251231.htm",
+      "snippet": "We have made and are continuing to make investments to enable creators to contribute engaging third-party content to our platform and developers to build, grow, and monetize applications that integrate with our products.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C3"
+    }
+  ]
+}

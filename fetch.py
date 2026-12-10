@@ -10,6 +10,8 @@ Downloads (all from sec.gov, all cached and logged):
   - latest 10-K and the prior 10-K (for the risk-factor comparison)
   - latest 10-Q and the comparable prior-year 10-Q
   - latest 8-K with Item 2.02 (earnings) and its Exhibit 99.1
+  - the 5 most recent 8-Ks (main document, plus the item numbers EDGAR
+    lists for each) for the catalyst scan in catalysts.py
   - XBRL "company facts" (machine-readable reported numbers)
 Writes output/<TICKER>/manifest.json describing what was found.
 Anything that cannot be found is recorded as "not found"; nothing is guessed.
@@ -138,6 +140,14 @@ def select_filings(filings):
     return picks, (eightks[0] if eightks else None)
 
 
+RECENT_8K_COUNT = 5
+
+
+def recent_8ks(filings):
+    """The most recent 8-K / 8-K/A filings, newest first (from EDGAR's list)."""
+    return [f for f in filings if f["form"] in ("8-K", "8-K/A")][:RECENT_8K_COUNT]
+
+
 def _cache_fresh(url, max_age_days):
     path = sec_client.cache_path_for(url)
     return os.path.exists(path) and (time.time() - os.path.getmtime(path)) < max_age_days * 86400
@@ -213,6 +223,9 @@ def main(ticker, force=False):
     # ---- skip the heavy downloads if nothing new was filed
     selected = {role: (f["accessionNumber"] if f else NOT_FOUND) for role, _, f in picks}
     selected["earnings_release"] = e8k["accessionNumber"] if e8k else NOT_FOUND
+    recent = recent_8ks(filings)
+    for i in range(RECENT_8K_COUNT):
+        selected[f"recent_8k_{i + 1}"] = recent[i]["accessionNumber"] if i < len(recent) else NOT_FOUND
     latest_date = max([f["filingDate"] for _, _, f in picks if f] +
                       ([e8k["filingDate"]] if e8k else []), default=NOT_FOUND)
     prev = _previous_manifest(ticker)
@@ -262,6 +275,26 @@ def main(ticker, force=False):
                 ex_url, form="8-K EX-99.1", filing_date=f["filingDate"],
                 accession=acc, note="earnings release")
             docs.append(e)
+
+    # The 5 most recent 8-Ks: main document of each, with EDGAR's item list.
+    for i in range(RECENT_8K_COUNT):
+        role = f"recent_8k_{i + 1}"
+        descr = f"Recent 8-K #{i + 1} (main document)"
+        if i >= len(recent):
+            docs.append(not_found(role, descr, "fewer than 5 8-Ks in EDGAR history"))
+            docs[-1]["items"] = NOT_FOUND
+            continue
+        f = recent[i]
+        if not f["primaryDocument"]:
+            docs.append(not_found(role, descr, "EDGAR lists no main document for this 8-K"))
+            docs[-1].update(accession=f["accessionNumber"], items=f["items"] or NOT_FOUND)
+            continue
+        e = doc_entry(role, cik, f, descr)
+        e["items"] = f["items"] or NOT_FOUND
+        _, e["cache_file"] = sec_client.fetch(
+            e["url"], form=e["form"], filing_date=e["filing_date"],
+            accession=e["accession"], note=f"recent 8-K items {f['items']}")
+        docs.append(e)
 
     # Company facts change whenever anything new is filed: always refresh here.
     url = FACTS_URL.format(cik10=cik10)

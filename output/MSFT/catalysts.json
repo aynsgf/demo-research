@@ -1,0 +1,167 @@
+{
+  "ticker": "MSFT",
+  "company": "MICROSOFT CORP",
+  "composite_score": 6,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001193125-26-492053",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession": "0001193125-26-448357",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-11-04",
+      "accession": "0001193125-26-447173",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "accession": "0001193125-26-436149",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "accession": "0001193125-26-436122",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "board_departure",
+      "score": 5,
+      "score_rule": "departure word + director in the same sentence (not conditional pay terms)",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession": "0001193125-26-448357",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+      "cache_file": "cache/www.sec.gov/689311fbb3_d177209d8k.htm",
+      "snippet": "(b) On November 4, 2026, Emma N. Walmsley, a member of the Board of Directors of Microsoft Corporation (the “Company”) since 2019, informed the Company of her decision not to stand for re-election at the Company’s 2026 annual shareholder meeting (the “Annual Meeting”).",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage + Activism Defense",
+        "actions": [
+          "Check the 8-K for any stated disagreement with the board",
+          "Update the board relationship plan; watch for activist nominations"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 22,
+      "form": "10-K",
+      "filing_date": "2026-07-29",
+      "accession": "0001193125-26-323660",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "cache_file": "cache/www.sec.gov/f6fe718fc4_msft-20260630.htm",
+      "snippet": "We are investing in AI across the entire company and infusing AI capabilities into our offerings.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C2"
+    }
+  ]
+}

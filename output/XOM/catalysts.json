@@ -1,0 +1,116 @@
+{
+  "ticker": "XOM",
+  "company": "ExxonMobil Holdings Corp",
+  "composite_score": 0,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 0,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "accession": "0002115436-26-000018",
+      "items": "2.02,7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-16",
+      "accession": "0002115436-26-000013",
+      "items": "7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000013/xom-20261016.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-09-25",
+      "accession": "0001193125-26-402986",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "accession": "0001193125-26-373026",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-07-31",
+      "accession": "0002115436-26-000006",
+      "items": "2.02,7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000006/xom-20260731.htm"
+    }
+  ],
+  "risk_surge_note": "Item 1A comparison not available",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": []
+}

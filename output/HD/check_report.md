@@ -1,6 +1,6 @@
 # Check report: HD
 
-Result: PASS (0 failures, 0 warnings, 79 CSV rows)
+Result: PASS (0 failures, 0 warnings, 79 CSV rows, 3 catalyst signals)
 
 ## Failures
 

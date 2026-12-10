@@ -10,6 +10,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - [ ] Confirm the 8-K used is the latest earnings release and that Exhibit 99.1 is the press release.
 - [ ] Read the business-summary quotes in context: are they representative?
 - [ ] Read Item 1A of both 10-Ks side by side for the paragraphs flagged as new/reworded/removed; the matching is a word-overlap heuristic.
+- [ ] For each catalyst in catalysts.json, read the cited 8-K (or 10-K Item 1A) around the quoted sentence: the event type and score come from fixed keyword rules and can misread context (e.g. a CEO of a subsidiary or spin-off).
 - [ ] Run `python3 check.py WFC` and confirm it passes.
 
 | Role | Form | Filed | Period end | Accession |
@@ -20,6 +21,11 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 | quarterly_prior_year | 10-Q | 2025-10-31 | 2025-09-30 | 0000072971-25-000253 |
 | earnings_8k_index | 8-K | 2026-10-13 | 2026-10-13 | 0000072971-26-000318 |
 | earnings_release | 8-K EX-99.1 | 2026-10-13 | 2026-10-13 | 0000072971-26-000318 |
+| recent_8k_1 | 8-K | 2026-10-13 | 2026-10-13 | 0000072971-26-000318 |
+| recent_8k_2 | 8-K | 2026-09-24 | 2026-09-24 | 0001193125-26-401071 |
+| recent_8k_3 | 8-K | 2026-09-23 | 2026-09-23 | 0000072971-26-000308 |
+| recent_8k_4 | 8-K | 2026-08-19 | 2026-08-17 | 0001193125-26-356890 |
+| recent_8k_5 | 8-K | 2026-07-14 | 2026-07-14 | 0000072971-26-000288 |
 
 ## 2. Weak or missing evidence
 
@@ -77,13 +83,18 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 
 ## 5. Possibly stale assumptions
 
-- Report generated 2026-12-10; filings fetched 2026-12-10T16:54:14+00:00.
+- Report generated 2026-12-10; filings fetched 2026-12-10T17:31:07+00:00.
 - Latest 10-K: filed 2026-02-24 (289 days ago).
 - Prior 10-K (for risk-factor comparison): filed 2025-02-25 (653 days ago).
 - Latest 10-Q: filed 2026-10-28 (43 days ago).
 - Comparable prior-year 10-Q (same quarter, one year earlier): filed 2025-10-31 (405 days ago).
 - 8-K filing index page: filed 2026-10-13 (58 days ago).
 - Latest earnings release (8-K Item 2.02, Exhibit 99.1): filed 2026-10-13 (58 days ago).
+- Recent 8-K #1 (main document): filed 2026-10-13 (58 days ago).
+- Recent 8-K #2 (main document): filed 2026-09-24 (77 days ago).
+- Recent 8-K #3 (main document): filed 2026-09-23 (78 days ago).
+- Recent 8-K #4 (main document): filed 2026-08-19 (113 days ago).
+- Recent 8-K #5 (main document): filed 2026-07-14 (149 days ago).
 - Shares outstanding is as of 2026-10-19 (R36); it changes with buybacks.
 - Risk factors are as of the latest 10-K filing date; events since then are not reflected.
 - SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, monitored contact address at fetch time. Confirm before presenting.
@@ -114,4 +125,5 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - Send data anywhere: the only network calls are GET requests to sec.gov.
 - Write the SEC contact email into code or output files (it is read from the SEC_CONTACT_EMAIL environment variable at run time).
 - Paraphrase or summarise filings with AI: the brief contains only verbatim quotes, CSV numbers and fixed template text.
+- Treat a catalyst score as a rating or prediction: it is a fixed-rule triage ordering, and the coverage playbook is template text, not derived from the filing.
 

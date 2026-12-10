@@ -2,7 +2,7 @@
   "ticker": "CVX",
   "company": "CHEVRON CORP",
   "cik": "0000093410",
-  "fetched_utc": "2026-12-10T16:56:49+00:00",
+  "fetched_utc": "2026-12-10T17:32:55+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000093410-26-000196",
       "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000196/a09302026ex9918-k.htm",
       "cache_file": "cache/www.sec.gov/c5697ac121_a09302026ex9918-k.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0000093410-26-000196",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000196/cvx-20261030.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/0f4f760bd8_cvx-20261030.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-06",
+      "report_date": "2026-10-06",
+      "accession": "0000093410-26-000192",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000192/cvx-20261006.htm",
+      "items": "7.01,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/6072289c51_cvx-20261006.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-05",
+      "report_date": "2026-09-30",
+      "accession": "0000093410-26-000188",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000188/cvx-20260930.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/c718f81b35_cvx-20260930.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-31",
+      "report_date": "2026-07-31",
+      "accession": "0000093410-26-000162",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000162/cvx-20260731.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/c352c383b6_cvx-20260731.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-29",
+      "report_date": "2026-05-27",
+      "accession": "0000093410-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000125/cvx-20260527.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/5e0cce2f34_cvx-20260527.htm"
     },
     {
       "role": "xbrl_companyfacts",

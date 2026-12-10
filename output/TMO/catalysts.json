@@ -1,0 +1,167 @@
+{
+  "ticker": "TMO",
+  "company": "THERMO FISHER SCIENTIFIC INC.",
+  "composite_score": 6,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "accession": "0000097745-26-000181",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000181/tmo-20261027.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "accession": "0000097745-26-000173",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/tmo-20261021.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-07-23",
+      "accession": "0000097745-26-000138",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000138/tmo-20260723.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-05-26",
+      "accession": "0000097745-26-000117",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000117/tmo-20260520.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-04-23",
+      "accession": "0000097745-26-000086",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000086/tmo-20260423.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "accession": "0000097745-26-000181",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000181/tmo-20261027.htm",
+      "cache_file": "cache/www.sec.gov/32585e001f_tmo-20261027.htm",
+      "snippet": "On October 27, 2026, Thermo Fisher Scientific Inc. (the “Company”), announced that Michael D. Shafer, Executive Vice President of the Company, will retire effective December 31, 2026.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 4,
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "accession": "0000097745-26-000018",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm",
+      "cache_file": "cache/www.sec.gov/1e3cff2810_tmo-20251231.htm",
+      "snippet": "•reducing demand for some of our products and services;",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C2"
+    }
+  ]
+}

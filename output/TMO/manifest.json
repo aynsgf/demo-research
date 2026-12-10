@@ -2,7 +2,7 @@
   "ticker": "TMO",
   "company": "THERMO FISHER SCIENTIFIC INC.",
   "cik": "0000097745",
-  "fetched_utc": "2026-12-10T16:56:26+00:00",
+  "fetched_utc": "2026-12-10T17:32:34+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000097745-26-000173",
       "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/q32026earnings8kex99_1.htm",
       "cache_file": "cache/www.sec.gov/0a031a8fe0_q32026earnings8kex99_1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-27",
+      "accession": "0000097745-26-000181",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000181/tmo-20261027.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/32585e001f_tmo-20261027.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0000097745-26-000173",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/tmo-20261021.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/19ab019516_tmo-20261021.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-23",
+      "report_date": "2026-07-23",
+      "accession": "0000097745-26-000138",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000138/tmo-20260723.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/7b4823f2e5_tmo-20260723.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-26",
+      "report_date": "2026-05-20",
+      "accession": "0000097745-26-000117",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000117/tmo-20260520.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/c5a89d2460_tmo-20260520.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-04-23",
+      "report_date": "2026-04-23",
+      "accession": "0000097745-26-000086",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000086/tmo-20260423.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/c3a4c82bd9_tmo-20260423.htm"
     },
     {
       "role": "xbrl_companyfacts",

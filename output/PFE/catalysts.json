@@ -1,0 +1,192 @@
+{
+  "ticker": "PFE",
+  "company": "PFIZER INC",
+  "composite_score": 8,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 2,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "accession": "0000078003-26-000132",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000132/pfe-20261030.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "accession": "0000078003-26-000125",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-20261103.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession": "0000078003-26-000094",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000094/pfe-20260804.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-06-18",
+      "accession": "0000078003-26-000087",
+      "items": "7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000087/pfe-20260618.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-06-18",
+      "accession": "0000078003-26-000085",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000085/pfe-20260618.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "accession": "0000078003-26-000132",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000132/pfe-20261030.htm",
+      "cache_file": "cache/www.sec.gov/0ddf780db0_pfe-20261030.htm",
+      "snippet": "On November 3, 2026, Pfizer Inc. (the “Company”) announced that the Board of Directors of the Company unanimously elected Cecile Guegan to serve as Chief Financial Officer, Executive Vice President of the Company, effective November 1, 2026 (the “Effective Date”).",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "csuite_departure",
+      "score": 8,
+      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
+      "form": "8-K",
+      "filing_date": "2026-06-18",
+      "accession": "0000078003-26-000085",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000085/pfe-20260618.htm",
+      "cache_file": "cache/www.sec.gov/dce5891025_pfe-20260618.htm",
+      "snippet": "On June 16, 2026, Dave Denton notified Pfizer Inc. (the “Company”) that he will step down from his current position as Chief Financial Officer effective August 15, 2026 for a professional opportunity outside of the pharmaceutical industry in consumer goods, and that his departure is not related to the Company’s financial or operating results or to any disagreements with the Company regarding the Company’s financial, operational, accounting or reporting policies or practices.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage + Activism Defense",
+        "actions": [
+          "Request an introduction to the interim or incoming executive within two weeks",
+          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
+          "Monitor for activist interest during the leadership transition"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 8,
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "accession": "0000078003-26-000026",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+      "cache_file": "cache/www.sec.gov/c57f8d9608_pfe-20251231.htm",
+      "snippet": "Some payers are directing beneficiaries to third-party patient assistance programs, rather than covering certain treatments.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C3"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Check report: LLY
 
-Result: PASS (0 failures, 0 warnings, 67 CSV rows)
+Result: PASS (0 failures, 0 warnings, 67 CSV rows, 1 catalyst signals)
 
 ## Failures
 

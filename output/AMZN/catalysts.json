@@ -1,0 +1,141 @@
+{
+  "ticker": "AMZN",
+  "company": "AMAZON COM INC",
+  "composite_score": 5,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-04",
+      "accession": "0001104659-26-134848",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "accession": "0001018724-26-000038",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20261029.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-09-14",
+      "accession": "0001104659-26-107526",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926107526/tm2624614d5_8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-09-09",
+      "accession": "0001018724-26-000036",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000036/amzn-20260908.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-07-30",
+      "accession": "0001018724-26-000024",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260730.htm"
+    }
+  ],
+  "risk_surge_note": "0 new Item 1A paragraphs (below the threshold of 3)",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-09-09",
+      "accession": "0001018724-26-000036",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000036/amzn-20260908.htm",
+      "cache_file": "cache/www.sec.gov/e6f93849ba_amzn-20260908.htm",
+      "snippet": "On September 8, 2026, the Board of Directors of Amazon.com, Inc. (the “Company”) elected Kevin R. Mandia as a director of the Company and also appointed him to the Audit Committee and Security Committee of the Board.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C1"
+    }
+  ]
+}

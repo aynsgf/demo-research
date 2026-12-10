@@ -2,7 +2,7 @@
   "ticker": "JNJ",
   "company": "JOHNSON & JOHNSON",
   "cik": "0000200406",
-  "fetched_utc": "2026-12-10T16:55:57+00:00",
+  "fetched_utc": "2026-12-10T17:32:10+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000200406-26-000189",
       "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm",
       "cache_file": "cache/www.sec.gov/871b040624_a2026q3exhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "report_date": "2026-12-08",
+      "accession": "0000200406-26-000207",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/jnj-20261208.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/36fba76706_jnj-20261208.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-01",
+      "report_date": "2026-12-01",
+      "accession": "0000200406-26-000201",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/7c60f5a282_jnj-20261201.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000200406-26-000189",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/jnj-20261013.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/952a20c5c1_jnj-20261013.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "report_date": "2026-08-04",
+      "accession": "0000200406-26-000167",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000167/jnj-20260804.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/653fe6338b_jnj-20260804.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-29",
+      "report_date": "2026-07-29",
+      "accession": "0000200406-26-000163",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000163/jnj-20260729.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/9f86169232_jnj-20260729.htm"
     },
     {
       "role": "xbrl_companyfacts",

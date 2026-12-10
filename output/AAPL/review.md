@@ -10,6 +10,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - [ ] Confirm the 8-K used is the latest earnings release and that Exhibit 99.1 is the press release.
 - [ ] Read the business-summary quotes in context: are they representative?
 - [ ] Read Item 1A of both 10-Ks side by side for the paragraphs flagged as new/reworded/removed; the matching is a word-overlap heuristic.
+- [ ] For each catalyst in catalysts.json, read the cited 8-K (or 10-K Item 1A) around the quoted sentence: the event type and score come from fixed keyword rules and can misread context (e.g. a CEO of a subsidiary or spin-off).
 - [ ] Run `python3 check.py AAPL` and confirm it passes.
 
 | Role | Form | Filed | Period end | Accession |
@@ -20,6 +21,11 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 | quarterly_prior_year | 10-Q | 2025-08-01 | 2025-06-28 | 0000320193-25-000073 |
 | earnings_8k_index | 8-K | 2026-11-02 | 2026-11-02 | 0000320193-26-000024 |
 | earnings_release | 8-K EX-99.1 | 2026-11-02 | 2026-11-02 | 0000320193-26-000024 |
+| recent_8k_1 | 8-K | 2026-11-09 | 2026-11-05 | 0001140361-26-042798 |
+| recent_8k_2 | 8-K | 2026-11-02 | 2026-11-02 | 0000320193-26-000024 |
+| recent_8k_3 | 8-K/A | 2026-09-01 | 2026-04-17 | 0001140361-26-035325 |
+| recent_8k_4 | 8-K | 2026-07-30 | 2026-07-30 | 0000320193-26-000018 |
+| recent_8k_5 | 8-K | 2026-04-30 | 2026-04-30 | 0000320193-26-000011 |
 
 ## 2. Weak or missing evidence
 
@@ -50,19 +56,24 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 
 ## 5. Possibly stale assumptions
 
-- Report generated 2026-12-10; filings fetched 2026-12-10T16:52:01+00:00.
+- Report generated 2026-12-10; filings fetched 2026-12-10T17:28:15+00:00.
 - Latest 10-K: filed 2026-11-03 (37 days ago).
 - Prior 10-K (for risk-factor comparison): filed 2025-10-31 (405 days ago).
 - Latest 10-Q: filed 2026-07-31 (132 days ago).
 - Comparable prior-year 10-Q (same quarter, one year earlier): filed 2025-08-01 (496 days ago).
 - 8-K filing index page: filed 2026-11-02 (38 days ago).
 - Latest earnings release (8-K Item 2.02, Exhibit 99.1): filed 2026-11-02 (38 days ago).
+- Recent 8-K #1 (main document): filed 2026-11-09 (31 days ago).
+- Recent 8-K #2 (main document): filed 2026-11-02 (38 days ago).
+- Recent 8-K #3 (main document): filed 2026-09-01 (100 days ago).
+- Recent 8-K #4 (main document): filed 2026-07-30 (133 days ago).
+- Recent 8-K #5 (main document): filed 2026-04-30 (224 days ago).
 - Shares outstanding is as of 2026-10-23 (R11); it changes with buybacks.
 - Risk factors are as of the latest 10-K filing date; events since then are not reflected.
 - The latest 10-Q (period ending 2026-06-27) is OLDER than the latest 10-K (period ending 2026-09-26). The 'latest quarter' comparison is therefore not the most recent quarter; the most recent quarter appears only in the unaudited earnings release and as an implied figure (fiscal year minus nine months).
 - SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, monitored contact address at fetch time. Confirm before presenting.
 - The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.
-- Filings made after 2026-11-03 that this tool did not read:
+- Filings made after 2026-11-09 that this tool did not read:
   - 2026-12-03 4
   - 2026-11-30 4
   - 2026-11-27 144
@@ -72,12 +83,6 @@ This file is for the person checking brief.md. The tool collects and arranges pu
   - 2026-11-18 4
   - 2026-11-16 144
   - 2026-11-12 4
-  - 2026-11-09 8-K
-  - 2026-11-09 25-NSE
-  - 2026-11-06 FWP
-  - 2026-11-06 424B2
-  - 2026-11-05 424B2
-  - 2026-11-05 4
 
 ## 6. What this tool is not allowed to do
 
@@ -88,4 +93,5 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - Send data anywhere: the only network calls are GET requests to sec.gov.
 - Write the SEC contact email into code or output files (it is read from the SEC_CONTACT_EMAIL environment variable at run time).
 - Paraphrase or summarise filings with AI: the brief contains only verbatim quotes, CSV numbers and fixed template text.
+- Treat a catalyst score as a rating or prediction: it is a fixed-rule triage ordering, and the coverage playbook is template text, not derived from the filing.
 

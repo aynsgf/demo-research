@@ -2,7 +2,7 @@
   "ticker": "MS",
   "company": "MORGAN STANLEY",
   "cik": "0000895421",
-  "fetched_utc": "2026-12-10T16:54:33+00:00",
+  "fetched_utc": "2026-12-10T17:31:18+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -134,6 +134,61 @@
       "accession": "0000895421-26-000288",
       "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
       "cache_file": "cache/www.sec.gov/4f00915a17_a3q26msearningsrelease.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-20",
+      "report_date": "2026-11-20",
+      "accession": "0000895421-26-000358",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000358/ms-20261120.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/caae3a855b_ms-20261120.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0000895421-26-000288",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/ms-20261014.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/47cd530af2_ms-20261014.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-15",
+      "report_date": "2026-07-15",
+      "accession": "0000895421-26-000207",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000207/ms-20260715.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/05ecde87ca_ms-20260715.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-24",
+      "report_date": "2026-06-24",
+      "accession": "0000950103-26-009448",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000095010326009448/dp248866_8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/1688af6126_dp248866_8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-15",
+      "report_date": "2026-05-14",
+      "accession": "0000950103-26-007291",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000095010326007291/dp246746_8k.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/909307eb6c_dp246746_8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

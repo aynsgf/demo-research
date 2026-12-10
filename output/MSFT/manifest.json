@@ -2,7 +2,7 @@
   "ticker": "MSFT",
   "company": "MICROSOFT CORP",
   "cik": "0000789019",
-  "fetched_utc": "2026-12-10T16:52:07+00:00",
+  "fetched_utc": "2026-12-10T17:29:32+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001193125-26-436122",
       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
       "cache_file": "cache/www.sec.gov/8afeb5cf39_msft-ex99_1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-08",
+      "accession": "0001193125-26-492053",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/78f85957c8_d189247d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "report_date": "2026-11-04",
+      "accession": "0001193125-26-448357",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/689311fbb3_d177209d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-10-29",
+      "accession": "0001193125-26-447173",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/8fc6eca334_d178557d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "report_date": "2026-10-28",
+      "accession": "0001193125-26-436149",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/4b0a3d9e54_msft-20261028.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "report_date": "2026-10-28",
+      "accession": "0001193125-26-436122",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/48d5d954a0_msft-20261028.htm"
     },
     {
       "role": "xbrl_companyfacts",

@@ -1,6 +1,6 @@
 # Check report: C
 
-Result: PASS (0 failures, 0 warnings, 55 CSV rows)
+Result: PASS (0 failures, 0 warnings, 55 CSV rows, 1 catalyst signals)
 
 ## Failures
 

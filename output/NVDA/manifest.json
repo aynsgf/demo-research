@@ -2,7 +2,7 @@
   "ticker": "NVDA",
   "company": "NVIDIA CORP",
   "cik": "0001045810",
-  "fetched_utc": "2026-12-10T16:52:15+00:00",
+  "fetched_utc": "2026-12-10T17:29:37+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001045810-26-000088",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
       "cache_file": "cache/www.sec.gov/8e9715388f_q3fy27pr.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-07",
+      "accession": "0001045810-26-000100",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/9f571698e4_nvda-20261207.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "report_date": "2026-11-22",
+      "accession": "0001045810-26-000090",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/7cfc5e2b54_nvda-20261122.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0001045810-26-000088",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/b06471bb76_nvda-20261117.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "report_date": "2026-11-11",
+      "accession": "0001045810-26-000082",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/e46e223f50_nvda-20261111.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-03",
+      "report_date": "2026-09-02",
+      "accession": "0001045810-26-000078",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm",
+      "items": "8.01",
+      "cache_file": "cache/www.sec.gov/b1ef391e29_nvda-20260902.htm"
     },
     {
       "role": "xbrl_companyfacts",

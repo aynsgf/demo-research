@@ -2,7 +2,7 @@
   "ticker": "XOM",
   "company": "ExxonMobil Holdings Corp",
   "cik": "0002115436",
-  "fetched_utc": "2026-12-10T16:56:46+00:00",
+  "fetched_utc": "2026-12-10T17:32:50+00:00",
   "edgar_history_start": "2026-07-01",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0002115436-26-000018",
       "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
       "cache_file": "cache/www.sec.gov/1db1deaa72_livef8k3q26991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0002115436-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm",
+      "items": "2.02,7.01",
+      "cache_file": "cache/www.sec.gov/4c5250ed68_xom-20261030.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-16",
+      "report_date": "2026-10-16",
+      "accession": "0002115436-26-000013",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000013/xom-20261016.htm",
+      "items": "7.01",
+      "cache_file": "cache/www.sec.gov/c546b48a60_xom-20261016.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-25",
+      "report_date": "2026-09-25",
+      "accession": "0001193125-26-402986",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526402986/d15072d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/fefc535808_d15072d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "report_date": "2026-08-28",
+      "accession": "0001193125-26-373026",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526373026/d82162d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/14f62fea4f_d82162d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-31",
+      "report_date": "2026-07-31",
+      "accession": "0002115436-26-000006",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000006/xom-20260731.htm",
+      "items": "2.02,7.01",
+      "cache_file": "cache/www.sec.gov/96cc6d5525_xom-20260731.htm"
     },
     {
       "role": "xbrl_companyfacts",

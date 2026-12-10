@@ -2,7 +2,7 @@
   "ticker": "BAC",
   "company": "BANK OF AMERICA CORP /DE/",
   "cik": "0000070858",
-  "fetched_utc": "2026-12-10T16:53:59+00:00",
+  "fetched_utc": "2026-12-10T17:31:02+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -124,6 +124,61 @@
       "accession": "0000070858-26-000481",
       "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm",
       "cache_file": "cache/www.sec.gov/891e14ce87_bac09302026ex991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-20",
+      "report_date": "2026-11-19",
+      "accession": "0000070858-26-000608",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/bac-20261119.htm",
+      "items": "5.03,9.01",
+      "cache_file": "cache/www.sec.gov/0a9a8a4e6b_bac-20261119.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-23",
+      "report_date": "2026-10-23",
+      "accession": "0001193125-26-430566",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm",
+      "items": "3.03,5.03,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/a22f14fd78_d176604d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0000070858-26-000494",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/95a4ac7670_bac-20261021.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0000070858-26-000481",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac-20261014.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/e2eb8ca83f_bac-20261014.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-24",
+      "report_date": "2026-07-23",
+      "accession": "0000070858-26-000364",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000364/bac-20260723.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/1c95feb661_bac-20260723.htm"
     },
     {
       "role": "xbrl_companyfacts",

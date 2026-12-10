@@ -1,0 +1,165 @@
+{
+  "ticker": "KO",
+  "company": "COCA COLA CO",
+  "composite_score": 5,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 2,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession": "0001552781-26-000567",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-27",
+      "accession": "0001628280-26-067403",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026067403/ko-20261027.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-07-28",
+      "accession": "0001628280-26-049922",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026049922/ko-20260728.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-07-16",
+      "accession": "0001628280-26-048466",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-06-25",
+      "accession": "0001552781-26-000366",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm"
+    }
+  ],
+  "risk_surge_note": "1 new Item 1A paragraphs (below the threshold of 3)",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession": "0001552781-26-000567",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm",
+      "cache_file": "cache/www.sec.gov/75b5a75838_e26458_ko-8k.htm",
+      "snippet": "On November 23, 2026, The Coca-Cola Company (the “Company”) announced that David V. Elkins will succeed John Murphy as Executive Vice President and Chief Financial Officer, effective April 2, 2027.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-06-25",
+      "accession": "0001552781-26-000366",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm",
+      "cache_file": "cache/www.sec.gov/3600e49470_e26287_ko-8k.htm",
+      "snippet": "On June 25, 2026, The Coca-Cola Company (the “Company”) announced that Jennifer Mann, Executive Vice President and President, North America Operating Unit, will be departing the Company.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C2"
+    }
+  ]
+}

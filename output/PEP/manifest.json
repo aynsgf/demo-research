@@ -2,7 +2,7 @@
   "ticker": "PEP",
   "company": "PEPSICO INC",
   "cik": "0000077476",
-  "fetched_utc": "2026-12-10T16:57:35+00:00",
+  "fetched_utc": "2026-12-10T17:33:28+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000077476-26-000050",
       "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000050/q320268-kxexhibit991.htm",
       "cache_file": "cache/www.sec.gov/a0f0fc3b15_q320268-kxexhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-16",
+      "report_date": "2026-10-16",
+      "accession": "0001104659-26-116626",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465926116626/tm2627433d2_8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/ae657c815e_tm2627433d2_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-08",
+      "report_date": "2026-10-08",
+      "accession": "0000077476-26-000050",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000050/pep-20261008.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/b13ce6882e_pep-20261008.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-17",
+      "report_date": "2026-09-17",
+      "accession": "0000077476-26-000042",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000042/pep-20260917.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/6c89292be4_pep-20260917.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-09",
+      "report_date": "2026-07-09",
+      "accession": "0000077476-26-000037",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000037/pep-20260709.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/caf19da051_pep-20260709.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-22",
+      "report_date": "2026-05-22",
+      "accession": "0001104659-26-065758",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465926065758/tm2615167d1_8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/b5f15b29e4_tm2615167d1_8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

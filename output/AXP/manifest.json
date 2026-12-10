@@ -2,7 +2,7 @@
   "ticker": "AXP",
   "company": "AMERICAN EXPRESS CO",
   "cik": "0000004962",
-  "fetched_utc": "2026-12-10T16:55:22+00:00",
+  "fetched_utc": "2026-12-10T17:31:47+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000004962-26-000405",
       "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/q326exhibit991.htm",
       "cache_file": "cache/www.sec.gov/b6e5695acc_q326exhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-03",
+      "report_date": "2026-12-02",
+      "accession": "0000004962-26-000443",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000443/axp-20261202.htm",
+      "items": "5.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/70de2d83d2_axp-20261202.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-25",
+      "report_date": "2026-11-25",
+      "accession": "0000004962-26-000440",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000440/axp-20261125.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/61686313c6_axp-20261125.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-11-16",
+      "accession": "0000004962-26-000434",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000434/axp-20261116.htm",
+      "items": "7.01",
+      "cache_file": "cache/www.sec.gov/9549608ff8_axp-20261116.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0000004962-26-000411",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000411/axp-20261030.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/a2a4bcbed2_axp-20261030.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-23",
+      "report_date": "2026-10-23",
+      "accession": "0000004962-26-000405",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/axp-20261023.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/d2bb80c265_axp-20261023.htm"
     },
     {
       "role": "xbrl_companyfacts",

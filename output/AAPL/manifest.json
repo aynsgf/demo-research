@@ -2,7 +2,7 @@
   "ticker": "AAPL",
   "company": "Apple Inc.",
   "cik": "0000320193",
-  "fetched_utc": "2026-12-10T16:52:01+00:00",
+  "fetched_utc": "2026-12-10T17:28:15+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000320193-26-000024",
       "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
       "cache_file": "cache/www.sec.gov/9a9cd36426_a8-kex991q4202609262026.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-09",
+      "report_date": "2026-11-05",
+      "accession": "0001140361-26-042798",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/bfc22d5624_ef20085077_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-11-02",
+      "accession": "0000320193-26-000024",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/633158a863_aapl-20261102.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K/A",
+      "filing_date": "2026-09-01",
+      "report_date": "2026-04-17",
+      "accession": "0001140361-26-035325",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/ef20081427_8ka.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/5d82914a6a_ef20081427_8ka.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-30",
+      "report_date": "2026-07-30",
+      "accession": "0000320193-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/aapl-20260730.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/eab3c64958_aapl-20260730.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-04-30",
+      "report_date": "2026-04-30",
+      "accession": "0000320193-26-000011",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/aapl-20260430.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/7a7120a671_aapl-20260430.htm"
     },
     {
       "role": "xbrl_companyfacts",

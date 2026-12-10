@@ -1,0 +1,191 @@
+{
+  "ticker": "CAT",
+  "company": "CATERPILLAR INC",
+  "composite_score": 9,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 3,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "accession": "0000018230-26-000052",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/cat-20261029.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-15",
+      "accession": "0001104659-26-116198",
+      "items": "5.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926116198/tm2627668d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-09-01",
+      "accession": "0001104659-26-104197",
+      "items": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession": "0000018230-26-000040",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000040/cat-20260804.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-06-11",
+      "accession": "0001104659-26-072929",
+      "items": "5.07,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926072929/tm2617177d1_8k.htm"
+    }
+  ],
+  "risk_surge_note": "0 new Item 1A paragraphs (below the threshold of 3)",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-10-15",
+      "accession": "0001104659-26-116198",
+      "items_listed": "5.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926116198/tm2627668d1_8k.htm",
+      "cache_file": "cache/www.sec.gov/e0b009ffc6_tm2627668d1_8k.htm",
+      "snippet": "On October 15, 2026, Caterpillar Inc. (the “Company”) announced that Denise C. Johnson is transitioning from her position as group president of Resource Industries, effective as of November 1, 2026.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "1.01",
+      "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+      "subtype": "agreement",
+      "score": 9,
+      "score_rule": "Item 1.01 filed (fixed score 9)",
+      "form": "8-K",
+      "filing_date": "2026-09-01",
+      "accession": "0001104659-26-104197",
+      "items_listed": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm",
+      "cache_file": "cache/www.sec.gov/4ff39df82f_tm2624321d1_8k.htm",
+      "snippet": "Creation of Revolving Credit Facility On August 27, 2026, Caterpillar Inc. (“Caterpillar”) entered into a Credit Agreement (2026 364-Day Facility) (the “364-Day Credit Agreement”) among Caterpillar, Caterpillar Financial Services Corporation (“Cat Financial”), Caterpillar International Finance Designated Activity Company (“CIF”), Caterpillar International Finance Luxembourg S.à r.l.",
+      "snippet_location": "Item 1.01 section",
+      "playbook": {
+        "group": "M&A Advisory + Leveraged Finance",
+        "actions": [
+          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
+          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
+          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "8-K",
+      "item": "2.03",
+      "event_type": "New Debt / Direct Financial Obligation",
+      "subtype": "debt",
+      "score": 7,
+      "score_rule": "Item 2.03 filed (fixed score 7)",
+      "form": "8-K",
+      "filing_date": "2026-09-01",
+      "accession": "0001104659-26-104197",
+      "items_listed": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm",
+      "cache_file": "cache/www.sec.gov/4ff39df82f_tm2624321d1_8k.htm",
+      "snippet": "Creation of Revolving Credit Facility On August 27, 2026, Caterpillar Inc. (“Caterpillar”) entered into a Credit Agreement (2026 364-Day Facility) (the “364-Day Credit Agreement”) among Caterpillar, Caterpillar Financial Services Corporation (“Cat Financial”), Caterpillar International Finance Designated Activity Company (“CIF”), Caterpillar International Finance Luxembourg S.à r.l.",
+      "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)",
+      "playbook": {
+        "group": "DCM",
+        "actions": [
+          "Run a DCM refinancing review of the new obligation's terms and maturity",
+          "Map the debt maturity profile from the latest 10-K debt note",
+          "Open a rates / FX hedging discussion with the treasury team"
+        ]
+      },
+      "id": "C3"
+    }
+  ]
+}

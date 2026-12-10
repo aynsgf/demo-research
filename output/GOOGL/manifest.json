@@ -2,7 +2,7 @@
   "ticker": "GOOGL",
   "company": "Alphabet Inc.",
   "cik": "0001652044",
-  "fetched_utc": "2026-12-10T16:52:21+00:00",
+  "fetched_utc": "2026-12-10T17:29:43+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001652044-26-000080",
       "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
       "cache_file": "cache/www.sec.gov/81ff663b35_googexhibit991q32026.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-24",
+      "report_date": "2026-11-24",
+      "accession": "0001193125-26-475973",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/bf821cd5db_d91615d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "report_date": "2026-11-05",
+      "accession": "0001193125-26-449835",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/c0a9f9e6c6_d174184d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "report_date": "2026-10-28",
+      "accession": "0001652044-26-000080",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/b72ea5c996_goog-20261028.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-10",
+      "report_date": "2026-08-10",
+      "accession": "0001193125-26-342390",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526342390/d171253d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/24009586d2_d171253d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-22",
+      "report_date": "2026-07-22",
+      "accession": "0001652044-26-000066",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/goog-20260722.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/5b558d64de_goog-20260722.htm"
     },
     {
       "role": "xbrl_companyfacts",

@@ -2,7 +2,7 @@
   "ticker": "CRM",
   "company": "Salesforce, Inc.",
   "cik": "0001108524",
-  "fetched_utc": "2026-12-10T16:52:53+00:00",
+  "fetched_utc": "2026-12-10T17:30:10+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001108524-26-000258",
       "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
       "cache_file": "cache/www.sec.gov/796949a062_crm-q3fy27xexhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-02",
+      "report_date": "2026-12-02",
+      "accession": "0001108524-26-000258",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/5b1f47dcfb_crm-20261202.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-20",
+      "report_date": "2026-10-20",
+      "accession": "0001193125-26-425881",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/902f43d588_d516983d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-17",
+      "report_date": "2026-09-16",
+      "accession": "0001108524-26-000210",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000210/crm-20260916.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/800ccec886_crm-20260916.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-04",
+      "report_date": "2026-09-02",
+      "accession": "0001108524-26-000197",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000197/crm-20260902.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/fce7b2caf9_crm-20260902.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-26",
+      "report_date": "2026-08-26",
+      "accession": "0001108524-26-000187",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-20260826.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/81275e7d33_crm-20260826.htm"
     },
     {
       "role": "xbrl_companyfacts",

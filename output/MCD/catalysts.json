@@ -1,0 +1,141 @@
+{
+  "ticker": "MCD",
+  "company": "MCDONALDS CORP",
+  "composite_score": 3,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "accession": "0001104659-26-129050",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000110465926129050/tm2630018d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-04",
+      "accession": "0000063908-26-000080",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/mcd-20261104.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-09-23",
+      "accession": "0000063908-26-000076",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000076/mcd-20260923.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession": "0000063908-26-000069",
+      "items": "5.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000069/mcd-20260803.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession": "0000063908-26-000067",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000067/mcd-20260804.htm"
+    }
+  ],
+  "risk_surge_note": "Item 1A comparison not available",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession": "0000063908-26-000069",
+      "items_listed": "5.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000069/mcd-20260803.htm",
+      "cache_file": "cache/www.sec.gov/b36db4a19b_mcd-20260803.htm",
+      "snippet": "On August 3, 2026, Joseph M. Erlinger, Executive Vice President of McDonald’s Corporation (the “Company”) and President of McDonald’s USA, provided notice to the Company of his intention to leave his current role, effective August 4, 2026.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C1"
+    }
+  ]
+}

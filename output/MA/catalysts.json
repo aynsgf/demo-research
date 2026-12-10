@@ -1,0 +1,141 @@
+{
+  "ticker": "MA",
+  "company": "Mastercard Inc",
+  "composite_score": 5,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "accession": "0001141391-26-000122",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma-20261029.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-07-30",
+      "accession": "0001141391-26-000081",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000081/ma-20260730.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-06-17",
+      "accession": "0001141391-26-000041",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000041/ma-20260616.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-06-08",
+      "accession": "0001193125-26-261669",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312526261669/d128075d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-06-02",
+      "accession": "0001141391-26-000037",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000037/ma-20260529.htm"
+    }
+  ],
+  "risk_surge_note": "1 new Item 1A paragraphs (below the threshold of 3)",
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-06-02",
+      "accession": "0001141391-26-000037",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000037/ma-20260529.htm",
+      "cache_file": "cache/www.sec.gov/dac40c3de6_ma-20260529.htm",
+      "snippet": "Chief Financial Officer Ling Hai, age 56, the Company’s current President, Asia Pacific, Europe, Middle East and Africa, will be appointed to succeed Mr. Mehra as Chief Financial Officer of the Company.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C1"
+    }
+  ]
+}

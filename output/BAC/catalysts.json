@@ -1,0 +1,167 @@
+{
+  "ticker": "BAC",
+  "company": "BANK OF AMERICA CORP /DE/",
+  "composite_score": 6,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-11-20",
+      "accession": "0000070858-26-000608",
+      "items": "5.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/bac-20261119.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-10-23",
+      "accession": "0001193125-26-430566",
+      "items": "3.03,5.03,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "accession": "0000070858-26-000494",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "accession": "0000070858-26-000481",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac-20261014.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-07-24",
+      "accession": "0000070858-26-000364",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000364/bac-20260723.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "accession": "0000070858-26-000494",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm",
+      "cache_file": "cache/www.sec.gov/95a4ac7670_bac-20261021.htm",
+      "snippet": "On October 21, 2026, the Board of Directors (the “Board”) of Bank of America Corporation (the “Corporation”) increased the size of the Board from 12 directors to 14 directors and appointed James Fitterling and William Thomas to serve on the Board, effective immediately.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 14,
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "accession": "0000070858-26-000157",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm",
+      "cache_file": "cache/www.sec.gov/bea43d3c03_bac-20251231.htm",
+      "snippet": "During 2025, the U.S. housing market continued to be impacted by elevated mortgage rates, including 30-year fixed-rate mortgages that more than doubled from 2021.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C2"
+    }
+  ]
+}

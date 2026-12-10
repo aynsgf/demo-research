@@ -1,0 +1,217 @@
+{
+  "ticker": "NVDA",
+  "company": "NVIDIA CORP",
+  "composite_score": 8,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 3,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001045810-26-000100",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession": "0001045810-26-000090",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "accession": "0001045810-26-000088",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "accession": "0001045810-26-000082",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-09-03",
+      "accession": "0001045810-26-000078",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "csuite_departure",
+      "score": 8,
+      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0001045810-26-000100",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+      "cache_file": "cache/www.sec.gov/9f571698e4_nvda-20261207.htm",
+      "snippet": "Chief Executive Officer Compensation Jen-Hsun Huang, the Company’s President and Chief Executive Officer, resigned on November 11, 2026 due to his violations of the Company’s Code of Conduct and Conflict of Interest Policy.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage + Activism Defense",
+        "actions": [
+          "Request an introduction to the interim or incoming executive within two weeks",
+          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
+          "Monitor for activist interest during the leadership transition"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession": "0001045810-26-000090",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "cache_file": "cache/www.sec.gov/7cfc5e2b54_nvda-20261122.htm",
+      "snippet": "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "csuite_departure",
+      "score": 8,
+      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "accession": "0001045810-26-000082",
+      "items_listed": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "cache_file": "cache/www.sec.gov/e46e223f50_nvda-20261111.htm",
+      "snippet": "On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang, as NVIDIA’s President, Chief Executive Officer and member of the Board, effective immediately.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage + Activism Defense",
+        "actions": [
+          "Request an introduction to the interim or incoming executive within two weeks",
+          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
+          "Monitor for activist interest during the leadership transition"
+        ]
+      },
+      "id": "C3"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 19,
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "accession": "0001045810-26-000021",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "cache_file": "cache/www.sec.gov/f516b383fa_nvda-20260125.htm",
+      "snippet": "•Commercial arrangements expose us to counterparty risks, which may negatively impact our business, financial condition, or results of operations.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C4"
+    }
+  ]
+}

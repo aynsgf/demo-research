@@ -25,146 +25,260 @@ from common import NOT_FOUND, display_value
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "output")
 
-# Terminal palette: black canvas, amber data, green/red changes, monospace throughout.
-BG, PANEL, BORDER, TEXT = "#000000", "#0A0A0A", "#262626", "#E5E5E5"
-MUTED, ACCENT, POS, NEG = "#8A8A8A", "#FFB000", "#00D26A", "#FF4D4D"
-LINK, LINK_DIM, NEWC, PRIOR = "#4FC3F7", "#1E4A5C", "#4FC3F7", "#5C5C5C"
-CARD, AMBER, SLATE, GRID = PANEL, NEWC, PRIOR, "#1C1C1C"
-MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+# LUMEN palette: obsidian canvas, rose-to-lavender light, glass surfaces.
+BG, CARD, BORDER, TEXT = "#07070B", "rgba(255,255,255,0.03)", "rgba(255,255,255,0.08)", "#F9FAFB"
+MUTED, ACCENT, POS, NEG, AMBER, SLATE = "#A1A1AA", "#F472B6", "#34D399", "#FB7185", "#FBBF24", "#A78BFA"
+PINK_SOFT, GRID = "#F9A8D4", "rgba(255,255,255,0.06)"
+SERIF = "'Instrument Serif', 'Playfair Display', Georgia, serif"
+DISPLAY = "'Playfair Display', 'Instrument Serif', Georgia, serif"
+SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 FONT_DIR = "app/static/fonts"  # served by Streamlit static serving (see config.toml)
 
-st.set_page_config(page_title="LUMEN — SEC EDGAR Terminal", page_icon="▮", layout="wide",
+st.set_page_config(page_title="LUMEN — SEC EDGAR Intelligence", page_icon="✦", layout="wide",
                    initial_sidebar_state="auto")
 
 
 def _font_faces():
+    faces = [("Playfair Display", "playfair-display", w, "normal") for w in (400, 600, 700)]
+    faces += [("Playfair Display", "playfair-display", 400, "italic"),
+              ("Instrument Serif", "instrument-serif", 400, "normal"),
+              ("Instrument Serif", "instrument-serif", 400, "italic")]
+    faces += [("Plus Jakarta Sans", "plus-jakarta-sans", w, "normal") for w in (400, 500, 600, 700)]
+    faces += [("JetBrains Mono", "jetbrains-mono", w, "normal") for w in (400, 500, 600)]
     return "\n".join(
-        f"@font-face {{ font-family:'JetBrains Mono'; font-style:normal; font-weight:{w}; font-display:swap; "
-        f"src:url('{FONT_DIR}/jetbrains-mono-latin-{w}-normal.woff2') format('woff2'); }}"
-        for w in (400, 500, 600))
+        f"@font-face {{ font-family:'{fam}'; font-style:{sty}; font-weight:{w}; font-display:swap; "
+        f"src:url('{FONT_DIR}/{slug}-latin-{w}-{sty}.woff2') format('woff2'); }}"
+        for fam, slug, w, sty in faces)
 
 
+GRAD = "linear-gradient(135deg, #F9A8D4 0%, #F472B6 45%, #C084FC 80%, #93C5FD 100%)"
+GLOW = "radial-gradient(circle at 50% 18%, rgba(244,114,182,0.16), rgba(168,85,247,0.08) 40%, transparent 70%)"
 
 st.markdown("<style>" + _font_faces() + f"""
   html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {{
-      background:{BG}; color:{TEXT}; font-family:{MONO}; }}
+      background:{BG}; color:{TEXT}; font-family:{SANS}; }}
+  [data-testid="stAppViewContainer"] {{ background:{GLOW}, {BG}; background-attachment:fixed; }}
   [data-testid="stHeader"] {{ background:transparent; }}
   [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {{ display:none !important; }}
-  .block-container {{ padding-top:1rem; padding-bottom:3rem; max-width:1560px; }}
-  p, li, label, span, div, input, textarea, button {{ font-family:{MONO}; }}
-  h1, h2, h3, h4, h5 {{ font-family:{MONO} !important; color:{ACCENT}; letter-spacing:.06em; text-transform:uppercase; }}
+  .block-container {{ padding-top:1.1rem; padding-bottom:4rem; max-width:1480px; }}
+  p, li, label, span, div {{ font-family:{SANS}; }}
+  h1, h2, h3, h4, h5 {{ font-family:{DISPLAY} !important; color:#FFFFFF; letter-spacing:-0.02em; }}
   h1 *, h2 *, h3 *, h4 *, h5 * {{ font-family:inherit !important; }}
-  [data-testid="stMarkdownContainer"] h4 {{ font-size:.8rem; font-weight:600; margin:.6rem 0 .5rem;
-      padding-bottom:6px; border-bottom:1px solid {BORDER}; }}
-  [data-testid="stMarkdownContainer"] h5 {{ font-size:.74rem; font-weight:600; margin-top:1rem; }}
-  [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li {{ font-size:.84rem; }}
+  [data-testid="stMarkdownContainer"] h4 {{ font-size:1.25rem; font-weight:600; margin:.4rem 0 .6rem; }}
+  [data-testid="stMarkdownContainer"] h5 {{ font-size:1.05rem; font-weight:600; color:{PINK_SOFT}; margin-top:1.1rem; }}
   code, pre {{ font-family:{MONO} !important; }}
-  a {{ color:{LINK}; text-decoration:none; }}
-  a:hover {{ text-decoration:underline; }}
-  .mono {{ font-variant-numeric:tabular-nums; }}
+  a {{ color:{PINK_SOFT}; text-decoration:none; border-bottom:1px solid rgba(249,168,212,.35); }}
+  a:hover {{ color:#FFFFFF; border-bottom-color:#FFFFFF; }}
+  .mono {{ font-family:{MONO}; font-variant-numeric:tabular-nums; }}
 
-  /* ---------- top status bar ---------- */
-  .bar {{ display:flex; align-items:stretch; flex-wrap:wrap; border:1px solid {BORDER}; border-top:2px solid {ACCENT};
-      background:{PANEL}; margin:0 0 14px; font-size:.76rem; }}
-  .bar > div {{ padding:8px 14px; border-right:1px solid {BORDER}; display:flex; align-items:center; gap:8px;
-      white-space:nowrap; }}
-  .bar .brand {{ color:#000; background:{ACCENT}; font-weight:600; letter-spacing:.3em; }}
-  .bar .k {{ color:{MUTED}; text-transform:uppercase; letter-spacing:.08em; }}
-  .bar .v {{ color:{TEXT}; }}
-  .bar .grow {{ flex:1; border-right:none; }}
-  .bar .stat {{ border-right:none; border-left:1px solid {BORDER}; }}
-  .st-pass {{ color:{POS}; font-weight:600; }} .st-fail {{ color:{NEG}; font-weight:600; }} .st-none {{ color:{MUTED}; }}
+  /* ---------- glass primitives ---------- */
+  .glass {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      border:1px solid {BORDER}; }}
 
-  /* ---------- company header ---------- */
-  .co-head {{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:2px 0 2px; }}
-  .co-head .tk {{ font-size:2rem; font-weight:600; color:{ACCENT}; letter-spacing:.02em; }}
-  .co-head .nm {{ font-size:1.05rem; color:{TEXT}; text-transform:uppercase; letter-spacing:.04em; }}
-  .chip {{ font-size:.7rem; color:{MUTED}; border:1px solid {BORDER}; padding:2px 8px; text-transform:uppercase; }}
-  .note {{ color:{MUTED}; font-size:.72rem; margin:4px 0 14px; }}
+  /* ---------- floating pill navbar ---------- */
+  .nav {{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      background:rgba(255,255,255,0.035); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border:1px solid {BORDER}; border-radius:999px; padding:9px 10px 9px 14px; margin:2px 0 8px;
+      box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); }}
+  .brand {{ display:flex; align-items:center; gap:10px; }}
+  .brand svg {{ width:30px; height:30px; flex:none; }}
+  .brand b {{ font-family:{SANS}; font-weight:700; letter-spacing:.32em; font-size:.92rem; color:#FFFFFF; }}
+  .nav .mid {{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }}
+  .nav .mid span {{ font-size:.74rem; color:{MUTED}; padding:5px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); white-space:nowrap; }}
+  .nav .mid span b {{ color:#FFFFFF; font-weight:600; font-family:{MONO}; font-size:.72rem; }}
+  .pill-badge {{ font-size:.76rem; font-weight:700; border-radius:999px; padding:8px 15px; white-space:nowrap;
+      font-family:{SANS}; letter-spacing:.01em; }}
+  .pill-badge.pass {{ color:#1A0B14; background:linear-gradient(135deg, #FFFFFF 0%, #FCE7F3 35%, #F9A8D4 100%);
+      box-shadow:0 0 22px rgba(244,114,182,.45); }}
+  .pill-badge.fail {{ color:{NEG}; background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.5); }}
+  .badge {{ font-family:{MONO}; font-size:.74rem; font-weight:600; border-radius:999px; padding:5px 12px; }}
+  .badge.pass {{ color:#1A0B14; background:linear-gradient(135deg, #FFFFFF, #F9A8D4); box-shadow:0 0 18px rgba(244,114,182,.35); }}
+  .badge.fail {{ color:{NEG}; background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.5); }}
+  .pill-badge.none {{ color:{MUTED}; background:rgba(255,255,255,.04); border:1px solid {BORDER}; }}
 
-  /* ---------- KPI panels ---------- */
-  .kpi {{ background:{PANEL}; border:1px solid {BORDER}; padding:12px 14px; height:100%; }}
-  .kpi .lbl {{ color:{MUTED}; font-size:.66rem; text-transform:uppercase; letter-spacing:.14em; }}
-  .kpi .val {{ font-variant-numeric:tabular-nums; font-size:1.7rem; font-weight:600; color:{ACCENT}; margin:6px 0 4px; }}
-  .kpi .meta {{ color:{MUTED}; font-size:.68rem; margin-top:8px; }}
-  .yoy {{ font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:600; }}
-  .yoy.pos {{ color:{POS}; }} .yoy.neg {{ color:{NEG}; }} .yoy.na {{ color:{MUTED}; }}
-
-  /* ---------- panels, quotes, takeaways ---------- */
-  .card {{ background:{PANEL}; border:1px solid {BORDER}; padding:12px 14px; margin-bottom:10px; font-size:.82rem; }}
-  .meta-card {{ border:1px solid {BORDER}; background:{PANEL}; padding:6px 10px; font-size:.72rem; }}
-  .meta-card .row {{ display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px dashed {BORDER}; }}
-  .meta-card .row:last-child {{ border-bottom:none; }}
-  .meta-card .k {{ color:{MUTED}; text-transform:uppercase; font-size:.64rem; letter-spacing:.06em; }}
-  .meta-card .v {{ font-variant-numeric:tabular-nums; color:{ACCENT}; }}
-  .quote {{ border-left:2px solid {ACCENT}; background:{PANEL}; padding:10px 14px; margin-bottom:10px;
-      font-size:.84rem; line-height:1.6; color:{TEXT}; }}
-  .take {{ padding:8px 0; border-bottom:1px dashed {BORDER}; line-height:1.6; font-size:.82rem; }}
-
-  /* ---------- citation tags ---------- */
-  details.cite {{ display:inline-block; margin:0 2px; vertical-align:baseline; }}
-  details.cite[open] {{ display:block; margin:6px 0 10px; }}
-  details.cite > summary {{ list-style:none; cursor:pointer; display:inline-block; font-size:.66rem; font-weight:600;
-      color:{LINK}; border:1px solid {LINK_DIM}; padding:0 5px; }}
-  details.cite > summary::before {{ content:"["; }} details.cite > summary::after {{ content:"]"; }}
-  details.cite > summary:hover {{ background:{LINK_DIM}; }}
-  details.cite > summary::-webkit-details-marker {{ display:none; }}
-  details.cite[open] > summary {{ background:{LINK}; color:#000; }}
-  details.cite > div {{ margin-top:6px; max-width:680px; background:#050505; border:1px solid {LINK_DIM};
-      padding:10px 12px; font-size:.72rem; line-height:1.55; color:{TEXT}; }}
-  details.cite code {{ white-space:pre-wrap; word-break:break-all; color:{ACCENT}; background:transparent; font-size:.68rem; }}
-
-  /* ---------- risk diffs ---------- */
-  .tag {{ display:inline-block; font-size:.62rem; font-weight:600; letter-spacing:.1em; padding:1px 6px; margin-right:8px; color:#000; }}
-  .tag.new {{ background:{NEWC}; }} .tag.rew {{ background:{ACCENT}; }}
-  .tag.res {{ background:{MUTED}; }} .tag.rem {{ background:{NEG}; }}
-  .risk {{ background:{PANEL}; border:1px solid {BORDER}; padding:10px 14px; margin-bottom:10px; line-height:1.6;
-      font-size:.8rem; color:{TEXT}; }}
-  .risk.new {{ border-left:2px solid {NEWC}; }} .risk.rem {{ border-left:2px solid {NEG}; }}
-  .risk.rew {{ border-left:2px solid {ACCENT}; }}
-  .risk .hd {{ color:{MUTED}; font-size:.68rem; margin-bottom:6px; }}
-  ins.add {{ text-decoration:none; color:#000; background:{POS}; padding:0 2px; }}
-  del.cut {{ color:{NEG}; }}
-  mark {{ background:{ACCENT}; color:#000; }}
-  .pill {{ display:inline-block; border:1px solid {BORDER}; background:{PANEL}; padding:8px 14px; margin:0 6px 6px 0; }}
-  .pill b {{ font-size:1.3rem; display:block; font-weight:600; }}
-  .pill span {{ color:{MUTED}; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; }}
-
-  /* ---------- sidebar & inputs ---------- */
-  [data-testid="stSidebar"] {{ background:#050505; border-right:1px solid {BORDER}; }}
-  [data-testid="stSidebar"] label p, [data-testid="stWidgetLabel"] p {{ font-size:.66rem; letter-spacing:.12em;
-      text-transform:uppercase; color:{MUTED}; }}
-  [data-baseweb="select"] > div, [data-testid="stTextInput"] > div > div {{ background:#000 !important;
-      border:1px solid {BORDER} !important; border-radius:0 !important; }}
-  [data-baseweb="select"] > div:focus-within, [data-testid="stTextInput"] > div > div:focus-within {{ border-color:{ACCENT} !important; }}
-  [data-baseweb="popover"] li[aria-selected="true"] {{ background:#1A1400 !important; color:{ACCENT} !important; }}
-  [data-testid="stDownloadButton"] button {{ background:#000 !important; color:{ACCENT} !important;
-      border:1px solid {ACCENT} !important; border-radius:0 !important; font-size:.74rem !important; }}
-  [data-testid="stDownloadButton"] button:hover {{ background:{ACCENT} !important; color:#000 !important; }}
-  [data-testid="stDownloadButton"] button p {{ font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; }}
-  [data-baseweb="tag"] {{ background:#1A1400 !important; border-radius:0 !important; }}
-  [data-baseweb="tag"] span {{ color:{ACCENT} !important; }}
-
-  /* ---------- tabs ---------- */
-  [data-baseweb="tab-list"] {{ gap:0; border-bottom:1px solid {BORDER}; }}
-  [data-baseweb="tab"] {{ background:transparent !important; border-radius:0; padding:8px 16px;
-      border-right:1px solid {BORDER} !important; }}
-  [data-baseweb="tab"] p {{ font-size:.74rem; font-weight:600; color:{MUTED}; text-transform:uppercase; letter-spacing:.1em; }}
-  [data-baseweb="tab"][aria-selected="true"] {{ background:{PANEL} !important; }}
-  [data-baseweb="tab"][aria-selected="true"] p {{ color:{ACCENT}; }}
-  [data-baseweb="tab-highlight"] {{ background:{ACCENT} !important; height:2px !important; }}
-  [data-baseweb="tab-border"] {{ background:transparent !important; }}
-  [data-testid="stExpander"] details {{ background:{PANEL}; border:1px solid {BORDER} !important; border-radius:0; }}
-  [data-testid="stDataFrame"] {{ border:1px solid {BORDER}; }}
-  [data-testid="stMarkdownContainer"] table td, [data-testid="stMarkdownContainer"] table th {{
-      border-color:{BORDER} !important; font-size:.72rem; }}
+  /* ---------- editorial hero ---------- */
+  .hero {{ position:relative; height:420px; margin:6px 0 26px; border-radius:28px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.05);
+      background:radial-gradient(ellipse at 50% 42%, rgba(244,114,182,.13), rgba(168,85,247,.06) 38%, transparent 68%); }}
+  .hero svg.lines {{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }}
+  .hero .beam {{ position:absolute; left:50%; top:46px; transform:translateX(-50%); width:118px; height:300px;
+      border-radius:999px; background:{GRAD}; opacity:.92;
+      box-shadow:0 0 80px rgba(244,114,182,.55), 0 0 160px rgba(192,132,252,.35); }}
+  .hero .beam::after {{ content:""; position:absolute; inset:0; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.55), transparent 40%, rgba(7,7,11,.25)); }}
+  .hero .spark {{ position:absolute; left:50%; top:66px; transform:translateX(-50%); z-index:3;
+      font-size:28px; color:#FFFFFF; text-shadow:0 0 18px #FFFFFF, 0 0 34px rgba(244,114,182,.9); }}
+  .hero .title {{ position:absolute; left:0; right:0; top:150px; z-index:4; text-align:center; margin:0;
+      font-family:{SERIF}; font-weight:400; color:#FFFFFF; font-size:clamp(2.6rem, 6.2vw, 5.4rem);
+      line-height:.92; letter-spacing:-0.035em; text-transform:uppercase;
+      text-shadow:0 6px 40px rgba(7,7,11,.65); }}
+  .hero .title em {{ font-style:italic; text-transform:none; letter-spacing:-0.02em; }}
+  .hero .sub {{ position:absolute; left:0; right:0; top:352px; z-index:4; text-align:center; color:#E4E4E7;
+      font-size:.95rem; letter-spacing:.04em; }}
+  .hero .sub b {{ font-family:{MONO}; color:#FFFFFF; font-weight:500; }}
+  /* ---------- catalysts & playbook (glass) ---------- */
+  .comp {{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; background:{CARD};
+      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid {BORDER};
+      border-radius:18px; padding:16px 20px; margin:8px 0 16px; position:relative; overflow:hidden; }}
+  .comp::before {{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:{GRAD}; }}
+  .comp .big {{ font-family:{MONO}; font-size:2.4rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }}
+  .comp .big small {{ font-size:.95rem; color:{MUTED}; }}
+  .comp .lbl {{ color:{MUTED}; font-size:.68rem; text-transform:uppercase; letter-spacing:.16em; font-weight:600; }}
+  .comp .sub {{ color:{MUTED}; font-size:.74rem; }}
+  .meter {{ display:inline-flex; gap:3px; vertical-align:middle; }}
+  .meter i {{ display:inline-block; width:10px; height:14px; border-radius:3px; background:rgba(255,255,255,.07); }}
+  .cat {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid {BORDER};
+      border-radius:18px; margin-bottom:14px; overflow:hidden; transition:border-color .25s, box-shadow .25s; }}
+  .cat:hover {{ border-color:rgba(244,114,182,.35); box-shadow:0 0 30px rgba(244,114,182,.12); }}
+  .cat .hd {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 16px;
+      border-bottom:1px solid rgba(255,255,255,.06); font-size:.8rem; }}
+  .cat .hd .ev {{ font-family:{DISPLAY}; font-size:1.05rem; font-weight:600; color:#FFFFFF; }}
+  .cat .hd .it {{ font-family:{MONO}; font-size:.64rem; font-weight:600; letter-spacing:.06em; border-radius:999px;
+      padding:2px 10px; color:#1A0B14; }}
+  .cat .hd .dt {{ color:{MUTED}; font-size:.74rem; }}
+  .cat .hd .sc {{ margin-left:auto; display:flex; align-items:center; gap:8px; font-family:{MONO}; font-weight:600; }}
+  .cat .q {{ position:relative; margin:14px 16px 8px; padding:2px 0 2px 16px; font-family:{SERIF};
+      font-size:1.08rem; line-height:1.55; color:#F4F4F5; }}
+  .cat .q::before {{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:2px; border-radius:2px; background:{GRAD}; }}
+  .cat .loc {{ color:{MUTED}; font-size:.7rem; margin:0 16px 12px; font-family:{MONO}; }}
+  .play {{ margin:0 16px 16px; border-radius:14px; padding:12px 14px; background:rgba(244,114,182,.06);
+      border:1px solid rgba(244,114,182,.22); font-size:.84rem; }}
+  .play .t {{ color:{PINK_SOFT}; font-size:.66rem; text-transform:uppercase; letter-spacing:.16em; font-weight:700; }}
+  .play .g {{ color:#FFFFFF; font-weight:600; margin:4px 0 4px; }}
+  .play ol {{ margin:2px 0 0 18px; padding:0; }} .play li {{ margin:2px 0; line-height:1.5; }}
+  .play .tmpl {{ color:{MUTED}; font-size:.68rem; margin-top:6px; }}
 
   @media (max-width: 900px) {{
-    .bar > div {{ padding:6px 10px; }}
-    .bar .grow {{ display:none; }}
-    .bar .stat {{ border-left:none; border-top:1px solid {BORDER}; width:100%; }}
-    .co-head .tk {{ font-size:1.7rem; }}
+    .cat .hd .sc {{ margin-left:0; width:100%; }}
+    .nav {{ border-radius:22px; padding:12px; }}
+    .nav .mid {{ justify-content:flex-start; }}
+    .pill-badge {{ width:100%; text-align:center; }}
+    .co-head .tk {{ font-size:2.1rem; }} .co-head .nm {{ font-size:1.2rem; }}
+    .hero {{ height:auto; padding:34px 14px 18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+    .hero svg.lines {{ display:none; }}
+    .hero .beam {{ top:18px; width:84px; height:210px; }}
+    .hero .spark {{ top:30px; }}
+    .hero .title, .hero .sub {{ position:relative; top:auto; grid-column:1 / -1; }}
+    .hero .title {{ margin-top:70px; font-size:2.5rem; word-break:keep-all; overflow-wrap:normal; }}
+    .hero .sub {{ margin:12px 0 10px; font-size:.82rem; }}
   }}
+
+  /* ---------- section label ---------- */
+  .eyebrow {{ font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:{PINK_SOFT}; margin:4px 0 2px; }}
+  .co-head {{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:0 0 4px; }}
+  .co-head .tk {{ font-family:{DISPLAY}; font-size:2.6rem; font-weight:700; color:#FFFFFF; letter-spacing:-0.03em; }}
+  .co-head .nm {{ font-family:{SERIF}; font-style:italic; font-size:1.45rem; color:#E4E4E7; }}
+  .chip {{ font-size:.72rem; color:{PINK_SOFT}; border:1px solid rgba(244,114,182,.3); border-radius:999px;
+      padding:4px 11px; background:rgba(244,114,182,.07); }}
+  .note {{ color:{MUTED}; font-size:.78rem; border-left:2px solid rgba(244,114,182,.5); padding:4px 12px; margin:8px 0 18px; }}
+
+  /* ---------- KPI cards ---------- */
+  .kpi {{ position:relative; background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      border:1px solid {BORDER}; border-radius:18px; padding:18px 18px 16px; height:100%; overflow:hidden;
+      transition:box-shadow .25s, border-color .25s; }}
+  .kpi::before {{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:{GRAD}; opacity:.9; }}
+  .kpi:hover {{ border-color:rgba(244,114,182,.35); box-shadow:0 0 30px rgba(244,114,182,.16); }}
+  .kpi .lbl {{ color:{MUTED}; font-size:.7rem; text-transform:uppercase; letter-spacing:.16em; font-weight:600; }}
+  .kpi .val {{ font-family:{MONO}; font-variant-numeric:tabular-nums; font-size:1.75rem; font-weight:600;
+      color:#FFFFFF; margin:10px 0 8px; letter-spacing:-0.02em; }}
+  .kpi .meta {{ color:{MUTED}; font-size:.72rem; margin-top:10px; }}
+  .yoy {{ display:inline-block; font-family:{MONO}; font-variant-numeric:tabular-nums; font-size:.74rem;
+      font-weight:600; border-radius:999px; padding:3px 10px; }}
+  .yoy.pos {{ color:{POS}; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.3); }}
+  .yoy.neg {{ color:{NEG}; background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.3); }}
+  .yoy.na {{ color:{MUTED}; background:rgba(255,255,255,.04); border:1px solid {BORDER}; }}
+
+  /* ---------- panels, quotes, takeaways ---------- */
+  .card {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      border:1px solid {BORDER}; border-radius:16px; padding:16px 18px; margin-bottom:12px; }}
+  .meta-card {{ background:rgba(255,255,255,.025); border:1px solid {BORDER}; border-radius:16px;
+      padding:12px 14px; font-size:.8rem; }}
+  .meta-card .row {{ display:flex; justify-content:space-between; gap:8px; padding:5px 0;
+      border-bottom:1px solid rgba(255,255,255,.05); }}
+  .meta-card .row:last-child {{ border-bottom:none; }}
+  .meta-card .k {{ color:{MUTED}; }}
+  .meta-card .v {{ font-family:{MONO}; font-variant-numeric:tabular-nums; color:#FFFFFF; font-size:.76rem; }}
+  .quote {{ position:relative; background:{CARD}; backdrop-filter:blur(16px); border:1px solid {BORDER};
+      border-radius:16px; padding:16px 20px 16px 22px; margin-bottom:12px; font-family:{SERIF};
+      font-size:1.18rem; line-height:1.5; color:#F4F4F5; }}
+  .quote::before {{ content:""; position:absolute; left:0; top:14px; bottom:14px; width:2px; border-radius:2px; background:{GRAD}; }}
+  .take {{ padding:10px 0; border-bottom:1px solid rgba(255,255,255,.06); line-height:1.6; font-size:.92rem; }}
+
+  /* ---------- citation pills ---------- */
+  details.cite {{ display:inline-block; margin:0 2px; vertical-align:baseline; }}
+  details.cite[open] {{ display:block; margin:6px 0 10px; }}
+  details.cite > summary {{ list-style:none; cursor:pointer; display:inline-block; font-family:{MONO};
+      font-size:.66rem; font-weight:600; color:{PINK_SOFT}; background:rgba(244,114,182,0.15);
+      border:1px solid rgba(244,114,182,.32); border-radius:999px; padding:1px 8px; backdrop-filter:blur(8px);
+      transition:box-shadow .2s, background .2s; }}
+  details.cite > summary:hover {{ box-shadow:0 0 14px rgba(244,114,182,.45); background:rgba(244,114,182,.24); }}
+  details.cite > summary::-webkit-details-marker {{ display:none; }}
+  details.cite[open] > summary {{ background:rgba(244,114,182,.3); color:#FFFFFF; }}
+  details.cite > div {{ margin-top:8px; max-width:640px; background:rgba(18,14,24,.92); backdrop-filter:blur(16px);
+      border:1px solid rgba(244,114,182,.35); border-radius:14px; padding:12px 14px; font-size:.78rem;
+      line-height:1.5; color:{TEXT}; font-family:{SANS}; box-shadow:0 14px 40px rgba(0,0,0,.6), 0 0 24px rgba(244,114,182,.12); }}
+  details.cite code {{ white-space:pre-wrap; word-break:break-all; color:#E9D5FF; background:rgba(0,0,0,.35);
+      font-size:.7rem; border-radius:6px; padding:1px 4px; }}
+
+  /* ---------- risk diffs ---------- */
+  .tag {{ display:inline-block; font-family:{MONO}; font-size:.62rem; font-weight:600; letter-spacing:.1em;
+      border-radius:999px; padding:2px 9px; margin-right:8px; }}
+  .tag.new {{ color:#1A1203; background:linear-gradient(135deg, #FDE68A, #FBBF24 55%, #FB7185); }}
+  .tag.rew {{ color:#1A0B14; background:{GRAD}; }}
+  .tag.res {{ color:#EDE9FE; background:rgba(167,139,250,.22); border:1px solid rgba(167,139,250,.4); }}
+  .tag.rem {{ color:#FFF1F2; background:rgba(251,113,133,.25); border:1px solid rgba(251,113,133,.55); }}
+  .risk {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid {BORDER};
+      border-radius:16px; padding:16px 18px; margin-bottom:12px; line-height:1.62; font-size:.9rem; color:#E4E4E7; }}
+  .risk.new {{ border-color:rgba(251,191,36,.35); box-shadow:inset 3px 0 0 #FBBF24; }}
+  .risk.rem {{ border-color:rgba(251,113,133,.35); box-shadow:inset 3px 0 0 {NEG}; }}
+  .risk.rew {{ border-color:rgba(244,114,182,.35); box-shadow:inset 3px 0 0 {ACCENT}; }}
+  .risk .hd {{ color:{MUTED}; font-size:.72rem; margin-bottom:8px; font-family:{MONO}; }}
+  ins.add {{ text-decoration:none; color:#A7F3D0; background:rgba(52,211,153,.16); border-radius:4px; padding:0 2px; }}
+  del.cut {{ color:#FECDD3; background:rgba(251,113,133,.16); border-radius:4px; padding:0 2px; }}
+  mark {{ background:rgba(244,114,182,.35); color:#FFFFFF; border-radius:3px; }}
+  .pill {{ display:inline-block; border:1px solid {BORDER}; border-radius:16px; padding:10px 18px; margin:0 8px 8px 0;
+      background:{CARD}; backdrop-filter:blur(16px); }}
+  .pill b {{ font-family:{MONO}; font-size:1.35rem; display:block; font-weight:600; }}
+  .pill span {{ color:{MUTED}; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }}
+
+  /* ---------- sidebar ---------- */
+  [data-testid="stSidebar"] {{ background:#0A0A0F; border-right:1px solid rgba(255,255,255,.06); }}
+  [data-testid="stSidebar"] label p {{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:{MUTED}; }}
+  [data-baseweb="select"] > div {{ background:rgba(255,255,255,.03) !important; border-color:rgba(255,255,255,.1) !important;
+      border-radius:14px !important; transition:border-color .2s, box-shadow .2s; }}
+  [data-baseweb="select"] > div:hover {{ border-color:rgba(244,114,182,.4) !important; }}
+  [data-baseweb="select"] > div:focus-within {{ border-color:{ACCENT} !important; box-shadow:0 0 0 3px rgba(244,114,182,.18) !important; }}
+  [data-baseweb="popover"] li[aria-selected="true"] {{ background:rgba(244,114,182,.16) !important; }}
+  [data-testid="stDownloadButton"] button, [data-testid="stBaseButton-secondary"] {{
+      background:rgba(244,114,182,.07) !important; color:{PINK_SOFT} !important;
+      border:1px solid rgba(244,114,182,.32) !important; border-radius:999px !important; font-weight:600 !important;
+      transition:box-shadow .2s, background .2s; }}
+  [data-testid="stDownloadButton"] button:hover {{ background:rgba(244,114,182,.16) !important;
+      box-shadow:0 0 22px rgba(244,114,182,.35) !important; color:#FFFFFF !important; }}
+  [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input {{ background:rgba(255,255,255,.03) !important; }}
+  [data-testid="stTextInput"] > div > div, [data-testid="stNumberInput"] > div > div {{ border-radius:12px !important; }}
+  [data-baseweb="tag"] {{ background:rgba(244,114,182,.18) !important; border-radius:999px !important; }}
+  [data-baseweb="tag"] span {{ color:{PINK_SOFT} !important; }}
+
+  /* ---------- tabs ---------- */
+  [data-baseweb="tab-list"] {{ gap:4px; border-bottom:1px solid rgba(255,255,255,.07); }}
+  [data-baseweb="tab"] {{ background:transparent !important; border-radius:999px 999px 0 0; padding:10px 16px; }}
+  [data-baseweb="tab"] p {{ font-size:.86rem; font-weight:600; color:{MUTED}; }}
+  [data-baseweb="tab"][aria-selected="true"] p {{ color:#FFFFFF; }}
+  [data-baseweb="tab-highlight"] {{ background:{ACCENT} !important; height:2px !important;
+      box-shadow:0 0 12px {ACCENT}, 0 0 24px rgba(244,114,182,.6); }}
+  [data-baseweb="tab-border"] {{ background:transparent !important; }}
+  [data-testid="stExpander"] details {{ background:{CARD}; border:1px solid {BORDER} !important; border-radius:16px; }}
+  [data-testid="stCheckbox"] {{ background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06);
+      border-radius:12px; padding:8px 12px; margin-bottom:6px; transition:border-color .2s; }}
+  [data-testid="stCheckbox"]:hover {{ border-color:rgba(244,114,182,.35); }}
+  [data-testid="stProgress"] [role="progressbar"] > div > div {{ background:{GRAD} !important; }}
+  [data-testid="stDataFrame"] {{ border:1px solid {BORDER}; border-radius:14px; overflow:hidden; }}
+  [data-testid="stTable"] table, [data-testid="stMarkdownContainer"] table {{ font-size:.8rem; }}
+  [data-testid="stMarkdownContainer"] table td, [data-testid="stMarkdownContainer"] table th {{
+      border-color:rgba(255,255,255,.08) !important; font-family:{MONO}; font-size:.74rem; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -330,11 +444,18 @@ def company_name(t):
     return c
 
 
+# Geometric monogram: a four-point star inside a rose-to-lavender ring.
+MONOGRAM = """<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F9A8D4"/><stop offset=".45" stop-color="#F472B6"/><stop offset=".8" stop-color="#C084FC"/>
+<stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#lg)" stroke-width="1.4"/>
+<path d="M16 5.5 L18.3 13.7 L26.5 16 L18.3 18.3 L16 26.5 L13.7 18.3 L5.5 16 L13.7 13.7 Z" fill="url(#lg)"/></svg>"""
+
 # ----------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown(f"<div style='color:{ACCENT};font-weight:600;letter-spacing:.3em;font-size:.9rem'>LUMEN</div>"
-                f"<div style='color:{MUTED};font-size:0.66rem;margin:2px 0 14px;text-transform:uppercase;"
-                f"letter-spacing:.08em'>SEC EDGAR terminal · {len(tickers)} US large caps</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='brand' style='margin:2px 0 4px'>{MONOGRAM}<b>LUMEN</b></div>"
+                f"<div style='color:{MUTED};font-size:0.74rem;margin-bottom:16px'>SEC EDGAR Intelligence · "
+                f"{len(tickers)} US large caps</div>", unsafe_allow_html=True)
     sectors = sorted({s for _, s in tickers})
     sector = st.selectbox("Sector", ["All sectors"] + sectors)
     options = [t for t, s in tickers if sector == "All sectors" or s == sector]
@@ -349,6 +470,7 @@ rows_by_id = {r["row_id"]: r for r in rows}
 brief_md = read(os.path.join(tdir, "brief.md"))
 check_md = read(os.path.join(tdir, "check_report.md"))
 risk = read_json(os.path.join(tdir, "risk_factor_changes.json"))
+catalysts = read_json(os.path.join(tdir, "catalysts.json"))
 entry = companies.get(ticker, {})
 docs = {d["role"]: d for d in (manifest or {}).get("documents", [])}
 smap = source_map(brief_md, manifest)
@@ -377,22 +499,36 @@ with st.sidebar:
     st.markdown(f"<div style='color:{MUTED};font-size:0.74rem;margin-top:14px'>SEC EDGAR data only · "
                 "not investment advice</div>", unsafe_allow_html=True)
 
-# ----------------------------------------------------------------- status bar
+# ----------------------------------------------------------------- navbar
 if check_result == "PASS":
-    stat = "<span class='st-pass' title='Every number, date, quote and snippet traced to its SEC source'>● SOURCE-TRACED · CHECK.PY PASS</span>"
+    badge = "<span class='pill-badge pass' title='Every number, date, quote and snippet traced to its SEC source'>Source-traced · check.py PASS ↗</span>"
 elif check_result == "FAIL":
-    stat = "<span class='st-fail'>● CHECK.PY FAIL</span>"
+    badge = "<span class='pill-badge fail'>check.py FAIL</span>"
 else:
-    stat = "<span class='st-none'>○ NOT YET GENERATED</span>"
+    badge = "<span class='pill-badge none'>Not yet generated</span>"
 st.markdown(f"""
-<div class="bar" role="banner">
-  <div class="brand">LUMEN</div>
-  <div><span class="k">Ticker</span><span class="v">{esc(ticker)}</span></div>
-  <div><span class="k">Sector</span><span class="v">{esc(entry.get('sector', '') or NOT_FOUND)}</span></div>
-  <div><span class="k">Source</span><span class="v">SEC EDGAR</span></div>
-  <div class="grow"></div>
-  <div class="stat">{stat}</div>
+<div class="nav">
+  <div class="brand">{MONOGRAM}<b>LUMEN</b></div>
+  <div class="mid"><span><b>{esc(ticker)}</b> · {esc(entry.get('sector', ''))}</span></div>
+  {badge}
 </div>""", unsafe_allow_html=True)
+
+# ----------------------------------------------------------------- hero
+st.markdown(f"""
+<div class="hero">
+  <svg class="lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="hl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F9A8D4" stop-opacity=".05"/><stop offset=".5" stop-color="#F472B6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#C084FC" stop-opacity=".05"/></linearGradient></defs>
+    <g fill="none" stroke="url(#hl)" stroke-width="1" vector-effect="non-scaling-stroke">
+      <ellipse cx="600" cy="230" rx="430" ry="170" stroke-opacity=".35" vector-effect="non-scaling-stroke"/>
+    </g>
+  </svg>
+  <div class="beam"></div><div class="spark">✦</div>
+  <div class="title" role="heading" aria-level="1">SEC EDGAR<br><em>Intelligence</em></div>
+  <div class="sub">Tracking <b>{len(tickers)}</b> Enterprise Leaders · Automated Weekday Research</div>
+</div>
+""", unsafe_allow_html=True)
 
 if not manifest or not rows:
     st.markdown(f"<div class='co-head'><span class='tk'>{esc(ticker)}</span></div>", unsafe_allow_html=True)
@@ -401,9 +537,9 @@ if not manifest or not rows:
     st.stop()
 
 st.markdown(f"<div class='co-head'><span class='tk'>{esc(ticker)}</span><span class='nm'>{esc(manifest['company'])}</span>"
-            f"<span class='chip'>CIK {esc(manifest.get('cik', ''))}</span></div>", unsafe_allow_html=True)
+            f"<span class='chip'>{esc(entry.get('sector', ''))}</span><span class='chip mono'>CIK {esc(manifest.get('cik', ''))}</span></div>", unsafe_allow_html=True)
 st.markdown("<div class='note'>Automated from SEC filings · 10-Q and release figures unaudited · not investment advice · "
-            "click any [R#] / [S#] tag for its source</div>", unsafe_allow_html=True)
+            "tap any <b>R#</b> / <b>S#</b> badge for its source</div>", unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------- KPI cards
@@ -452,16 +588,16 @@ st.write("")
 # ----------------------------------------------------------------- charts
 def plot_layout(fig, title):
     fig.update_layout(
-        title=dict(text=title.upper(), font=dict(size=12, color=ACCENT, family="JetBrains Mono, monospace"), x=0.01),
+        title=dict(text=title, font=dict(size=17, color="#FFFFFF", family="Playfair Display, Georgia, serif"), x=0.01),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color=TEXT, family="JetBrains Mono, monospace", size=11),
-        barmode="group", bargap=0.32, bargroupgap=0.1, height=340,
-        margin=dict(l=10, r=10, t=44, b=40),
-        legend=dict(orientation="h", yanchor="top", y=-0.12, xanchor="center", x=0.5, bgcolor="rgba(0,0,0,0)"),
+        font=dict(color=TEXT, family="Plus Jakarta Sans, -apple-system, Segoe UI, sans-serif", size=12),
+        barmode="group", bargap=0.32, bargroupgap=0.1, height=380, barcornerradius=6,
+        margin=dict(l=10, r=10, t=44, b=56),
+        legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="center", x=0.5, bgcolor="rgba(0,0,0,0)"),
         yaxis=dict(gridcolor=GRID, zerolinecolor=GRID, tickprefix="$", ticksuffix="B", tickformat=",.0f",
-                   tickfont=dict(size=10, color=MUTED)),
-        xaxis=dict(gridcolor="rgba(0,0,0,0)", linecolor=BORDER, tickfont=dict(color=TEXT, size=11)),
-        hoverlabel=dict(bgcolor="#000000", bordercolor=ACCENT,
+                   tickfont=dict(family="JetBrains Mono, monospace", size=11, color="#D4D4D8")),
+        xaxis=dict(gridcolor="rgba(0,0,0,0)", tickangle=0, tickfont=dict(color="#F9FAFB", size=12)),
+        hoverlabel=dict(bgcolor="#140F1C", bordercolor=ACCENT,
                         font=dict(color=TEXT, family="JetBrains Mono, monospace", size=11)))
     return fig
 
@@ -473,7 +609,7 @@ def bars(pairs, new_role, old_role, ptype):
         n, o = find(new_role, metric, ptype), find(old_role, metric, ptype)
         if not n or n["value"] == NOT_FOUND:
             continue
-        x.append(lbl)
+        x.append(lbl.replace(" ", "<br>", 1))  # two short lines: no tilted labels on phones
         a.append(float(n["value"]) / 1e9)
         ha.append(f"{n['row_id']} · {display_value(n['value'], n['units'])} · {n['period_end']}")
         if o and o["value"] != NOT_FOUND:
@@ -491,7 +627,7 @@ with c1:
                             ("Net income", "Net income")], "quarterly_latest", "quarterly_prior_year", "quarter")
     if x:
         fig = go.Figure()
-        fig.add_bar(name="Prior-year quarter", x=x, y=b, marker_color=PRIOR, marker_line_width=0, hovertext=hb,
+        fig.add_bar(name="Prior-year quarter", x=x, y=b, marker_color=SLATE, marker_line_width=0, hovertext=hb,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         fig.add_bar(name="Latest quarter", x=x, y=a, marker_color=ACCENT, marker_line_width=0, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
@@ -509,7 +645,7 @@ with c2:
     if x:
         asof = (find(bs_new, "Total assets", "instant") or {}).get("period_end", "")
         fig = go.Figure()
-        fig.add_bar(name="One year earlier", x=x, y=b, marker_color=PRIOR, marker_line_width=0, hovertext=hb,
+        fig.add_bar(name="One year earlier", x=x, y=b, marker_color=SLATE, marker_line_width=0, hovertext=hb,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         fig.add_bar(name=f"As of {asof}", x=x, y=a, marker_color=ACCENT, marker_line_width=0, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
@@ -523,7 +659,8 @@ if check_result == "FAIL":
     fails = re.findall(r"^- (\[.*)$", (check_md or "").split("## Warnings")[0], re.M)
     st.error("check.py found untraceable items for this company:\n\n" + "\n".join(f"- {f}" for f in fails))
 
-t1, t2, t3 = st.tabs(["Executive Brief", "Financials & Audit Trail", "Item 1A Risk Diffs"])
+t1, t2, t3, t4 = st.tabs(["Executive Brief", "Financials & Audit Trail", "Item 1A Risk Diffs",
+                          "IB Catalysts & Playbook"])
 B = sections(brief_md)
 
 with t1:
@@ -689,3 +826,79 @@ with t3:
                 st.markdown(f"<div class='risk'><div class='hd'><span class='tag res'>SPLIT / MERGED</span>latest 10-K "
                             f"{esc(i['latest_source'])} · containment {i['score']:.2f}</div>{mark(esc(i['latest']))}</div>",
                             unsafe_allow_html=True)
+
+
+# ----------------------------------------------------------------- catalysts tab
+def level_color(score):
+    if score is None:
+        return MUTED
+    return NEG if score >= 8 else (AMBER if score >= 5 else POS)  # rose / amber / emerald
+
+
+def meter(score):
+    c = level_color(score)
+    return "<span class='meter'>" + "".join(
+        f"<i style='background:{c}'></i>" if score is not None and i < score else "<i></i>"
+        for i in range(10)) + "</span>"
+
+
+def cat_cite(x):
+    body = "<br>".join([
+        f"<b>{esc(x['id'])} · {esc(x['form'])} filed {esc(x['filing_date'])}</b>",
+        f"Accession {esc(x['accession'])}"
+        + (f" · items listed by EDGAR: {esc(x['items_listed'])}" if x.get("items_listed") else ""),
+        f"Evidence location: {esc(x['snippet_location'])}",
+        f"Score rule: {esc(x['score_rule'])}",
+        "URL: " + sec_link(x["url"]),
+        f"Cached copy: <code>{esc(x.get('cache_file', ''))}</code> (check.py confirms the quote is in it)"])
+    return f'<details class="cite"><summary>{esc(x["id"])}</summary><div>{body}</div></details>'
+
+
+with t4:
+    if not catalysts:
+        st.info("Catalyst scan not available for this company yet. It is generated by the daily run.")
+    else:
+        sigs = catalysts["signals"]
+        comp = catalysts["composite_score"]
+        n8k = catalysts["eightk_signal_count"]
+        st.markdown(
+            f"<div class='comp'><div><div class='lbl'>Composite catalyst risk score</div>"
+            f"<div class='big' style='color:{level_color(comp)}'>{comp}<small> /10</small></div></div>"
+            f"<div>{meter(comp)}<div class='sub' style='margin-top:6px'>Highest score among {len(sigs)} signal(s) · "
+            f"{n8k} from the last {len(catalysts['scanned_8ks'])} 8-Ks · rule-based triage, not a rating or prediction</div></div></div>",
+            unsafe_allow_html=True)
+        if n8k == 0:
+            st.markdown("<div class='card' style='border-color:rgba(52,211,153,.35);box-shadow:inset 3px 0 0 " + POS + "'>"
+                        "<b style='color:" + POS + "'>No material 8-K governance, M&amp;A, or debt catalysts in the last 5 "
+                        "filings — Routine Coverage Mode.</b></div>", unsafe_allow_html=True)
+        for x in sigs:
+            badge = f"8-K ITEM {x['item']}" if x["source"] == "8-K" else "10-K ITEM 1A"
+            col = level_color(x["score"])
+            score_txt = f"{x['score']}/10" if x["score"] is not None else "not scored"
+            extra = (f" · {x['new_paragraphs']} paragraphs labelled new" if x.get("new_paragraphs") else "")
+            quote = esc(x["snippet"]) if x["snippet"] != NOT_FOUND else f"<span style='color:{MUTED}'>Quote: not found</span>"
+            actions = "".join(f"<li>{esc(a)}</li>" for a in x["playbook"]["actions"])
+            st.markdown(
+                f"<div class='cat'><div class='hd'><span class='it' style='background:{col}'>{esc(badge)}</span>"
+                f"<span class='ev'>{esc(x['event_type'])}</span><span class='dt'>{esc(x['form'])} filed "
+                f"{esc(x['filing_date'])}{esc(extra)}</span>"
+                f"<span class='sc' style='color:{col}'>{meter(x['score'])} {esc(score_txt)}</span></div>"
+                f"<div class='q'>{quote} {cat_cite(x)}</div>"
+                f"<div class='loc'>{esc(x['snippet_location'])} · {esc(x['score_rule'])}</div>"
+                f"<div class='play'><div class='t'>Recommended IB coverage action</div>"
+                f"<div class='g'>{esc(x['playbook']['group'])}</div><ol>{actions}</ol>"
+                f"<div class='tmpl'>Fixed playbook template for this event type, not derived from the filing.</div></div></div>",
+                unsafe_allow_html=True)
+        if catalysts.get("risk_surge_note"):
+            st.caption(f"Item 1A surge check: {catalysts['risk_surge_note']}.")
+        with st.expander("Scanned 8-Ks and scoring rules"):
+            st.dataframe(pd.DataFrame(catalysts["scanned_8ks"])[["filing_date", "form", "items", "accession", "url"]],
+                         hide_index=True, width="stretch",
+                         column_config={"url": st.column_config.LinkColumn("Filing", display_text="open 8-K ↗")})
+            st.markdown("<div class='card'>" + "<br>".join(
+                [f"Item {k}: {esc(v['event_type'])} → {esc(v['score'])}" for k, v in catalysts["rules"]["items"].items()]
+                + [f"Item 5.02 · {esc(r['subtype'])} → {r['score']}: {esc(r['rule'])}" for r in catalysts["rules"]["item_5_02"]]
+                + [f"Item 1A surge: ≥{catalysts['rules']['risk_surge']['min_new_paragraphs']} new paragraphs → "
+                   f"{catalysts['rules']['risk_surge']['score']}", esc(catalysts["disclaimer"])]) + "</div>",
+                unsafe_allow_html=True)
+

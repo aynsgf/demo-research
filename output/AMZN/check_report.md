@@ -1,6 +1,6 @@
 # Check report: AMZN
 
-Result: PASS (0 failures, 0 warnings, 79 CSV rows)
+Result: PASS (0 failures, 0 warnings, 79 CSV rows, 1 catalyst signals)
 
 ## Failures
 

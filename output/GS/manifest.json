@@ -2,7 +2,7 @@
   "ticker": "GS",
   "company": "GOLDMAN SACHS GROUP INC",
   "cik": "0000886982",
-  "fetched_utc": "2026-12-10T16:54:21+00:00",
+  "fetched_utc": "2026-12-10T17:31:12+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -114,6 +114,61 @@
       "accession": "0000886982-26-000529",
       "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm",
       "cache_file": "cache/www.sec.gov/64f009b264_a3q26gsearningsresults.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-13",
+      "report_date": "2026-11-12",
+      "accession": "0001193125-26-460732",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526460732/d187542d8k.htm",
+      "items": "5.03,9.01",
+      "cache_file": "cache/www.sec.gov/ca04485e4c_d187542d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000886982-26-000529",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/gs-20261013.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/915643aa7b_gs-20261013.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-11",
+      "report_date": "2026-08-11",
+      "accession": "0001193125-26-344912",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526344912/d179572d8k.htm",
+      "items": "5.03,9.01",
+      "cache_file": "cache/www.sec.gov/d2d8fbcd42_d179572d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-27",
+      "report_date": "2026-07-23",
+      "accession": "0001193125-26-318147",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526318147/d113214d8k.htm",
+      "items": "3.03,5.03,9.01",
+      "cache_file": "cache/www.sec.gov/7af9118056_d113214d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-21",
+      "report_date": "2026-07-21",
+      "accession": "0001193125-26-310408",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526310408/d102046d8k.htm",
+      "items": "9.01",
+      "cache_file": "cache/www.sec.gov/2eb1c89905_d102046d8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

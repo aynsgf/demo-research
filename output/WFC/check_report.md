@@ -1,6 +1,6 @@
 # Check report: WFC
 
-Result: PASS (0 failures, 13 warnings, 67 CSV rows)
+Result: PASS (0 failures, 13 warnings, 67 CSV rows, 1 catalyst signals)
 
 ## Failures
 

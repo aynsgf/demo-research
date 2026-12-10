@@ -2,7 +2,7 @@
   "ticker": "JPM",
   "company": "JPMORGAN CHASE & CO",
   "cik": "0000019617",
-  "fetched_utc": "2026-12-10T16:53:43+00:00",
+  "fetched_utc": "2026-12-10T17:30:56+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -134,6 +134,61 @@
       "accession": "0001628280-26-065582",
       "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm",
       "cache_file": "cache/www.sec.gov/dba80f0e3d_a3q26erfexhibit991narrative.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-07",
+      "report_date": "2026-12-07",
+      "accession": "0000019617-26-000424",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/a11b04f01b_jpm-20261207.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0000019617-26-000407",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/4a08eea4eb_jpm-20261117.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-20",
+      "report_date": "2026-10-20",
+      "accession": "0001193125-26-426704",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526426704/d351999d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/8a362f1bc5_d351999d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0001628280-26-065616",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065616/jpm-20261013.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/29989883e0_jpm-20261013.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0001628280-26-065582",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/jpm-20261013.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/3e8796a786_jpm-20261013.htm"
     },
     {
       "role": "xbrl_companyfacts",

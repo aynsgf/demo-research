@@ -2,7 +2,7 @@
   "ticker": "C",
   "company": "CITIGROUP INC",
   "cik": "0000831001",
-  "fetched_utc": "2026-12-10T16:54:46+00:00",
+  "fetched_utc": "2026-12-10T17:31:25+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -124,6 +124,61 @@
       "accession": "0001104659-26-115323",
       "url": "https://www.sec.gov/Archives/edgar/data/831001/000110465926115323/c-ex99d1.htm",
       "cache_file": "cache/www.sec.gov/775c5cd5db_c-ex99d1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-27",
+      "report_date": "2026-11-27",
+      "accession": "0001193125-26-480258",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000119312526480258/d227861d8k.htm",
+      "items": "9.01",
+      "cache_file": "cache/www.sec.gov/00c40358f1_d227861d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-26",
+      "report_date": "2026-10-26",
+      "accession": "0001193125-26-431962",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000119312526431962/d179323d8k.htm",
+      "items": "9.01",
+      "cache_file": "cache/www.sec.gov/b536624a6d_d179323d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-10-21",
+      "accession": "0001104659-26-118193",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000110465926118193/c-20261021x8k.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/879ec30131_c-20261021x8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0001104659-26-115323",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000110465926115323/c-20261013x8k.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/0b4c06da81_c-20261013x8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-24",
+      "report_date": "2026-09-17",
+      "accession": "0001193125-26-401022",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000119312526401022/d155919d8k.htm",
+      "items": "9.01",
+      "cache_file": "cache/www.sec.gov/7bff7b5d51_d155919d8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

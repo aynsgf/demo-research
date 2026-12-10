@@ -2,7 +2,7 @@
   "ticker": "CSCO",
   "company": "CISCO SYSTEMS, INC.",
   "cik": "0000858877",
-  "fetched_utc": "2026-12-10T16:53:11+00:00",
+  "fetched_utc": "2026-12-10T17:30:28+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000858877-26-000170",
       "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm",
       "cache_file": "cache/www.sec.gov/7d1290a9f6_exhibit991pressrelease-q1f.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "report_date": "2026-11-12",
+      "accession": "0000858877-26-000170",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/csco-20261112.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/ba303e9972_csco-20261112.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-09",
+      "report_date": "2026-10-07",
+      "accession": "0000858877-26-000156",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000156/csco-20261007.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/e265afa54b_csco-20261007.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-12",
+      "report_date": "2026-08-12",
+      "accession": "0000858877-26-000106",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000106/csco-20260812.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/8917e815bd_csco-20260812.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-13",
+      "report_date": "2026-05-13",
+      "accession": "0000858877-26-000075",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000075/csco-20260513.htm",
+      "items": "2.02,2.05,9.01",
+      "cache_file": "cache/www.sec.gov/5c704ea820_csco-20260513.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-01",
+      "report_date": "2026-04-27",
+      "accession": "0000858877-26-000057",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000057/csco-20260427.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/ad0714b075_csco-20260427.htm"
     },
     {
       "role": "xbrl_companyfacts",

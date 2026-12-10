@@ -1,6 +1,6 @@
 # Check report: BAC
 
-Result: PASS (0 failures, 0 warnings, 67 CSV rows)
+Result: PASS (0 failures, 0 warnings, 67 CSV rows, 2 catalyst signals)
 
 ## Failures
 

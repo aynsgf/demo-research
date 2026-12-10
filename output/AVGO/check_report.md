@@ -1,6 +1,6 @@
 # Check report: AVGO
 
-Result: PASS (0 failures, 1 warnings, 79 CSV rows)
+Result: PASS (0 failures, 1 warnings, 79 CSV rows, 2 catalyst signals)
 
 ## Failures
 

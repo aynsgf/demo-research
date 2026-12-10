@@ -2,7 +2,7 @@
   "ticker": "ABBV",
   "company": "AbbVie Inc.",
   "cik": "0001551152",
-  "fetched_utc": "2026-12-10T16:56:11+00:00",
+  "fetched_utc": "2026-12-10T17:32:21+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001551152-26-000033",
       "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
       "cache_file": "cache/www.sec.gov/dfc09285b9_abbv-20260930xexhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-10-28",
+      "accession": "0001104659-26-121322",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926121322/tm2628215d1_8k.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/7d92fb8164_tm2628215d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0001551152-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20261030.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/15de091de8_abbv-20261030.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-15",
+      "report_date": "2026-10-14",
+      "accession": "0001104659-26-116227",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926116227/tm2627361d1_8k.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/cf5f54b4ba_tm2627361d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-05",
+      "report_date": "2026-10-05",
+      "accession": "0001551152-26-000030",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000030/abbv-20261005.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/d11d7cb6bb_abbv-20261005.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-03",
+      "report_date": "2026-09-03",
+      "accession": "0001104659-26-104940",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926104940/tm2624674d1_8k.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/8ed1dc9874_tm2624674d1_8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

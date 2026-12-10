@@ -8,11 +8,18 @@
      the same line; every date matches a cited row or source; every quote
      (> line) is verbatim in its cited source; every [R#]/[S#] resolves;
      every factual line carries a citation; no investment-view wording.
-  3. Retrieval log: every downloaded source is logged and its cache file exists.
-  4. If SEC_CONTACT_EMAIL is set: the email appears in no file in the repo.
+  3. Catalysts (catalysts.json): every snippet is verbatim in its cached SEC
+     file; every URL, accession and date matches the manifest; every 8-K
+     item is listed for that accession in the cached EDGAR filing history;
+     every tracked item in the 5 recent 8-Ks has a signal; every score is
+     re-derived here from the item number and the snippet; the Item 1A
+     surge flag matches risk_factor_changes.json; the composite is the max.
+  4. Retrieval log: every downloaded source is logged and its cache file exists.
+  5. If SEC_CONTACT_EMAIL is set: the email appears in no file in the repo.
 
-Deliberately does not import brief.py or extract.py, and does not use their
-number formatting, so it checks their output independently.
+Deliberately does not import brief.py, extract.py or catalysts.py, and does
+not use their number formatting or scoring code, so it checks their output
+independently.
 """
 import csv
 import json
@@ -218,6 +225,126 @@ def check_brief(ticker, man, rows):
                 fail("brief", f"line {i}: number {m.group(0).strip()!r} does not match any CSV row cited on this line")
 
 
+# --------------------------------------------------------------- catalysts
+# Independent restatement of the catalyst scoring rules (see catalysts.py).
+CAT_FIXED = {"1.01": 9, "2.01": 9, "2.03": 7, "4.01": 10, "4.02": 10}
+CAT_ITEMS = set(CAT_FIXED) | {"5.02"}
+_EXEC = re.compile(r"\b((?i:chief (?:executive|financial|operating) officer)|CEO|CFO|COO)\b")
+_BOARD = re.compile(r"\b(director|board of directors|executive chair\w*|chair\w*)\b", re.I)
+_DEPART = re.compile(r"\b(resign\w*|depart\w*|terminat\w*|step(?:s|ped|ping)? down|"
+                     r"not (?:to )?stand for re-?election)\b", re.I)
+_COND = re.compile(r"\b(in the event|upon (?:a |an |any |his |her |such |the )?(?:qualifying |involuntary )?"
+                   r"terminat\w*|severance|change (?:of|in) control|if (?:he|she|his|her|the executive)\b)", re.I)
+_LEAVES_BOARD = re.compile(r"\b(?:resign\w*|depart\w*|step(?:s|ped|ping)? down) (?:from|as a member of) "
+                           r"(?:the|its|our) Board\b|\bresign\w* as a director\b", re.I)
+_RETIRE = re.compile(r"\bretir\w*", re.I)
+_APPOINT = re.compile(r"\b(appoint\w*|elect\w*|named|promot\w*|succeed\w*)\b", re.I)
+
+
+def score_502(s):
+    role = _EXEC.search(s) or _BOARD.search(s)
+    if _LEAVES_BOARD.search(s) and not _COND.search(s):
+        return "board_departure", 5
+    if _DEPART.search(s) and _EXEC.search(s) and not _COND.search(s):
+        return "csuite_departure", 8
+    if _DEPART.search(s) and _BOARD.search(s) and not _COND.search(s):
+        return "board_departure", 5
+    if _RETIRE.search(s) and role:
+        return "retirement", 5
+    if _APPOINT.search(s) and role:
+        return "appointment", 5
+    return "other_502", 3
+
+
+def edgar_items(man):
+    """accession -> set of 8-K items, read from the cached EDGAR filing history."""
+    out = {}
+    for d in man["documents"]:
+        if d["role"] not in ("submissions", "submissions_page") or not d.get("cache_file"):
+            continue
+        j = json.loads(read_cached(d["cache_file"]))
+        r = j["filings"]["recent"] if "filings" in j else j
+        for acc, items in zip(r["accessionNumber"], r["items"]):
+            out[acc] = {x.strip() for x in items.split(",") if x.strip()}
+    return out
+
+
+def check_catalysts(ticker, man):
+    path = os.path.join(out_dir(ticker), "catalysts.json")
+    if not os.path.exists(path):
+        fail("catalysts", "catalysts.json missing")
+        return 0
+    cat = json.load(open(path))
+    sigs = cat.get("signals", [])
+    docs = {d["role"]: d for d in man["documents"]}
+    recent = [d for d in man["documents"] if d["role"].startswith("recent_8k_")]
+    by_url = {d["url"]: d for d in recent}
+    listed = edgar_items(man)
+    ids = [x.get("id") for x in sigs]
+    if ids != [f"C{n}" for n in range(1, len(sigs) + 1)]:
+        fail("catalysts", f"signal ids are not C1..C{len(sigs)} in order: {ids}")
+    seen = set()
+    for x in sigs:
+        cid = x.get("id", "?")
+        if BANNED.search(" ".join([x.get("event_type", ""), x["playbook"].get("group", "")] + x["playbook"].get("actions", []))):
+            fail("catalysts", f"{cid}: investment-view wording in label or playbook")
+        if not x["playbook"].get("group") or not x["playbook"].get("actions"):
+            fail("catalysts", f"{cid}: playbook missing")
+        if x["source"] == "8-K":
+            d = by_url.get(x["url"])
+            if not d:
+                fail("catalysts", f"{cid}: URL is not one of the 5 recent 8-Ks in the manifest")
+                continue
+            for k in ("accession", "filing_date", "form", "cache_file"):
+                if x.get(k) != d.get(k):
+                    fail("catalysts", f"{cid}: {k} {x.get(k)!r} does not match manifest {d.get(k)!r}")
+            if x["item"] not in listed.get(x["accession"], set()):
+                fail("catalysts", f"{cid}: Item {x['item']} is not listed for {x['accession']} in the cached EDGAR history")
+            seen.add((x["accession"], x["item"]))
+            if x["item"] == "5.02":
+                want = score_502(x["snippet"]) if x["snippet"] != NOT_FOUND else (x["subtype"], None)
+            else:
+                want = (x["subtype"], CAT_FIXED.get(x["item"]))
+            if (x["subtype"], x["score"]) != want:
+                fail("catalysts", f"{cid}: score {x['subtype']}/{x['score']} but the rules give {want[0]}/{want[1]}")
+        elif x["source"] == "10-K Item 1A":
+            k10 = docs.get("annual_latest", {})
+            if x["url"] != k10.get("url") or x.get("cache_file") != k10.get("cache_file"):
+                fail("catalysts", f"{cid}: Item 1A signal does not point at the latest 10-K in the manifest")
+            if x["score"] != 6 or x["subtype"] != "risk_surge":
+                fail("catalysts", f"{cid}: Item 1A surge must be risk_surge/6")
+        else:
+            fail("catalysts", f"{cid}: unknown source {x['source']!r}")
+            continue
+        if x["snippet"] == NOT_FOUND:
+            warnings.append(f"{cid}: no evidence sentence found in the filing (score from the item number only)")
+        elif not x.get("cache_file") or normalize_ws(x["snippet"]) not in flat(x["cache_file"]):
+            fail("catalysts", f"{cid}: snippet not found verbatim in {x.get('cache_file')}")
+    # completeness: every tracked item in the recent 8-Ks has a signal
+    for d in recent:
+        if d["url"] == NOT_FOUND:
+            continue
+        for item in listed.get(d["accession"], set()) & CAT_ITEMS:
+            if (d["accession"], item) not in seen:
+                fail("catalysts", f"{d['role']}: Item {item} in {d['accession']} has no catalyst signal")
+    # Item 1A surge matches the risk comparison
+    rp = os.path.join(out_dir(ticker), "risk_factor_changes.json")
+    surge = [x for x in sigs if x["source"] == "10-K Item 1A"]
+    if os.path.exists(rp):
+        risk = json.load(open(rp))
+        n_new = sum(1 for i in risk["items"] if i["change"] == "new")
+        if (n_new >= 3) != bool(surge) or len(surge) > 1:
+            fail("catalysts", f"Item 1A surge flag inconsistent: {n_new} new paragraphs, {len(surge)} surge signals")
+        if surge and surge[0].get("new_paragraphs") != n_new:
+            fail("catalysts", f"Item 1A surge says {surge[0].get('new_paragraphs')} new paragraphs, comparison has {n_new}")
+    elif surge:
+        fail("catalysts", "Item 1A surge signal without a risk-factor comparison")
+    scores = [x["score"] for x in sigs if x["score"] is not None]
+    if cat.get("composite_score") != (max(scores) if scores else 0):
+        fail("catalysts", f"composite {cat.get('composite_score')} is not the max signal score")
+    return len(sigs)
+
+
 # --------------------------------------------------------------------- log
 def check_log(man):
     log_path = os.path.join(ROOT, "logs", "retrieval_log.csv")
@@ -258,12 +385,13 @@ def main(ticker):
         rows = list(csv.DictReader(f))
     check_csv(ticker, man, rows)
     check_brief(ticker, man, rows)
+    n_cat = check_catalysts(ticker, man)
     check_log(man)
     check_no_email()
 
     lines = [f"# Check report: {ticker}", "",
              f"Result: {'FAIL' if failures else 'PASS'} "
-             f"({len(failures)} failures, {len(warnings)} warnings, {len(rows)} CSV rows)", ""]
+             f"({len(failures)} failures, {len(warnings)} warnings, {len(rows)} CSV rows, {n_cat} catalyst signals)", ""]
     lines += ["## Failures", ""] + [f"- {x}" for x in failures] + ([] if failures else ["- none"])
     lines += ["", "## Warnings (not failures, but weaker evidence)", ""]
     lines += [f"- {x}" for x in warnings] + ([] if warnings else ["- none"])

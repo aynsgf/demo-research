@@ -2,7 +2,7 @@
   "ticker": "DIS",
   "company": "Walt Disney Co",
   "cik": "0001744489",
-  "fetched_utc": "2026-12-10T16:57:53+00:00",
+  "fetched_utc": "2026-12-10T17:33:44+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001744489-26-000065",
       "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
       "cache_file": "cache/www.sec.gov/306cee6ff8_fy2026_q4xerxex991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K/A",
+      "filing_date": "2026-12-03",
+      "report_date": "2026-11-23",
+      "accession": "0001744489-26-000074",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000074/dis-20261123.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/e8b0e05892_dis-20261123.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-03",
+      "report_date": "2026-12-03",
+      "accession": "0001744489-26-000073",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/dis-20261203.htm",
+      "items": "5.02,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/abdc0840dd_dis-20261203.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "report_date": "2026-11-23",
+      "accession": "0001744489-26-000069",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000069/dis-20261123.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/862367d5cf_dis-20261123.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0001744489-26-000067",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/dis-20261117.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/9cc592f07e_dis-20261117.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0001744489-26-000065",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/dis-20261117.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/554c88f9af_dis-20261117.htm"
     },
     {
       "role": "xbrl_companyfacts",

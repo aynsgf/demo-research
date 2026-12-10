@@ -2,7 +2,7 @@
   "ticker": "AMGN",
   "company": "AMGEN INC",
   "cik": "0000318154",
-  "fetched_utc": "2026-12-10T16:56:38+00:00",
+  "fetched_utc": "2026-12-10T17:32:45+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000318154-26-000153",
       "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000153/amgn-20260930earningsrelea.htm",
       "cache_file": "cache/www.sec.gov/590e0092c3_amgn-20260930earningsrelea.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-24",
+      "report_date": "2026-11-24",
+      "accession": "0001193125-26-475833",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526475833/amgn-20261124.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/0599da0921_amgn-20261124.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0000318154-26-000153",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000153/amgn-20261103.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/542dfd403c_amgn-20261103.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-27",
+      "report_date": "2026-10-26",
+      "accession": "0000318154-26-000144",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000144/amgn-20261026.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/c4fb3f3d1c_amgn-20261026.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "report_date": "2026-08-04",
+      "accession": "0000318154-26-000124",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000124/amgn-20260804.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/d460e9c619_amgn-20260804.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-31",
+      "report_date": "2026-07-29",
+      "accession": "0000318154-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000119/amgn-20260729.htm",
+      "items": "1.05",
+      "cache_file": "cache/www.sec.gov/942f32bed2_amgn-20260729.htm"
     },
     {
       "role": "xbrl_companyfacts",

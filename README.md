@@ -24,12 +24,12 @@ views and does not guess. Anything it cannot find is written as `not found`.
 
 ```bash
 export SEC_CONTACT_EMAIL="you@example.com"   # your own contact email
-python3 run_all.py AAPL                      # fetch -> extract -> brief -> review -> check
+python3 run_all.py AAPL                      # fetch -> extract -> brief -> catalysts -> review -> check
 python3 -m unittest discover -s tests -v     # canary test (no network needed)
 ```
 
 Only `fetch.py` uses the network. Everything after it works from the cache,
-so you can re-run `extract.py`, `brief.py`, `review.py` and `check.py`
+so you can re-run `extract.py`, `brief.py`, `catalysts.py`, `review.py` and `check.py`
 without the email and without internet.
 
 ## The steps and their files
@@ -39,13 +39,43 @@ without the email and without internet.
 | 1. Download filings | `fetch.py` | `cache/` (raw files, not committed), `logs/retrieval_log.csv` (URL, form, filing date, retrieval time), `output/<T>/manifest.json` |
 | 2. Extract numbers | `extract.py` | `output/<T>/financials.csv` |
 | 3. Write brief | `brief.py` | `output/<T>/brief.md`, `output/<T>/risk_factor_changes.md` / `.json` |
+| 3b. Event catalysts | `catalysts.py` | `output/<T>/catalysts.json` |
 | 4. Review checklist | `review.py` | `output/<T>/review.md` |
 | 5. Traceability check | `check.py` | `output/<T>/check_report.md`; exit code 1 on any failure |
 
 Documents fetched: latest 10-K, prior 10-K (for the risk-factor comparison),
 latest 10-Q, the 10-Q for the same quarter a year earlier, the latest 8-K
-with Item 2.02 and its Exhibit 99.1 (earnings release), and the SEC's XBRL
-"company facts" file.
+with Item 2.02 and its Exhibit 99.1 (earnings release), the main document
+of each of the 5 most recent 8-Ks, and the SEC's XBRL "company facts" file.
+
+## Event catalysts and coverage playbook (`catalysts.py`)
+
+A fixed-rule scan, no AI and no guessing. Sources: the 5 most recent 8-Ks
+(item numbers as EDGAR lists them; evidence = one verbatim sentence from the
+8-K's main document) and the Item 1A comparison from `brief.py`.
+
+| Signal | Score |
+|---|---|
+| Item 5.02: departure word (resign, depart, terminate, step down) + CEO/CFO/COO in one sentence | 8 |
+| Item 5.02: director leaves the board; retirement; appointment / election | 5 |
+| Item 5.02: none of the above (e.g. other officers, pay terms) | 3 |
+| Item 1.01 material agreement / Item 2.01 completed acquisition or disposition | 9 |
+| Item 2.03 new direct financial obligation | 7 |
+| Item 4.01 auditor change / Item 4.02 non-reliance (restatement) | 10 |
+| Item 1A: 3+ paragraphs labelled new in the latest 10-K | 6 |
+
+Pay-condition wording ("upon termination of employment", "severance",
+"change in control") does not count as a departure. The composite score is
+the highest signal score (0 if none). Each signal carries a fixed
+"coverage playbook" (banking group and 2-3 actions) chosen by event type:
+template text, not derived from the filing. Scores are a triage ordering,
+not a rating, an investment view or a prediction; they can misread context
+(e.g. the CEO of a subsidiary), so each signal shows its quote and link.
+
+`check.py` verifies every catalyst quote word-for-word against the cached
+filing, every item number against the cached EDGAR history, that every
+tracked item in the recent 8-Ks produced a signal, and re-derives every
+score with its own copy of the rules.
 
 ## How traceability works
 
@@ -135,15 +165,17 @@ Read-only view of `output/`: sector filter and searchable company picker,
 filing metadata, KPI cards with year-on-year change, Plotly charts, the brief
 with expandable `[R#]`/`[S#]` citation badges (exact source URL and snippet),
 the searchable financials table with XBRL tags and inline snippets, Item 1A
-risk-factor diffs (new / reworded with word-level highlighting / removed).
+risk-factor diffs (new / reworded with word-level highlighting / removed),
+and the IB Catalysts & Playbook tab (composite score, one card per signal with
+its verbatim quote, `[C#]` source link and the fixed coverage playbook).
 review.md is still written to `output/` but is not shown in the dashboard;
 if check.py fails for a company, its failures appear above the tabs. It makes no network requests;
 Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
 the canary test enforces both.
 
-The dashboard uses a terminal-style theme set in a single monospace font,
-JetBrains Mono. It is self-hosted from `static/fonts/` (copied from the
-@fontsource package, SIL Open Font License; licence file alongside) and
+The LUMEN fonts (Playfair Display, Instrument Serif, Plus Jakarta Sans,
+JetBrains Mono) are self-hosted from `static/fonts/` (copied from the
+@fontsource packages, SIL Open Font License; licence files alongside) and
 served through Streamlit static serving, so the browser does not contact a
 font CDN. The "Item 1A Delta" label describes a word-overlap comparison
 (see `brief.py`), not an AI model.

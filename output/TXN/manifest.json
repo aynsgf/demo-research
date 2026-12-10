@@ -2,7 +2,7 @@
   "ticker": "TXN",
   "company": "TEXAS INSTRUMENTS INC",
   "cik": "0000097476",
-  "fetched_utc": "2026-12-10T16:53:37+00:00",
+  "fetched_utc": "2026-12-10T17:30:51+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000097476-26-000165",
       "url": "not found",
       "reason": "latest Item 2.02 8-K has no EX-99.1 in its index"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-09",
+      "report_date": "2026-11-09",
+      "accession": "0001193125-26-453606",
+      "url": "https://www.sec.gov/Archives/edgar/data/97476/000119312526453606/d180182d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/ec2ec9f08e_d180182d8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0000097476-26-000165",
+      "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/txn-20261021.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/62db6021b4_txn-20261021.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-17",
+      "report_date": "2026-09-17",
+      "accession": "0000950103-26-014118",
+      "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326014118/dp253473_8k.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/17f2f50b12_dp253473_8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-22",
+      "report_date": "2026-07-22",
+      "accession": "0000097476-26-000148",
+      "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000148/txn-20260722.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/3274ee8562_txn-20260722.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-02",
+      "report_date": "2026-05-27",
+      "accession": "0000950103-26-008325",
+      "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326008325/dp247795_8k.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/1927a5b579_dp247795_8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

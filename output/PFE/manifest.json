@@ -2,7 +2,7 @@
   "ticker": "PFE",
   "company": "PFIZER INC",
   "cik": "0000078003",
-  "fetched_utc": "2026-12-10T16:56:18+00:00",
+  "fetched_utc": "2026-12-10T17:32:29+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000078003-26-000125",
       "url": "not found",
       "reason": "latest Item 2.02 8-K has no EX-99.1 in its index"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-10-30",
+      "accession": "0000078003-26-000132",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000132/pfe-20261030.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/0ddf780db0_pfe-20261030.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0000078003-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-20261103.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/52c117efe0_pfe-20261103.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "report_date": "2026-08-04",
+      "accession": "0000078003-26-000094",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000094/pfe-20260804.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/f63d17532d_pfe-20260804.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-18",
+      "report_date": "2026-06-18",
+      "accession": "0000078003-26-000087",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000087/pfe-20260618.htm",
+      "items": "7.01",
+      "cache_file": "cache/www.sec.gov/8e88262c2e_pfe-20260618.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-18",
+      "report_date": "2026-06-18",
+      "accession": "0000078003-26-000085",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000085/pfe-20260618.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/dce5891025_pfe-20260618.htm"
     },
     {
       "role": "xbrl_companyfacts",

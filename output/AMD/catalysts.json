@@ -1,0 +1,167 @@
+{
+  "ticker": "AMD",
+  "company": "ADVANCED MICRO DEVICES INC",
+  "composite_score": 6,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 1,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "accession": "0000002488-26-000223",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-11-20",
+      "accession": "0000002488-26-000218",
+      "items": "5.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K/A",
+      "filing_date": "2026-11-16",
+      "accession": "0001193125-26-462340",
+      "items": "3.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526462340/d105780d8ka.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "accession": "0000002488-26-000188",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amd-20261103.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-09-28",
+      "accession": "0000002488-26-000182",
+      "items": "3.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000182/amd-20260926.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "retirement",
+      "score": 5,
+      "score_rule": "retirement of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-12-08",
+      "accession": "0000002488-26-000223",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+      "cache_file": "cache/www.sec.gov/3241a69870_amd-20261202.htm",
+      "snippet": "There are no family relationships between Mr. Papermaster and any director or executive officer of AMD, nor does Mr. Papermaster have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K. Retirement of Forrest Norrod, Executive Vice President and General Manager of the Data Center Solutions Business Group On December 2, 2026, Mr. Forrest Norrod, Executive Vice President and General Manager of the Data Center Solutions Business Group notified AMD of his intention to retire from AMD, effective September 16, 2027 (“Retirement Date”).",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Update the coverage contact map with the planned succession",
+          "Schedule a relationship meeting with the successor before the effective date"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 16,
+      "form": "10-K",
+      "filing_date": "2026-02-04",
+      "accession": "0000002488-26-000018",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "cache_file": "cache/www.sec.gov/ddcff05dd8_amd-20251227.htm",
+      "snippet": "•We may be required to satisfy financial obligations under guarantees and other commercial commitments.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C2"
+    }
+  ]
+}

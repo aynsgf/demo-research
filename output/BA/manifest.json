@@ -2,7 +2,7 @@
   "ticker": "BA",
   "company": "BOEING CO",
   "cik": "0000012927",
-  "fetched_utc": "2026-12-10T16:58:09+00:00",
+  "fetched_utc": "2026-12-10T17:33:55+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001628280-26-067411",
       "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/a202609sep308kprex991.htm",
       "cache_file": "cache/www.sec.gov/73cbc84861_a202609sep308kprex991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-27",
+      "report_date": "2026-10-27",
+      "accession": "0001628280-26-067411",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/ba-20261027.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/6ac0597bde_ba-20261027.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "report_date": "2026-08-24",
+      "accession": "0001628280-26-059427",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
+      "items": "1.01,2.03,9.01",
+      "cache_file": "cache/www.sec.gov/8ec1c79f61_ba-20260824.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-21",
+      "report_date": "2026-08-19",
+      "accession": "0001628280-26-058481",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026058481/ba-20260819.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/6c7f1c521e_ba-20260819.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-28",
+      "report_date": "2026-07-28",
+      "accession": "0001628280-26-049929",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026049929/ba-20260728.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/1e4563f90c_ba-20260728.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-04-22",
+      "report_date": "2026-04-22",
+      "accession": "0001628280-26-026391",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026026391/ba-20260422.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/a1dccd5f88_ba-20260422.htm"
     },
     {
       "role": "xbrl_companyfacts",

@@ -44,6 +44,9 @@ def main(ticker):
           "- [ ] Read the business-summary quotes in context: are they representative?",
           "- [ ] Read Item 1A of both 10-Ks side by side for the paragraphs flagged as "
           "new/reworded/removed; the matching is a word-overlap heuristic.",
+          "- [ ] For each catalyst in catalysts.json, read the cited 8-K (or 10-K Item 1A) "
+          "around the quoted sentence: the event type and score come from fixed keyword rules "
+          "and can misread context (e.g. a CEO of a subsidiary or spin-off).",
           "- [ ] Run `python3 check.py " + ticker + "` and confirm it passes.", ""]
     L.append("| Role | Form | Filed | Period end | Accession |")
     L.append("|---|---|---|---|---|")
@@ -214,7 +217,9 @@ def main(ticker):
           "- Write the SEC contact email into code or output files (it is read "
           "from the SEC_CONTACT_EMAIL environment variable at run time).",
           "- Paraphrase or summarise filings with AI: the brief contains only "
-          "verbatim quotes, CSV numbers and fixed template text.", ""]
+          "verbatim quotes, CSV numbers and fixed template text.",
+          "- Treat a catalyst score as a rating or prediction: it is a fixed-rule triage "
+          "ordering, and the coverage playbook is template text, not derived from the filing.", ""]
 
     path = os.path.join(out_dir(ticker), "review.md")
     with open(path, "w") as f:

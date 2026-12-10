@@ -2,7 +2,7 @@
   "ticker": "ORCL",
   "company": "ORACLE CORP",
   "cik": "0001341439",
-  "fetched_utc": "2026-12-10T16:52:45+00:00",
+  "fetched_utc": "2026-12-10T17:30:05+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001193125-26-387905",
       "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
       "cache_file": "cache/www.sec.gov/6a7c8306c2_orcl-ex99_1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-20",
+      "report_date": "2026-11-18",
+      "accession": "0001193125-26-470351",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/orcl-20261118.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/b40fd21a01_orcl-20261118.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-11-02",
+      "accession": "0001193125-26-447507",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/62850c40fb_d131790d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-28",
+      "report_date": "2026-10-28",
+      "accession": "0001193125-26-435853",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538d8k.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/bf59e4c6b5_d75538d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-14",
+      "report_date": "2026-09-12",
+      "accession": "0001193125-26-389753",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389753/d20034d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/f6787411e5_d20034d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-10",
+      "report_date": "2026-09-10",
+      "accession": "0001193125-26-387905",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-20260910.htm",
+      "items": "2.02,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/7e2a1c5422_orcl-20260910.htm"
     },
     {
       "role": "xbrl_companyfacts",

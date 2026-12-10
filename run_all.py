@@ -11,7 +11,7 @@ For each company:
   1. fetch.py re-downloads only the SEC filing history (one small request).
      If the selected filings' accession numbers match the last manifest and
      their cached files exist, nothing else is downloaded.
-  2. extract.py, brief.py, review.py and check.py are re-run when filings
+  2. extract.py, brief.py, catalysts.py, review.py and check.py are re-run when filings
      changed, outputs are missing, the pipeline code changed, or --rebuild.
   3. output/status.json records, per company: last checked, last changed,
      latest relevant filing date, and the check.py result.
@@ -32,8 +32,8 @@ from datetime import datetime, timezone
 import fetch
 from common import ROOT
 
-STEPS = ("extract.py", "brief.py", "review.py", "check.py")
-CODE_FILES = ("common.py", "extract.py", "brief.py", "review.py", "check.py")
+STEPS = ("extract.py", "brief.py", "catalysts.py", "review.py", "check.py")
+CODE_FILES = ("common.py", "extract.py", "brief.py", "catalysts.py", "review.py", "check.py")
 STATUS_PATH = os.path.join(ROOT, "output", "status.json")
 
 

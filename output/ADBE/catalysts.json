@@ -1,0 +1,215 @@
+{
+  "ticker": "ADBE",
+  "company": "ADOBE INC.",
+  "composite_score": 6,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 3,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "accession": "0000796343-26-000177",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K/A",
+      "filing_date": "2026-12-01",
+      "accession": "0000796343-26-000175",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-09-10",
+      "accession": "0000796343-26-000147",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbe-20260910.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-09-08",
+      "accession": "0000796343-26-000144",
+      "items": "5.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-07-17",
+      "accession": "0000796343-26-000120",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "retirement",
+      "score": 5,
+      "score_rule": "retirement of an officer or director",
+      "form": "8-K/A",
+      "filing_date": "2026-12-01",
+      "accession": "0000796343-26-000175",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm",
+      "cache_file": "cache/www.sec.gov/6c8589acfa_adbe-20260902.htm",
+      "snippet": "Explanatory Note On September 8, 2026, Adobe Inc. (the “Company”) filed a Current Report on Form 8-K (the “Original Filing”) announcing (i) the appointment of Anil Chakravarthy as the Company’s President and Chief Executive Officer and a member of the Board of Directors of the Company (the “Board”) and (ii) the retirement of Shantanu Narayen as the Company’s Chief Executive Officer and his assumption of the position of Executive Chair of the Board, in each case effective as of December 1, 2026.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Update the coverage contact map with the planned succession",
+          "Schedule a relationship meeting with the successor before the effective date"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-09-08",
+      "accession": "0000796343-26-000144",
+      "items_listed": "5.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm",
+      "cache_file": "cache/www.sec.gov/f52fa5c14d_adbe-20260902.htm",
+      "snippet": "On September 2, 2026, the Board of Directors (the “Board”) of Adobe Inc. (the “Company”) appointed Anil Chakravarthy, the Company’s current President, Customer Experience Orchestration Business, as the Company’s President and Chief Executive Officer and a member of the Board, effective December 1, 2026 (the “Effective Date”).",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "other_502",
+      "score": 3,
+      "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
+      "form": "8-K",
+      "filing_date": "2026-07-17",
+      "accession": "0000796343-26-000120",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm",
+      "cache_file": "cache/www.sec.gov/f895f66f49_adbe-20260714.htm",
+      "snippet": "On July 14, 2026, the Executive Compensation Committee (the “Committee”) of the Board of Directors (the “Board”) of Adobe Inc. (the “Company” or “Adobe”) approved entering into a form of retention letter (the “Retention Letter”) with Louise Pentland pursuant to which Ms. Pentland will receive the following severance benefits in the event of a termination of her employment by the Company without Cause (other than as a result of death or disability) or by her for Good Reason (each as defined in the Retention Letter): (i) a lump-sum cash payment equal to the sum of (A) 12 months of Ms. Pentland’s base salary in effect as of the termination date and (B) 100% of Ms. Pentland’s target annual bonus for the fiscal year in which the termination occurs; (ii) payment of COBRA premiums for up to 12 months following termination; (iii) if the termination occurs prior to July 15, 2027, accelerated vesting of 50% of certain restricted stock unit awards granted to Ms. Pentland (as described and defined in the Retention Letter, the Retention RSUs); and (iv) if the termination occurs prior to January 31, 2027, accelerated vesting of each outstanding time-based equity award (other than the Retention RSUs) as to the portion that would have vested had Ms. Pentland remained employed through January 31, 2027.",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
+          "Note any change to executive incentives in the relationship file"
+        ]
+      },
+      "id": "C3"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 6,
+      "form": "10-K",
+      "filing_date": "2026-01-15",
+      "accession": "0000796343-26-000003",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+      "cache_file": "cache/www.sec.gov/f31e0836af_adbe-20251128.htm",
+      "snippet": "We may not realize the anticipated benefits of acquisitions, investments or other strategic transactions, and they may disrupt our business and adversely affect our business and financial results.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C4"
+    }
+  ]
+}

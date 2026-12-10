@@ -2,7 +2,7 @@
   "ticker": "EOG",
   "company": "EOG RESOURCES INC",
   "cik": "0000821189",
-  "fetched_utc": "2026-12-10T16:57:06+00:00",
+  "fetched_utc": "2026-12-10T17:33:06+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000821189-26-000226",
       "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000226/exh99-1110526.htm",
       "cache_file": "cache/www.sec.gov/c79b937c7e_exh99-1110526.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "report_date": "2026-11-05",
+      "accession": "0000821189-26-000226",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000226/eog-20261105.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/15354057aa_eog-20261105.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-08",
+      "report_date": "2026-10-08",
+      "accession": "0000821189-26-000202",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000202/eog-20261008.htm",
+      "items": "2.02",
+      "cache_file": "cache/www.sec.gov/b22357b1d7_eog-20261008.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-24",
+      "report_date": "2026-09-22",
+      "accession": "0001193125-26-400333",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312526400333/d40889d8k.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/0d0db7ef28_d40889d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "report_date": "2026-08-04",
+      "accession": "0000821189-26-000147",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000147/eog-20260804.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/7bbf0a4fea_eog-20260804.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-09",
+      "report_date": "2026-07-09",
+      "accession": "0000821189-26-000140",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000140/eog-20260709.htm",
+      "items": "2.02",
+      "cache_file": "cache/www.sec.gov/236116d450_eog-20260709.htm"
     },
     {
       "role": "xbrl_companyfacts",

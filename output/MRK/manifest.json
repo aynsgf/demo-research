@@ -2,7 +2,7 @@
   "ticker": "MRK",
   "company": "Merck & Co., Inc.",
   "cik": "0000310158",
-  "fetched_utc": "2026-12-10T16:56:04+00:00",
+  "fetched_utc": "2026-12-10T17:32:15+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001104659-26-119825",
       "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm",
       "cache_file": "cache/www.sec.gov/9370f1d7f3_tm2628203d1_ex99-1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-12-04",
+      "report_date": "2026-12-01",
+      "accession": "0000310158-26-000257",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000257/mrk-20261201.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/140e8d0c08_mrk-20261201.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-18",
+      "report_date": "2026-11-16",
+      "accession": "0000310158-26-000255",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000255/mrk-20261116.htm",
+      "items": "5.02,9.01",
+      "cache_file": "cache/www.sec.gov/17c16f7e97_mrk-20261116.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0001104659-26-119825",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_8k.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/87f7ae1fbf_tm2628203d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-09",
+      "accession": "0000310158-26-000237",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000237/mrk-20261009.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/9b95cd738f_mrk-20261009.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "report_date": "2026-08-04",
+      "accession": "0001104659-26-090045",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926090045/tm2621496d1_8k.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/90aede6fe1_tm2621496d1_8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

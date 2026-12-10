@@ -2,7 +2,7 @@
   "ticker": "ABT",
   "company": "ABBOTT LABORATORIES",
   "cik": "0000001800",
-  "fetched_utc": "2026-12-10T16:56:32+00:00",
+  "fetched_utc": "2026-12-10T17:32:40+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0001628280-26-066601",
       "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/abt-2026q3xexhibitx991.htm",
       "cache_file": "cache/www.sec.gov/79d49f9504_abt-2026q3xexhibitx991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-16",
+      "report_date": "2026-11-11",
+      "accession": "0001104659-26-127273",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926127273/tm2629582d1_8k.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/96f2c1e15b_tm2629582d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0001104659-26-117587",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/168377b952_tm2627971d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0001628280-26-066601",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/abt-20261021.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/a2f80858ec_abt-20261021.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-20",
+      "report_date": "2026-08-20",
+      "accession": "0001104659-26-099247",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926099247/tm2623675d1_8k.htm",
+      "items": "7.01,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/31200e88ad_tm2623675d1_8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-16",
+      "report_date": "2026-07-16",
+      "accession": "0001628280-26-048377",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026048377/abt-20260716.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/275307a6e1_abt-20260716.htm"
     },
     {
       "role": "xbrl_companyfacts",

@@ -1,0 +1,217 @@
+{
+  "ticker": "BA",
+  "company": "BOEING CO",
+  "composite_score": 9,
+  "composite_rule": "highest score among the signals below; 0 if there are none",
+  "eightk_signal_count": 3,
+  "scanned_8ks": [
+    {
+      "role": "recent_8k_1",
+      "form": "8-K",
+      "filing_date": "2026-10-27",
+      "accession": "0001628280-26-067411",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/ba-20261027.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "accession": "0001628280-26-059427",
+      "items": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "form": "8-K",
+      "filing_date": "2026-08-21",
+      "accession": "0001628280-26-058481",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026058481/ba-20260819.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "form": "8-K",
+      "filing_date": "2026-07-28",
+      "accession": "0001628280-26-049929",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026049929/ba-20260728.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "form": "8-K",
+      "filing_date": "2026-04-22",
+      "accession": "0001628280-26-026391",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026026391/ba-20260422.htm"
+    }
+  ],
+  "risk_surge_note": null,
+  "rules": {
+    "items": {
+      "5.02": {
+        "event_type": "C-Suite / Board Change",
+        "score": "per sentence"
+      },
+      "1.01": {
+        "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+        "score": 9
+      },
+      "2.01": {
+        "event_type": "Completed Acquisition or Disposition (M&A)",
+        "score": 9
+      },
+      "2.03": {
+        "event_type": "New Debt / Direct Financial Obligation",
+        "score": 7
+      },
+      "4.01": {
+        "event_type": "Auditor Change (Governance / Credit Alert)",
+        "score": 10
+      },
+      "4.02": {
+        "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
+        "score": 10
+      }
+    },
+    "item_5_02": [
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "leaves the board (resigns from the Board / as a director)"
+      },
+      {
+        "subtype": "csuite_departure",
+        "score": 8,
+        "rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "board_departure",
+        "score": 5,
+        "rule": "departure word + director in the same sentence (not conditional pay terms)"
+      },
+      {
+        "subtype": "retirement",
+        "score": 5,
+        "rule": "retirement of an officer or director"
+      },
+      {
+        "subtype": "appointment",
+        "score": 5,
+        "rule": "appointment / election of an officer or director"
+      },
+      {
+        "subtype": "other_502",
+        "score": 3,
+        "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
+      }
+    ],
+    "risk_surge": {
+      "min_new_paragraphs": 3,
+      "score": 6
+    }
+  },
+  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "signals": [
+    {
+      "source": "8-K",
+      "item": "1.01",
+      "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+      "subtype": "agreement",
+      "score": 9,
+      "score_rule": "Item 1.01 filed (fixed score 9)",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "accession": "0001628280-26-059427",
+      "items_listed": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
+      "cache_file": "cache/www.sec.gov/8ec1c79f61_ba-20260824.htm",
+      "snippet": "On August 24, 2026, The Boeing Company (“Boeing”) entered into a $3.0 billion, 364-day revolving credit agreement (the “364-Day Credit Agreement”) with Citibank, N.A. (“Citibank”) and JPMorgan Chase Bank, N.A. (“JPMorgan”) as joint lead arrangers and joint book managers, Citibank as administrative agent, JPMorgan as syndication agent, and a syndicate of lenders as defined in the 364-Day Credit Agreement.",
+      "snippet_location": "Item 1.01 section",
+      "playbook": {
+        "group": "M&A Advisory + Leveraged Finance",
+        "actions": [
+          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
+          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
+          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+        ]
+      },
+      "id": "C1"
+    },
+    {
+      "source": "8-K",
+      "item": "2.03",
+      "event_type": "New Debt / Direct Financial Obligation",
+      "subtype": "debt",
+      "score": 7,
+      "score_rule": "Item 2.03 filed (fixed score 7)",
+      "form": "8-K",
+      "filing_date": "2026-08-28",
+      "accession": "0001628280-26-059427",
+      "items_listed": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
+      "cache_file": "cache/www.sec.gov/8ec1c79f61_ba-20260824.htm",
+      "snippet": "On August 24, 2026, The Boeing Company (“Boeing”) entered into a $3.0 billion, 364-day revolving credit agreement (the “364-Day Credit Agreement”) with Citibank, N.A. (“Citibank”) and JPMorgan Chase Bank, N.A. (“JPMorgan”) as joint lead arrangers and joint book managers, Citibank as administrative agent, JPMorgan as syndication agent, and a syndicate of lenders as defined in the 364-Day Credit Agreement.",
+      "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)",
+      "playbook": {
+        "group": "DCM",
+        "actions": [
+          "Run a DCM refinancing review of the new obligation's terms and maturity",
+          "Map the debt maturity profile from the latest 10-K debt note",
+          "Open a rates / FX hedging discussion with the treasury team"
+        ]
+      },
+      "id": "C2"
+    },
+    {
+      "source": "8-K",
+      "item": "5.02",
+      "event_type": "C-Suite / Board Change",
+      "subtype": "appointment",
+      "score": 5,
+      "score_rule": "appointment / election of an officer or director",
+      "form": "8-K",
+      "filing_date": "2026-08-21",
+      "accession": "0001628280-26-058481",
+      "items_listed": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026058481/ba-20260819.htm",
+      "cache_file": "cache/www.sec.gov/6c7f1c521e_ba-20260819.htm",
+      "snippet": "On August 19, 2026, the Board of Directors of The Boeing Company (the “Company”) appointed Ryan L. Shedd as the Company’s Senior Vice President and Controller, to be effective as of the first business day following the Company’s filing of its Annual Report on Form 10-K for the year ended December 31, 2026 (the “Effective Date”).",
+      "snippet_location": "Item 5.02 section",
+      "playbook": {
+        "group": "Coverage",
+        "actions": [
+          "Pitch a 100-day strategic portfolio review to the incoming executive",
+          "Update the coverage contact map and the board relationship plan"
+        ]
+      },
+      "id": "C3"
+    },
+    {
+      "source": "10-K Item 1A",
+      "item": "1A",
+      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "subtype": "risk_surge",
+      "score": 6,
+      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
+      "new_paragraphs": 12,
+      "form": "10-K",
+      "filing_date": "2026-01-30",
+      "accession": "0001628280-26-004357",
+      "items_listed": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "cache_file": "cache/www.sec.gov/9ec529ae19_ba-20251231.htm",
+      "snippet": "The commercial aircraft business is extremely complex, involving extensive coordination and integration with suppliers, highly-skilled labor performed by thousands of employees, and stringent and evolving regulatory requirements and performance and reliability standards.",
+      "snippet_location": "first paragraph labelled new in Item 1A",
+      "playbook": {
+        "group": "Coverage + Strategic Advisory",
+        "actions": [
+          "Review the new Item 1A paragraphs with the coverage team",
+          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
+          "Check whether sector peers added similar risk language (read-across)"
+        ]
+      },
+      "id": "C4"
+    }
+  ]
+}

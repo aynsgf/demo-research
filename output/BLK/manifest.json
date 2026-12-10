@@ -2,7 +2,7 @@
   "ticker": "BLK",
   "company": "BlackRock, Inc.",
   "cik": "0002012383",
-  "fetched_utc": "2026-12-10T16:55:31+00:00",
+  "fetched_utc": "2026-12-10T17:31:53+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -104,6 +104,61 @@
       "accession": "0001193125-26-420979",
       "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526420979/blk-ex99_1.htm",
       "cache_file": "cache/www.sec.gov/9b7d14b016_blk-ex99_1.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0001193125-26-420979",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526420979/blk-20261014.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/a8c68c4338_blk-20261014.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-15",
+      "report_date": "2026-07-15",
+      "accession": "0001193125-26-304013",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526304013/blk-20260715.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/357a87f69b_blk-20260715.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-30",
+      "report_date": "2026-06-30",
+      "accession": "0001193125-26-290830",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526290830/d108689d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/5e80fe83cc_d108689d8k.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-22",
+      "report_date": "2026-05-20",
+      "accession": "0001193125-26-237027",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526237027/d30456d8k.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/0be663f4d3_d30456d8k.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-04-14",
+      "report_date": "2026-04-14",
+      "accession": "0001193125-26-153768",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526153768/blk-20260414.htm",
+      "items": "2.02,7.01,9.01",
+      "cache_file": "cache/www.sec.gov/67e1b0a312_blk-20260414.htm"
     },
     {
       "role": "xbrl_companyfacts",

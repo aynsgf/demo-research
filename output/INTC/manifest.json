@@ -2,7 +2,7 @@
   "ticker": "INTC",
   "company": "INTEL CORP",
   "cik": "0000050863",
-  "fetched_utc": "2026-12-10T16:53:19+00:00",
+  "fetched_utc": "2026-12-10T17:30:34+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000050863-26-000188",
       "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm",
       "cache_file": "cache/www.sec.gov/44607b5701_q326earningsrelease.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0000050863-26-000188",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/d41450b665_intc-20261029.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-08-12",
+      "report_date": "2026-08-10",
+      "accession": "0001193125-26-346806",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm",
+      "items": "7.01,8.01,9.01",
+      "cache_file": "cache/www.sec.gov/c17d94f59f_d117670d8k.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-23",
+      "report_date": "2026-07-23",
+      "accession": "0000050863-26-000155",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/intc-20260723.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/7106984bce_intc-20260723.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-05-15",
+      "report_date": "2026-05-13",
+      "accession": "0000050863-26-000118",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000118/intc-20260513.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/791bb6e030_intc-20260513.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-04-30",
+      "report_date": "2026-04-30",
+      "accession": "0001193125-26-197845",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526197845/d143782d8k.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/8b48106890_d143782d8k.htm"
     },
     {
       "role": "xbrl_companyfacts",

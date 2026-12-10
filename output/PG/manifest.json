@@ -2,7 +2,7 @@
   "ticker": "PG",
   "company": "PROCTER & GAMBLE Co",
   "cik": "0000080424",
-  "fetched_utc": "2026-12-10T16:57:22+00:00",
+  "fetched_utc": "2026-12-10T17:33:17+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000080424-26-000250",
       "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000250/fy2627q1jas8-kexhibit991.htm",
       "cache_file": "cache/www.sec.gov/0ad4ec3b90_fy2627q1jas8-kexhibit991.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0001628280-26-069608",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026069608/pg-20261103.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/bb4f392b01_pg-20261103.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-11-02",
+      "accession": "0001628280-26-068909",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026068909/pg-20261102.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/0215144cb9_pg-20261102.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0001628280-26-068591",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000162828026068591/pg-20261030.htm",
+      "items": "8.01,9.01",
+      "cache_file": "cache/www.sec.gov/88f359e323_pg-20261030.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-10-22",
+      "accession": "0000080424-26-000252",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000252/pg-20261022.htm",
+      "items": "7.01,9.01",
+      "cache_file": "cache/www.sec.gov/b9aeb75878_pg-20261022.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-10-22",
+      "accession": "0000080424-26-000250",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000250/pg-20261022.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/878ad4931e_pg-20261022.htm"
     },
     {
       "role": "xbrl_companyfacts",

@@ -2,7 +2,7 @@
   "ticker": "UNH",
   "company": "UNITEDHEALTH GROUP INC",
   "cik": "0000731766",
-  "fetched_utc": "2026-12-10T16:55:51+00:00",
+  "fetched_utc": "2026-12-10T17:32:04+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -84,6 +84,61 @@
       "accession": "0000731766-26-000255",
       "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm",
       "cache_file": "cache/www.sec.gov/91e79fd6a2_earningsrelease3q26unh.htm"
+    },
+    {
+      "role": "recent_8k_1",
+      "description": "Recent 8-K #1 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-11-09",
+      "report_date": "2026-11-03",
+      "accession": "0000731766-26-000274",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000274/unh-20261103.htm",
+      "items": "5.02",
+      "cache_file": "cache/www.sec.gov/923545752e_unh-20261103.htm"
+    },
+    {
+      "role": "recent_8k_2",
+      "description": "Recent 8-K #2 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000731766-26-000255",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/unh-20261013.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/28347210d7_unh-20261013.htm"
+    },
+    {
+      "role": "recent_8k_3",
+      "description": "Recent 8-K #3 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-09-08",
+      "report_date": "2026-09-08",
+      "accession": "0000731766-26-000205",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000205/unh-20260908.htm",
+      "items": "7.01",
+      "cache_file": "cache/www.sec.gov/5ae5b0e7f1_unh-20260908.htm"
+    },
+    {
+      "role": "recent_8k_4",
+      "description": "Recent 8-K #4 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-07-16",
+      "report_date": "2026-07-16",
+      "accession": "0000731766-26-000191",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000191/unh-20260716.htm",
+      "items": "2.02,9.01",
+      "cache_file": "cache/www.sec.gov/deefc8be45_unh-20260716.htm"
+    },
+    {
+      "role": "recent_8k_5",
+      "description": "Recent 8-K #5 (main document)",
+      "form": "8-K",
+      "filing_date": "2026-06-05",
+      "report_date": "2026-06-01",
+      "accession": "0000731766-26-000138",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000138/unh-20260601.htm",
+      "items": "5.07",
+      "cache_file": "cache/www.sec.gov/cd0501a604_unh-20260601.htm"
     },
     {
       "role": "xbrl_companyfacts",
