@@ -1,6 +1,6 @@
 # Check report: DIS
 
-Result: PASS (0 failures, 0 warnings, 73 CSV rows, 4 catalyst signals)
+Result: PASS (0 failures, 0 warnings, 73 CSV rows, 3 catalyst signals)
 
 ## Failures
 

@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",
@@ -140,10 +153,11 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "CEO / CFO / COO departure",
       "subtype": "csuite_departure",
-      "score": 8,
-      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
+      "scope": "subsidiary_or_spinoff",
+      "score": 5,
+      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms); title belongs to a subsidiary / spin-off / other entity (8 -> 5)",
       "form": "8-K",
       "filing_date": "2026-08-19",
       "accession": "0000773840-26-000130",
@@ -153,11 +167,10 @@
       "snippet": "The current President and CEO of PT, Mr. Ken West, age 49, will depart from the Company on August 31, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage + Activism Defense",
+        "group": "Coverage",
         "actions": [
-          "Request an introduction to the interim or incoming executive within two weeks",
-          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-          "Monitor for activist interest during the leadership transition"
+          "Record the leadership change at the subsidiary or spin-off in the coverage plan",
+          "Check whether the unit is a separation or sale candidate (M&A read-across)"
         ]
       },
       "id": "C2"
@@ -165,8 +178,9 @@
     {
       "source": "8-K",
       "item": "1.01",
-      "event_type": "Material Definitive Agreement (M&A / Material Agreement)",
+      "event_type": "Material agreement",
       "subtype": "agreement",
+      "scope": "n/a",
       "score": 9,
       "score_rule": "Item 1.01 filed (fixed score 9)",
       "form": "8-K",
@@ -190,8 +204,9 @@
     {
       "source": "8-K",
       "item": "2.01",
-      "event_type": "Completed Acquisition or Disposition (M&A)",
+      "event_type": "Acquisition / disposition completed",
       "subtype": "acquisition",
+      "scope": "n/a",
       "score": 9,
       "score_rule": "Item 2.01 filed (fixed score 9)",
       "form": "8-K",
@@ -215,10 +230,11 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "CEO / CFO / COO departure",
       "subtype": "csuite_departure",
-      "score": 8,
-      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
+      "scope": "subsidiary_or_spinoff",
+      "score": 5,
+      "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms); title belongs to a subsidiary / spin-off / other entity (8 -> 5)",
       "form": "8-K",
       "filing_date": "2026-06-29",
       "accession": "0000773840-26-000084",
@@ -228,11 +244,10 @@
       "snippet": "Mr. Currier’s decision to resign as an executive officer of the Company follows the earlier announcement that he will serve as the President and Chief Executive Officer of Honeywell Aerospace.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage + Activism Defense",
+        "group": "Coverage",
         "actions": [
-          "Request an introduction to the interim or incoming executive within two weeks",
-          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-          "Monitor for activist interest during the leadership transition"
+          "Record the leadership change at the subsidiary or spin-off in the coverage plan",
+          "Check whether the unit is a separation or sale candidate (M&A read-across)"
         ]
       },
       "id": "C5"

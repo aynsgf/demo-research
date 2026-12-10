@@ -29,8 +29,7 @@ OUT = os.path.join(ROOT, "output")
 BG, CARD, BORDER, TEXT = "#07070B", "rgba(255,255,255,0.03)", "rgba(255,255,255,0.08)", "#F9FAFB"
 MUTED, ACCENT, POS, NEG, AMBER, SLATE = "#A1A1AA", "#F472B6", "#34D399", "#FB7185", "#FBBF24", "#A78BFA"
 PINK_SOFT, GRID = "#F9A8D4", "rgba(255,255,255,0.06)"
-SERIF = "'Instrument Serif', 'Playfair Display', Georgia, serif"
-DISPLAY = "'Playfair Display', 'Instrument Serif', Georgia, serif"
+DISPLAY = "'Playfair Display', Georgia, serif"
 SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 FONT_DIR = "app/static/fonts"  # served by Streamlit static serving (see config.toml)
@@ -41,9 +40,6 @@ st.set_page_config(page_title="LUMEN — SEC EDGAR Intelligence", page_icon="✦
 
 def _font_faces():
     faces = [("Playfair Display", "playfair-display", w, "normal") for w in (400, 600, 700)]
-    faces += [("Playfair Display", "playfair-display", 400, "italic"),
-              ("Instrument Serif", "instrument-serif", 400, "normal"),
-              ("Instrument Serif", "instrument-serif", 400, "italic")]
     faces += [("Plus Jakarta Sans", "plus-jakarta-sans", w, "normal") for w in (400, 500, 600, 700)]
     faces += [("JetBrains Mono", "jetbrains-mono", w, "normal") for w in (400, 500, 600)]
     return "\n".join(
@@ -98,25 +94,22 @@ st.markdown("<style>" + _font_faces() + f"""
   .badge.fail {{ color:{NEG}; background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.5); }}
   .pill-badge.none {{ color:{MUTED}; background:rgba(255,255,255,.04); border:1px solid {BORDER}; }}
 
-  /* ---------- editorial hero ---------- */
-  .hero {{ position:relative; height:420px; margin:6px 0 26px; border-radius:28px; overflow:hidden;
+  /* ---------- hero ---------- */
+  .hero {{ position:relative; height:296px; margin:4px 0 22px; border-radius:24px; overflow:hidden;
       border:1px solid rgba(255,255,255,.05);
-      background:radial-gradient(ellipse at 50% 42%, rgba(244,114,182,.13), rgba(168,85,247,.06) 38%, transparent 68%); }}
-  .hero svg.lines {{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }}
-  .hero .beam {{ position:absolute; left:50%; top:46px; transform:translateX(-50%); width:118px; height:300px;
-      border-radius:999px; background:{GRAD}; opacity:.92;
-      box-shadow:0 0 80px rgba(244,114,182,.55), 0 0 160px rgba(192,132,252,.35); }}
+      background:radial-gradient(ellipse at 50% 45%, rgba(244,114,182,.13), rgba(168,85,247,.06) 38%, transparent 68%); }}
+  .hero .beam {{ position:absolute; left:50%; top:34px; transform:translateX(-50%); width:96px; height:196px;
+      border-radius:999px; background:{GRAD}; opacity:.9;
+      box-shadow:0 0 70px rgba(244,114,182,.5), 0 0 140px rgba(192,132,252,.3); }}
   .hero .beam::after {{ content:""; position:absolute; inset:0; border-radius:999px;
       background:linear-gradient(180deg, rgba(255,255,255,.55), transparent 40%, rgba(7,7,11,.25)); }}
-  .hero .spark {{ position:absolute; left:50%; top:66px; transform:translateX(-50%); z-index:3;
-      font-size:28px; color:#FFFFFF; text-shadow:0 0 18px #FFFFFF, 0 0 34px rgba(244,114,182,.9); }}
-  .hero .title {{ position:absolute; left:0; right:0; top:150px; z-index:4; text-align:center; margin:0;
-      font-family:{SERIF}; font-weight:400; color:#FFFFFF; font-size:clamp(2.6rem, 6.2vw, 5.4rem);
-      line-height:.92; letter-spacing:-0.035em; text-transform:uppercase;
-      text-shadow:0 6px 40px rgba(7,7,11,.65); }}
-  .hero .title em {{ font-style:italic; text-transform:none; letter-spacing:-0.02em; }}
-  .hero .sub {{ position:absolute; left:0; right:0; top:352px; z-index:4; text-align:center; color:#E4E4E7;
-      font-size:.95rem; letter-spacing:.04em; }}
+  .hero .spark {{ position:absolute; left:50%; top:50px; transform:translateX(-50%); z-index:3;
+      font-size:24px; color:#FFFFFF; text-shadow:0 0 18px #FFFFFF, 0 0 34px rgba(244,114,182,.9); }}
+  .hero .title {{ position:absolute; left:0; right:0; top:104px; z-index:4; text-align:center; margin:0;
+      font-family:{DISPLAY}; font-weight:600; color:#FFFFFF; font-size:clamp(2.2rem, 4.6vw, 3.9rem);
+      line-height:1.02; letter-spacing:-0.02em; text-shadow:0 6px 40px rgba(7,7,11,.65); }}
+  .hero .sub {{ position:absolute; left:0; right:0; top:252px; z-index:4; text-align:center; color:#E4E4E7;
+      font-size:.92rem; letter-spacing:.04em; }}
   .hero .sub b {{ font-family:{MONO}; color:#FFFFFF; font-weight:500; }}
   /* ---------- catalysts & playbook (glass) ---------- */
   .comp {{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; background:{CARD};
@@ -126,64 +119,55 @@ st.markdown("<style>" + _font_faces() + f"""
   .comp .big {{ font-family:{MONO}; font-size:2.4rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }}
   .comp .big small {{ font-size:.95rem; color:{MUTED}; }}
   .comp .lbl {{ color:{MUTED}; font-size:.68rem; text-transform:uppercase; letter-spacing:.16em; font-weight:600; }}
-  .comp .sub {{ color:{MUTED}; font-size:.74rem; }}
+  .comp .sub {{ color:{MUTED}; font-size:.74rem; margin-top:6px; max-width:640px; }}
   .meter {{ display:inline-flex; gap:3px; vertical-align:middle; }}
   .meter i {{ display:inline-block; width:10px; height:14px; border-radius:3px; background:rgba(255,255,255,.07); }}
   .cat {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid {BORDER};
-      border-radius:18px; margin-bottom:14px; overflow:hidden; transition:border-color .25s, box-shadow .25s; }}
-  .cat:hover {{ border-color:rgba(244,114,182,.35); box-shadow:0 0 30px rgba(244,114,182,.12); }}
-  .cat .hd {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 16px;
-      border-bottom:1px solid rgba(255,255,255,.06); font-size:.8rem; }}
+      border-radius:16px; margin-bottom:12px; overflow:hidden; box-shadow:inset 3px 0 0 var(--lvl); }}
+  .cat .hd {{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:12px 16px 0 18px; }}
   .cat .hd .ev {{ font-family:{DISPLAY}; font-size:1.05rem; font-weight:600; color:#FFFFFF; }}
-  .cat .hd .it {{ font-family:{MONO}; font-size:.64rem; font-weight:600; letter-spacing:.06em; border-radius:999px;
-      padding:2px 10px; color:#1A0B14; }}
-  .cat .hd .dt {{ color:{MUTED}; font-size:.74rem; }}
-  .cat .hd .sc {{ margin-left:auto; display:flex; align-items:center; gap:8px; font-family:{MONO}; font-weight:600; }}
-  .cat .q {{ position:relative; margin:14px 16px 8px; padding:2px 0 2px 16px; font-family:{SERIF};
-      font-size:1.08rem; line-height:1.55; color:#F4F4F5; }}
-  .cat .q::before {{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:2px; border-radius:2px; background:{GRAD}; }}
-  .cat .loc {{ color:{MUTED}; font-size:.7rem; margin:0 16px 12px; font-family:{MONO}; }}
-  .play {{ margin:0 16px 16px; border-radius:14px; padding:12px 14px; background:rgba(244,114,182,.06);
-      border:1px solid rgba(244,114,182,.22); font-size:.84rem; }}
-  .play .t {{ color:{PINK_SOFT}; font-size:.66rem; text-transform:uppercase; letter-spacing:.16em; font-weight:700; }}
-  .play .g {{ color:#FFFFFF; font-weight:600; margin:4px 0 4px; }}
-  .play ol {{ margin:2px 0 0 18px; padding:0; }} .play li {{ margin:2px 0; line-height:1.5; }}
-  .play .tmpl {{ color:{MUTED}; font-size:.68rem; margin-top:6px; }}
+  .cat .hd .scope {{ color:{PINK_SOFT}; font-size:.74rem; }}
+  .cat .hd .dt {{ color:{MUTED}; font-size:.74rem; font-family:{MONO}; }}
+  .cat .hd .sc {{ margin-left:auto; font-family:{MONO}; font-weight:600; font-size:.95rem; color:var(--lvl); }}
+  .cat .q {{ margin:8px 16px 0 18px; font-family:{SANS}; font-size:.92rem; line-height:1.6; color:#E4E4E7; }}
+  .play {{ margin:10px 16px 14px 18px; padding-top:10px; border-top:1px solid rgba(255,255,255,.06); font-size:.84rem; }}
+  .play .g {{ color:{PINK_SOFT}; font-weight:600; margin-bottom:2px; }}
+  .play ul {{ margin:0 0 0 18px; padding:0; }} .play li {{ margin:1px 0; line-height:1.5; color:#E4E4E7; }}
+  .card.routine {{ color:{POS}; font-weight:600; box-shadow:inset 3px 0 0 {POS}; }}
+  .card.rules {{ font-size:.8rem; line-height:1.7; color:#D4D4D8; }}
 
   @media (max-width: 900px) {{
     .cat .hd .sc {{ margin-left:0; width:100%; }}
     .nav {{ border-radius:22px; padding:12px; }}
     .nav .mid {{ justify-content:flex-start; }}
     .pill-badge {{ width:100%; text-align:center; }}
-    .co-head .tk {{ font-size:2.1rem; }} .co-head .nm {{ font-size:1.2rem; }}
-    .hero {{ height:auto; padding:34px 14px 18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
-    .hero svg.lines {{ display:none; }}
-    .hero .beam {{ top:18px; width:84px; height:210px; }}
-    .hero .spark {{ top:30px; }}
-    .hero .title, .hero .sub {{ position:relative; top:auto; grid-column:1 / -1; }}
-    .hero .title {{ margin-top:70px; font-size:2.5rem; word-break:keep-all; overflow-wrap:normal; }}
-    .hero .sub {{ margin:12px 0 10px; font-size:.82rem; }}
+    .co-head .tk {{ font-size:2.1rem; }} .co-head .nm {{ font-size:1.05rem; }}
+    .hero {{ height:auto; padding:24px 14px 22px; }}
+    .hero .beam {{ top:16px; width:72px; height:170px; }}
+    .hero .spark {{ top:28px; }}
+    .hero .title, .hero .sub {{ position:relative; top:auto; }}
+    .hero .title {{ margin-top:56px; font-size:2.3rem; }}
+    .hero .sub {{ margin:14px 0 0; font-size:.8rem; }}
   }}
 
-  /* ---------- section label ---------- */
-  .eyebrow {{ font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:{PINK_SOFT}; margin:4px 0 2px; }}
   .co-head {{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:0 0 4px; }}
   .co-head .tk {{ font-family:{DISPLAY}; font-size:2.6rem; font-weight:700; color:#FFFFFF; letter-spacing:-0.03em; }}
-  .co-head .nm {{ font-family:{SERIF}; font-style:italic; font-size:1.45rem; color:#E4E4E7; }}
+  .co-head .nm {{ font-family:{SANS}; font-weight:500; font-size:1.15rem; color:#E4E4E7; }}
   .chip {{ font-size:.72rem; color:{PINK_SOFT}; border:1px solid rgba(244,114,182,.3); border-radius:999px;
       padding:4px 11px; background:rgba(244,114,182,.07); }}
-  .note {{ color:{MUTED}; font-size:.78rem; border-left:2px solid rgba(244,114,182,.5); padding:4px 12px; margin:8px 0 18px; }}
+  .note {{ color:{MUTED}; font-size:.76rem; margin:2px 0 14px; }}
+  .period {{ color:{MUTED}; font-size:.74rem; margin:0 0 8px; }} .period b {{ color:#FFFFFF; font-family:{MONO}; font-weight:500; }}
 
   /* ---------- KPI cards ---------- */
   .kpi {{ position:relative; background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-      border:1px solid {BORDER}; border-radius:18px; padding:18px 18px 16px; height:100%; overflow:hidden;
+      border:1px solid {BORDER}; border-radius:18px; padding:16px 18px 14px; height:100%; overflow:hidden; margin-bottom:18px;
       transition:box-shadow .25s, border-color .25s; }}
   .kpi::before {{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:{GRAD}; opacity:.9; }}
   .kpi:hover {{ border-color:rgba(244,114,182,.35); box-shadow:0 0 30px rgba(244,114,182,.16); }}
   .kpi .lbl {{ color:{MUTED}; font-size:.7rem; text-transform:uppercase; letter-spacing:.16em; font-weight:600; }}
   .kpi .val {{ font-family:{MONO}; font-variant-numeric:tabular-nums; font-size:1.75rem; font-weight:600;
       color:#FFFFFF; margin:10px 0 8px; letter-spacing:-0.02em; }}
-  .kpi .meta {{ color:{MUTED}; font-size:.72rem; margin-top:10px; }}
+  .kpi .meta {{ color:{MUTED}; font-size:.72rem; margin-top:8px; }}
   .yoy {{ display:inline-block; font-family:{MONO}; font-variant-numeric:tabular-nums; font-size:.74rem;
       font-weight:600; border-radius:999px; padding:3px 10px; }}
   .yoy.pos {{ color:{POS}; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.3); }}
@@ -194,15 +178,15 @@ st.markdown("<style>" + _font_faces() + f"""
   .card {{ background:{CARD}; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
       border:1px solid {BORDER}; border-radius:16px; padding:16px 18px; margin-bottom:12px; }}
   .meta-card {{ background:rgba(255,255,255,.025); border:1px solid {BORDER}; border-radius:16px;
-      padding:12px 14px; font-size:.8rem; }}
+      padding:12px 14px; font-size:.8rem; margin-bottom:14px; }}
   .meta-card .row {{ display:flex; justify-content:space-between; gap:8px; padding:5px 0;
       border-bottom:1px solid rgba(255,255,255,.05); }}
   .meta-card .row:last-child {{ border-bottom:none; }}
   .meta-card .k {{ color:{MUTED}; }}
   .meta-card .v {{ font-family:{MONO}; font-variant-numeric:tabular-nums; color:#FFFFFF; font-size:.76rem; }}
   .quote {{ position:relative; background:{CARD}; backdrop-filter:blur(16px); border:1px solid {BORDER};
-      border-radius:16px; padding:16px 20px 16px 22px; margin-bottom:12px; font-family:{SERIF};
-      font-size:1.18rem; line-height:1.5; color:#F4F4F5; }}
+      border-radius:16px; padding:14px 18px 14px 20px; margin-bottom:10px; font-family:{SANS};
+      font-size:.95rem; line-height:1.6; color:#F4F4F5; }}
   .quote::before {{ content:""; position:absolute; left:0; top:14px; bottom:14px; width:2px; border-radius:2px; background:{GRAD}; }}
   .take {{ padding:10px 0; border-bottom:1px solid rgba(255,255,255,.06); line-height:1.6; font-size:.92rem; }}
 
@@ -453,9 +437,6 @@ MONOGRAM = """<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient 
 
 # ----------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown(f"<div class='brand' style='margin:2px 0 4px'>{MONOGRAM}<b>LUMEN</b></div>"
-                f"<div style='color:{MUTED};font-size:0.74rem;margin-bottom:16px'>SEC EDGAR Intelligence · "
-                f"{len(tickers)} US large caps</div>", unsafe_allow_html=True)
     sectors = sorted({s for _, s in tickers})
     sector = st.selectbox("Sector", ["All sectors"] + sectors)
     options = [t for t, s in tickers if sector == "All sectors" or s == sector]
@@ -483,25 +464,20 @@ with st.sidebar:
         return f"<div class='row'><span class='k'>{esc(k)}</span><span class='v'>{esc(v)}</span></div>"
     k10, q10, er = docs.get("annual_latest", {}), docs.get("quarterly_latest", {}), docs.get("earnings_release", {})
     st.markdown("<div class='meta-card'>"
-                + mrow("Latest 10-K filed", k10.get("filing_date", NOT_FOUND))
-                + mrow("10-K period end", k10.get("report_date", NOT_FOUND))
-                + mrow("Latest 10-Q filed", q10.get("filing_date", NOT_FOUND))
-                + mrow("10-Q period end", q10.get("report_date", NOT_FOUND))
-                + mrow("Earnings release", er.get("filing_date", NOT_FOUND))
+                + mrow("10-K filed", k10.get("filing_date", NOT_FOUND))
+                + mrow("10-Q filed", q10.get("filing_date", NOT_FOUND))
+                + mrow("Earnings release filed", er.get("filing_date", NOT_FOUND))
                 + "</div>", unsafe_allow_html=True)
-    st.write("")
     if rows:
         st.download_button("⬇ financials.csv", data=read(os.path.join(tdir, "financials.csv")),
                            file_name=f"{ticker}_financials.csv", mime="text/csv", width="stretch")
     if brief_md:
         st.download_button("⬇ brief.md", data=brief_md, file_name=f"{ticker}_brief.md",
                            mime="text/markdown", width="stretch")
-    st.markdown(f"<div style='color:{MUTED};font-size:0.74rem;margin-top:14px'>SEC EDGAR data only · "
-                "not investment advice</div>", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- navbar
 if check_result == "PASS":
-    badge = "<span class='pill-badge pass' title='Every number, date, quote and snippet traced to its SEC source'>Source-traced · check.py PASS ↗</span>"
+    badge = "<span class='pill-badge pass' title='Every number, date, quote and snippet traced to its SEC source'>Source-traced · check.py PASS</span>"
 elif check_result == "FAIL":
     badge = "<span class='pill-badge fail'>check.py FAIL</span>"
 else:
@@ -509,23 +485,14 @@ else:
 st.markdown(f"""
 <div class="nav">
   <div class="brand">{MONOGRAM}<b>LUMEN</b></div>
-  <div class="mid"><span><b>{esc(ticker)}</b> · {esc(entry.get('sector', ''))}</span></div>
   {badge}
 </div>""", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- hero
 st.markdown(f"""
 <div class="hero">
-  <svg class="lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="hl" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F9A8D4" stop-opacity=".05"/><stop offset=".5" stop-color="#F472B6" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#C084FC" stop-opacity=".05"/></linearGradient></defs>
-    <g fill="none" stroke="url(#hl)" stroke-width="1" vector-effect="non-scaling-stroke">
-      <ellipse cx="600" cy="230" rx="430" ry="170" stroke-opacity=".35" vector-effect="non-scaling-stroke"/>
-    </g>
-  </svg>
   <div class="beam"></div><div class="spark">✦</div>
-  <div class="title" role="heading" aria-level="1">SEC EDGAR<br><em>Intelligence</em></div>
+  <div class="title" role="heading" aria-level="1">SEC EDGAR<br>Intelligence</div>
   <div class="sub">Tracking <b>{len(tickers)}</b> Enterprise Leaders · Automated Weekday Research</div>
 </div>
 """, unsafe_allow_html=True)
@@ -559,8 +526,13 @@ def change_row(new, old):
     return None
 
 
-KPIS = [("Revenue", "Latest quarter revenue"), ("Operating income", "Operating income"),
+KPIS = [("Revenue", "Revenue"), ("Operating income", "Operating income"),
         ("Net income", "Net income"), ("Diluted EPS", "Diluted EPS")]
+_q = next((r for m_, _ in KPIS for r in [find("quarterly_latest", m_, "quarter")] if r and r["value"] != NOT_FOUND), None)
+q_end = _q["period_end"] if _q else ""
+if q_end:
+    st.markdown(f"<div class='period'>Latest quarter ended <b>{esc(q_end)}</b> (10-Q) · change vs the same quarter "
+                "a year earlier</div>", unsafe_allow_html=True)
 cols = st.columns(4)
 for col, (metric, label) in zip(cols, KPIS):
     new = find("quarterly_latest", metric, "quarter")
@@ -568,31 +540,29 @@ for col, (metric, label) in zip(cols, KPIS):
     ch = change_row(new, old)
     if new and new["value"] != NOT_FOUND:
         val = compact(new["value"], new["units"])
-        meta = f"Quarter ended {new['period_end']} · 10-Q"
+        meta = "" if new["period_end"] == q_end else f"Quarter ended {new['period_end']}"
         cid = new["row_id"]
     else:
         val, meta, cid = NOT_FOUND, "No quarterly XBRL fact for this filing", new["row_id"] if new else ""
     if ch:
         pct = float(ch["value"])
-        yoy = f"<span class='yoy {'pos' if pct >= 0 else 'neg'}'>{'▲' if pct >= 0 else '▼'} {pct:+.1f}% YoY</span>"
+        yoy = f"<span class='yoy {'pos' if pct >= 0 else 'neg'}'>{'▲' if pct >= 0 else '▼'} {pct:+.1f}%</span>"
         cids = f"{cid} {ch['row_id']}"
     else:
-        yoy, cids = "<span class='yoy na'>YoY not found</span>", cid
+        yoy, cids = "<span class='yoy na'>change not found</span>", cid
     badges = " ".join(cite_html(c, rows_by_id, smap) for c in cids.split() if c)
     col.markdown(f"<div class='kpi'><div class='lbl'>{esc(label)}</div><div class='val'>{esc(val)}</div>"
                  f"{yoy}<div class='meta'>{esc(meta)} {badges}</div></div>", unsafe_allow_html=True)
-
-st.write("")
 
 
 # ----------------------------------------------------------------- charts
 def plot_layout(fig, title):
     fig.update_layout(
-        title=dict(text=title, font=dict(size=17, color="#FFFFFF", family="Playfair Display, Georgia, serif"), x=0.01),
+        title=dict(text=title, font=dict(size=16, color="#FFFFFF", family="Playfair Display, Georgia, serif"), x=0.01, y=0.97),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color=TEXT, family="Plus Jakarta Sans, -apple-system, Segoe UI, sans-serif", size=12),
-        barmode="group", bargap=0.32, bargroupgap=0.1, height=380, barcornerradius=6,
-        margin=dict(l=10, r=10, t=44, b=56),
+        barmode="group", bargap=0.32, bargroupgap=0.1, height=340, barcornerradius=6,
+        margin=dict(l=10, r=10, t=38, b=50),
         legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="center", x=0.5, bgcolor="rgba(0,0,0,0)"),
         yaxis=dict(gridcolor=GRID, zerolinecolor=GRID, tickprefix="$", ticksuffix="B", tickformat=",.0f",
                    tickfont=dict(family="JetBrains Mono, monospace", size=11, color="#D4D4D8")),
@@ -631,7 +601,7 @@ with c1:
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         fig.add_bar(name="Latest quarter", x=x, y=a, marker_color=ACCENT, marker_line_width=0, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
-        st.plotly_chart(plot_layout(fig, "Latest quarter vs prior-year quarter (10-Q, $B)"),
+        st.plotly_chart(plot_layout(fig, "Income statement · latest quarter, $B"),
                         width="stretch", config={"displayModeBar": False})
     else:
         st.markdown("<div class='card'>Quarterly comparison: not found in XBRL facts.</div>", unsafe_allow_html=True)
@@ -649,7 +619,7 @@ with c2:
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         fig.add_bar(name=f"As of {asof}", x=x, y=a, marker_color=ACCENT, marker_line_width=0, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
-        st.plotly_chart(plot_layout(fig, f"Balance sheet snapshot ({'10-Q' if bs_new.startswith('q') else '10-K'}, $B)"),
+        st.plotly_chart(plot_layout(fig, f"Balance sheet · {'10-Q' if bs_new.startswith('q') else '10-K'}, $B"),
                         width="stretch", config={"displayModeBar": False})
     else:
         st.markdown("<div class='card'>Balance sheet: not found in XBRL facts.</div>", unsafe_allow_html=True)
@@ -674,12 +644,9 @@ with t1:
         for q in quotes:
             st.markdown(f"<div class='quote'>{with_cites(q[2:], rows_by_id, smap)}</div>", unsafe_allow_html=True)
     with right:
-        st.markdown("#### Key takeaways (from financials.csv)")
+        st.markdown("#### Fiscal year and earnings release")
         takes = []
-        for metric, role, ptype, what in (("Revenue", "quarterly_latest", "quarter", "Quarterly revenue"),
-                                          ("Net income", "quarterly_latest", "quarter", "Quarterly net income"),
-                                          ("Diluted EPS", "quarterly_latest", "quarter", "Quarterly diluted EPS"),
-                                          ("Revenue", "annual_latest", "fiscal year", "Fiscal-year revenue"),
+        for metric, role, ptype, what in (("Revenue", "annual_latest", "fiscal year", "Fiscal-year revenue"),
                                           ("Net income", "annual_latest", "fiscal year", "Fiscal-year net income"),
                                           ("Operating cash flow", "annual_latest", "fiscal year", "Fiscal-year operating cash flow")):
             n = find(role, metric, ptype)
@@ -694,12 +661,6 @@ with t1:
         for l in B.get("what changed", []):
             if l.startswith("- Release headline revenue"):
                 takes.append(l[2:])
-        k_sid = next((k for k, v in smap.items() if v.get("url") == (risk or {}).get("latest_10k")), "")
-        if risk and k_sid:
-            cnt = {k: sum(1 for i in risk["items"] if i["change"] == k) for k in ("new", "reworded", "removed")}
-            takes.append(f"Item 1A risk factors: {cnt['new']} new, {cnt['reworded']} reworded and {cnt['removed']} "
-                         f"removed paragraphs versus the prior 10-K (word-overlap heuristic) "
-                         f"[{k_sid}].")
         if not takes:
             takes = [f"Key figures: {NOT_FOUND}."]
         st.markdown("".join(f"<div class='take'>{with_cites(t, rows_by_id, smap)}</div>" for t in takes),
@@ -843,62 +804,75 @@ def meter(score):
 
 
 def cat_cite(x):
+    """[C#] badge; source details (form, item, accession, rule, URL) open on tap."""
+    where = f"8-K Item {x['item']}" if x["source"] == "8-K" else "10-K Item 1A"
     body = "<br>".join([
-        f"<b>{esc(x['id'])} · {esc(x['form'])} filed {esc(x['filing_date'])}</b>",
-        f"Accession {esc(x['accession'])}"
-        + (f" · items listed by EDGAR: {esc(x['items_listed'])}" if x.get("items_listed") else ""),
-        f"Evidence location: {esc(x['snippet_location'])}",
-        f"Score rule: {esc(x['score_rule'])}",
-        "URL: " + sec_link(x["url"]),
-        f"Cached copy: <code>{esc(x.get('cache_file', ''))}</code> (check.py confirms the quote is in it)"])
+        f"<b>{esc(x['id'])} · {esc(where)} · {esc(x['form'])} filed {esc(x['filing_date'])}</b>",
+        f"Accession {esc(x['accession'])}",
+        f"Quote from: {esc(x['snippet_location'])}",
+        f"Rule: {esc(x['score_rule'])}",
+        "URL: " + sec_link(x["url"])])
     return f'<details class="cite"><summary>{esc(x["id"])}</summary><div>{body}</div></details>'
 
 
 with t4:
     if not catalysts:
-        st.info("Catalyst scan not available for this company yet. It is generated by the daily run.")
+        st.info("Catalyst scan not available for this company yet.")
     else:
         sigs = catalysts["signals"]
         comp = catalysts["composite_score"]
-        n8k = catalysts["eightk_signal_count"]
+        basis = (f"Highest of {len(sigs)} signal{'s' if len(sigs) != 1 else ''} from the last 5 8-Ks and the "
+                 "latest 10-K Item 1A." if sigs else "No signals in the last 5 8-Ks or the latest 10-K Item 1A.")
         st.markdown(
-            f"<div class='comp'><div><div class='lbl'>Composite catalyst risk score</div>"
+            f"<div class='comp'><div><div class='lbl'>Composite catalyst score</div>"
             f"<div class='big' style='color:{level_color(comp)}'>{comp}<small> /10</small></div></div>"
-            f"<div>{meter(comp)}<div class='sub' style='margin-top:6px'>Highest score among {len(sigs)} signal(s) · "
-            f"{n8k} from the last {len(catalysts['scanned_8ks'])} 8-Ks · rule-based triage, not a rating or prediction</div></div></div>",
-            unsafe_allow_html=True)
-        if n8k == 0:
-            st.markdown("<div class='card' style='border-color:rgba(52,211,153,.35);box-shadow:inset 3px 0 0 " + POS + "'>"
-                        "<b style='color:" + POS + "'>No material 8-K governance, M&amp;A, or debt catalysts in the last 5 "
-                        "filings — Routine Coverage Mode.</b></div>", unsafe_allow_html=True)
+            f"<div>{meter(comp)}<div class='sub'>{basis} Fixed keyword rules, not a rating; actions are playbook "
+            "templates.</div></div></div>", unsafe_allow_html=True)
+        if catalysts["eightk_signal_count"] == 0:
+            st.markdown("<div class='card routine'>No material 8-K governance, M&amp;A, or debt catalysts in the "
+                        "last 5 filings — Routine Coverage Mode.</div>", unsafe_allow_html=True)
+        # One card per quote: when one sentence triggers two items (e.g. 1.01 and 2.01 in the same
+        # 8-K), show it once with both labels and both [C#] links instead of repeating it.
+        cards = {}
         for x in sigs:
-            badge = f"8-K ITEM {x['item']}" if x["source"] == "8-K" else "10-K ITEM 1A"
-            col = level_color(x["score"])
-            score_txt = f"{x['score']}/10" if x["score"] is not None else "not scored"
-            extra = (f" · {x['new_paragraphs']} paragraphs labelled new" if x.get("new_paragraphs") else "")
-            quote = esc(x["snippet"]) if x["snippet"] != NOT_FOUND else f"<span style='color:{MUTED}'>Quote: not found</span>"
-            actions = "".join(f"<li>{esc(a)}</li>" for a in x["playbook"]["actions"])
+            cards.setdefault((x["accession"], x["snippet"]), []).append(x)
+        for group in cards.values():
+            x = group[0]
+            scores = [g["score"] for g in group if g["score"] is not None]
+            top = max(scores) if scores else None
+            col = level_color(top)
+            score = f"{top}/10" if top is not None else "not scored"
+            event = " · ".join(dict.fromkeys(g["event_type"] for g in group))
+            scope = "<span class='scope'>subsidiary / spin-off</span>" if x.get("scope") == "subsidiary_or_spinoff" else ""
+            quote = esc(x["snippet"]) if x["snippet"] != NOT_FOUND else f"<span style='color:{MUTED}'>Quote not found</span>"
+            cites = " ".join(cat_cite(g) for g in group)
+            play_group = " + ".join(dict.fromkeys(p.strip() for g in group for p in g["playbook"]["group"].split("+")))
+            seen, acts = set(), []
+            for a in (a for g in group for a in g["playbook"]["actions"]):
+                key = re.sub(r"^if [^:]+:\s*", "", a.lower())  # "If M&A: prepare X" duplicates "Prepare X"
+                if key not in seen:
+                    seen.add(key)
+                    acts.append(a)
+            actions = "".join(f"<li>{esc(a)}</li>" for a in acts)
             st.markdown(
-                f"<div class='cat'><div class='hd'><span class='it' style='background:{col}'>{esc(badge)}</span>"
-                f"<span class='ev'>{esc(x['event_type'])}</span><span class='dt'>{esc(x['form'])} filed "
-                f"{esc(x['filing_date'])}{esc(extra)}</span>"
-                f"<span class='sc' style='color:{col}'>{meter(x['score'])} {esc(score_txt)}</span></div>"
-                f"<div class='q'>{quote} {cat_cite(x)}</div>"
-                f"<div class='loc'>{esc(x['snippet_location'])} · {esc(x['score_rule'])}</div>"
-                f"<div class='play'><div class='t'>Recommended IB coverage action</div>"
-                f"<div class='g'>{esc(x['playbook']['group'])}</div><ol>{actions}</ol>"
-                f"<div class='tmpl'>Fixed playbook template for this event type, not derived from the filing.</div></div></div>",
+                f"<div class='cat' style='--lvl:{col}'><div class='hd'><span class='ev'>{esc(event)}</span>"
+                f"{scope}<span class='dt'>{esc(x['filing_date'])}</span><span class='sc'>{esc(score)}</span></div>"
+                f"<div class='q'>{quote} {cites}</div>"
+                f"<div class='play'><div class='g'>{esc(play_group)}</div><ul>{actions}</ul></div></div>",
                 unsafe_allow_html=True)
-        if catalysts.get("risk_surge_note"):
-            st.caption(f"Item 1A surge check: {catalysts['risk_surge_note']}.")
         with st.expander("Scanned 8-Ks and scoring rules"):
             st.dataframe(pd.DataFrame(catalysts["scanned_8ks"])[["filing_date", "form", "items", "accession", "url"]],
                          hide_index=True, width="stretch",
                          column_config={"url": st.column_config.LinkColumn("Filing", display_text="open 8-K ↗")})
-            st.markdown("<div class='card'>" + "<br>".join(
-                [f"Item {k}: {esc(v['event_type'])} → {esc(v['score'])}" for k, v in catalysts["rules"]["items"].items()]
-                + [f"Item 5.02 · {esc(r['subtype'])} → {r['score']}: {esc(r['rule'])}" for r in catalysts["rules"]["item_5_02"]]
-                + [f"Item 1A surge: ≥{catalysts['rules']['risk_surge']['min_new_paragraphs']} new paragraphs → "
-                   f"{catalysts['rules']['risk_surge']['score']}", esc(catalysts["disclaimer"])]) + "</div>",
-                unsafe_allow_html=True)
-
+            R = catalysts["rules"]
+            lines = [f"Item {k}: {esc(v['event_type'])} → {esc(v['score'])}" for k, v in R["items"].items()]
+            lines += [f"Item 5.02 · {esc(r['subtype'])} → {r['score']}: {esc(r['rule'])}" for r in R["item_5_02"]]
+            lines += ["Item 5.02 title of a subsidiary / spin-off / other entity: 8 → 5, 5 → 3",
+                      f"Item 4.01: dismissal / resignation / declined re-election / disagreement → "
+                      f"{R['item_4_01']['severe']}; otherwise → {R['item_4_01']['routine']}",
+                      f"Item 1A surge: {R['risk_surge']['min_new_paragraphs']}+ paragraphs labelled new, word overlap "
+                      f"&lt; {R['risk_surge']['max_overlap']} with every prior paragraph, "
+                      f"{R['risk_surge']['min_words']}+ words → {R['risk_surge']['score']}"]
+            if catalysts.get("risk_surge_note"):
+                lines.append(f"This company: {esc(catalysts['risk_surge_note'])}.")
+            st.markdown("<div class='card rules'>" + "<br>".join(lines) + "</div>", unsafe_allow_html=True)

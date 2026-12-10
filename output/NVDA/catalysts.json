@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "CEO / CFO / COO departure",
       "subtype": "csuite_departure",
+      "scope": "parent_c_suite",
       "score": 8,
       "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
       "form": "8-K",
@@ -141,8 +154,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Other officer or pay change (Item 5.02)",
       "subtype": "other_502",
+      "scope": "n/a",
       "score": 3,
       "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
       "form": "8-K",
@@ -165,8 +179,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "CEO / CFO / COO departure",
       "subtype": "csuite_departure",
+      "scope": "parent_c_suite",
       "score": 8,
       "score_rule": "departure word + CEO/CFO/COO in the same sentence (not conditional pay terms)",
       "form": "8-K",
@@ -190,19 +205,20 @@
     {
       "source": "10-K Item 1A",
       "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "event_type": "Item 1A new-risk surge",
       "subtype": "risk_surge",
+      "scope": "n/a",
       "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 19,
+      "score_rule": "5+ genuinely new Item 1A paragraphs (labelled new, word overlap < 0.25 with every prior paragraph, 25+ words)",
+      "new_paragraphs": 11,
       "form": "10-K",
       "filing_date": "2026-02-25",
       "accession": "0001045810-26-000021",
       "items_listed": "",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
       "cache_file": "cache/www.sec.gov/f516b383fa_nvda-20260125.htm",
-      "snippet": "•Commercial arrangements expose us to counterparty risks, which may negatively impact our business, financial condition, or results of operations.",
-      "snippet_location": "first paragraph labelled new in Item 1A",
+      "snippet": "We have entered into an intellectual property license arrangement with Groq, Inc., or Groq, that required significant, nonrefundable payments.",
+      "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
         "group": "Coverage + Strategic Advisory",
         "actions": [

@@ -46,7 +46,7 @@
       "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465926065758/tm2615167d1_8k.htm"
     }
   ],
-  "risk_surge_note": "1 new Item 1A paragraphs (below the threshold of 3)",
+  "risk_surge_note": "0 genuinely new Item 1A paragraphs, below the threshold of 5: no surge signal",
   "rules": {
     "items": {
       "5.02": {
@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",

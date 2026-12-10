@@ -227,8 +227,9 @@ def check_brief(ticker, man, rows):
 
 # --------------------------------------------------------------- catalysts
 # Independent restatement of the catalyst scoring rules (see catalysts.py).
-CAT_FIXED = {"1.01": 9, "2.01": 9, "2.03": 7, "4.01": 10, "4.02": 10}
-CAT_ITEMS = set(CAT_FIXED) | {"5.02"}
+CAT_FIXED = {"1.01": 9, "2.01": 9, "2.03": 7, "4.02": 10}
+CAT_ITEMS = set(CAT_FIXED) | {"5.02", "4.01"}
+SURGE_MIN, SURGE_OVERLAP, SURGE_WORDS = 5, 0.25, 25
 _EXEC = re.compile(r"\b((?i:chief (?:executive|financial|operating) officer)|CEO|CFO|COO)\b")
 _BOARD = re.compile(r"\b(director|board of directors|executive chair\w*|chair\w*)\b", re.I)
 _DEPART = re.compile(r"\b(resign\w*|depart\w*|terminat\w*|step(?:s|ped|ping)? down|"
@@ -241,19 +242,57 @@ _RETIRE = re.compile(r"\bretir\w*", re.I)
 _APPOINT = re.compile(r"\b(appoint\w*|elect\w*|named|promot\w*|succeed\w*)\b", re.I)
 
 
-def score_502(s):
+_EXEC_OF = re.compile(r"(?:(?i:chief (?:executive|financial|operating) officer)|CEO|CFO|COO)"
+                      r"(?:\s+(?:of|at)\s+(?:(?i:the|our|its)\s+)?([A-Z][\w&.’'\-]*(?:\s+[A-Z][\w&.’'\-]*)*))?")
+_UNIT = re.compile(r"^\s*(?:subsidiar\w*|spin[- ]?off|spun[- ]off|division|business unit|segment|business)\b", re.I)
+_BOARD_TARGET = re.compile(r"\b(?:as an? (?:independent |non-executive )?director|to (?:serve on|join) (?:the|its|our) "
+                           r"Board|to serve as an? (?:independent )?director|(?:retire|step down) from (?:the|its|our) Board)\b", re.I)
+_GENERIC = {"inc", "incorporated", "corp", "corporation", "co", "company", "the", "plc", "ltd", "holdings",
+            "group", "international", "registrant", "and", "&", "board", "directors", "s"}
+_AUD = re.compile(r"\b(dismiss\w*|resign\w*|declin\w* to stand for re-?(?:election|appointment)|disagreements?)\b", re.I)
+_NEG = re.compile(r"\b(no|not|nor|neither|without)\b", re.I)
+
+
+def _core(name):
+    return set(re.findall(r"[a-z0-9]+", name.lower().replace("’", "'"))) - _GENERIC
+
+
+def scope_of(s, company):
+    found = []
+    for m in _EXEC_OF.finditer(s):
+        ent = m.group(1)
+        parent = not ent or (not _UNIT.match(s[m.end():]) and _core(ent) <= _core(company))
+        found.append(parent)
+    return "parent_c_suite" if any(found) or not found else "subsidiary_or_spinoff"
+
+
+def score_502(s, company):
+    """(subtype, score, scope) under the published Item 5.02 rules."""
     role = _EXEC.search(s) or _BOARD.search(s)
     if _LEAVES_BOARD.search(s) and not _COND.search(s):
-        return "board_departure", 5
+        return "board_departure", 5, "board"
     if _DEPART.search(s) and _EXEC.search(s) and not _COND.search(s):
-        return "csuite_departure", 8
-    if _DEPART.search(s) and _BOARD.search(s) and not _COND.search(s):
-        return "board_departure", 5
-    if _RETIRE.search(s) and role:
-        return "retirement", 5
-    if _APPOINT.search(s) and role:
-        return "appointment", 5
-    return "other_502", 3
+        sub, sc = "csuite_departure", 8
+    elif _DEPART.search(s) and _BOARD.search(s) and not _COND.search(s):
+        return "board_departure", 5, "board"
+    elif _RETIRE.search(s) and role:
+        sub, sc = "retirement", 5
+    elif _APPOINT.search(s) and role:
+        sub, sc = "appointment", 5
+    else:
+        return "other_502", 3, "n/a"
+    if sub != "csuite_departure" and (_BOARD_TARGET.search(s) or not _EXEC.search(s)):
+        return sub, sc, "board"
+    scope = scope_of(s, company)
+    return sub, ({8: 5, 5: 3}[sc] if scope == "subsidiary_or_spinoff" else sc), scope
+
+
+def auditor_severe(s):
+    for m in _AUD.finditer(s):
+        if m.group(1).lower().startswith("disagreement") and _NEG.search(s[max(0, m.start() - 60):m.start()]):
+            continue
+        return True
+    return False
 
 
 def edgar_items(man):
@@ -302,11 +341,19 @@ def check_catalysts(ticker, man):
                 fail("catalysts", f"{cid}: Item {x['item']} is not listed for {x['accession']} in the cached EDGAR history")
             seen.add((x["accession"], x["item"]))
             if x["item"] == "5.02":
-                want = score_502(x["snippet"]) if x["snippet"] != NOT_FOUND else (x["subtype"], None)
+                want = score_502(x["snippet"], man["company"]) if x["snippet"] != NOT_FOUND \
+                    else (x["subtype"], None, "n/a")
+            elif x["item"] == "4.01":
+                sev = x["snippet"] != NOT_FOUND and auditor_severe(x["snippet"])
+                want = ("auditor_dismissal", 10, "n/a") if sev else ("auditor_rotation", 4, "n/a")
+                if not sev and any(auditor_severe(t) for t in re.split(r"(?<=[.!?])\s+", flat(x["cache_file"]))):
+                    warnings.append(f"{cid}: routine auditor change, but dismissal/resignation/disagreement wording "
+                                    "appears elsewhere in the 8-K: read it")
             else:
-                want = (x["subtype"], CAT_FIXED.get(x["item"]))
-            if (x["subtype"], x["score"]) != want:
-                fail("catalysts", f"{cid}: score {x['subtype']}/{x['score']} but the rules give {want[0]}/{want[1]}")
+                want = (x["subtype"], CAT_FIXED.get(x["item"]), "n/a")
+            if (x["subtype"], x["score"], x.get("scope")) != want:
+                fail("catalysts", f"{cid}: {x['subtype']}/{x['score']}/{x.get('scope')} but the rules give "
+                                  f"{want[0]}/{want[1]}/{want[2]}")
         elif x["source"] == "10-K Item 1A":
             k10 = docs.get("annual_latest", {})
             if x["url"] != k10.get("url") or x.get("cache_file") != k10.get("cache_file"):
@@ -332,11 +379,13 @@ def check_catalysts(ticker, man):
     surge = [x for x in sigs if x["source"] == "10-K Item 1A"]
     if os.path.exists(rp):
         risk = json.load(open(rp))
-        n_new = sum(1 for i in risk["items"] if i["change"] == "new")
-        if (n_new >= 3) != bool(surge) or len(surge) > 1:
+        n_new = sum(1 for i in risk["items"] if i["change"] == "new" and i["score"] < SURGE_OVERLAP
+                    and len(re.findall(r"[A-Za-z]{2,}", i["latest"])) >= SURGE_WORDS)
+        if (n_new >= SURGE_MIN) != bool(surge) or len(surge) > 1:
             fail("catalysts", f"Item 1A surge flag inconsistent: {n_new} new paragraphs, {len(surge)} surge signals")
         if surge and surge[0].get("new_paragraphs") != n_new:
-            fail("catalysts", f"Item 1A surge says {surge[0].get('new_paragraphs')} new paragraphs, comparison has {n_new}")
+            fail("catalysts", f"Item 1A surge says {surge[0].get('new_paragraphs')} genuinely new paragraphs, "
+                              f"the comparison has {n_new}")
     elif surge:
         fail("catalysts", "Item 1A surge signal without a risk-factor comparison")
     scores = [x["score"] for x in sigs if x["score"] is not None]

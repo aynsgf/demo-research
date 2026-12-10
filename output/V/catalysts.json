@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Other officer or pay change (Item 5.02)",
       "subtype": "other_502",
+      "scope": "n/a",
       "score": 3,
       "score_rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)",
       "form": "8-K",
@@ -140,11 +153,12 @@
     {
       "source": "10-K Item 1A",
       "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "event_type": "Item 1A new-risk surge",
       "subtype": "risk_surge",
+      "scope": "n/a",
       "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 40,
+      "score_rule": "5+ genuinely new Item 1A paragraphs (labelled new, word overlap < 0.25 with every prior paragraph, 25+ words)",
+      "new_paragraphs": 8,
       "form": "10-K",
       "filing_date": "2026-11-05",
       "accession": "0001403161-26-000134",
@@ -152,7 +166,7 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
       "cache_file": "cache/www.sec.gov/8f8893975f_v-20260930.htm",
       "snippet": "In addition to the other information contained in this report, you should carefully consider the following material risk factors that could affect the Company’s business, financial condition, results of operations and/or stock price.",
-      "snippet_location": "first paragraph labelled new in Item 1A",
+      "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
         "group": "Coverage + Strategic Advisory",
         "actions": [

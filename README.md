@@ -59,23 +59,30 @@ A fixed-rule scan, no AI and no guessing. Sources: the 5 most recent 8-Ks
 | Item 5.02: departure word (resign, depart, terminate, step down) + CEO/CFO/COO in one sentence | 8 |
 | Item 5.02: director leaves the board; retirement; appointment / election | 5 |
 | Item 5.02: none of the above (e.g. other officers, pay terms) | 3 |
+| Item 5.02 where the CEO/CFO/COO title belongs to a subsidiary, spin-off, segment or other entity ("CEO of PT", "CEO of Honeywell Aerospace") | 8 → 5, 5 → 3 |
 | Item 1.01 material agreement / Item 2.01 completed acquisition or disposition | 9 |
 | Item 2.03 new direct financial obligation | 7 |
-| Item 4.01 auditor change / Item 4.02 non-reliance (restatement) | 10 |
-| Item 1A: 3+ paragraphs labelled new in the latest 10-K | 6 |
+| Item 4.02 non-reliance (restatement) | 10 |
+| Item 4.01 with dismissal, resignation, "declined to stand for re-election" or a disagreement that is not negated | 10 |
+| Item 4.01 otherwise (routine auditor change) | 4 |
+| Item 1A: 5+ genuinely new paragraphs (labelled new, word overlap under 0.25 with every prior-year paragraph, 25+ words) | 6 |
 
 Pay-condition wording ("upon termination of employment", "severance",
-"change in control") does not count as a departure. The composite score is
-the highest signal score (0 if none). Each signal carries a fixed
-"coverage playbook" (banking group and 2-3 actions) chosen by event type:
-template text, not derived from the filing. Scores are a triage ordering,
-not a rating, an investment view or a prediction; they can misread context
-(e.g. the CEO of a subsidiary), so each signal shows its quote and link.
+"change in control") does not count as a departure. A bare title, or one
+"of the Company" or of the registrant's own name, counts as the parent's;
+each 5.02 signal records its `scope` (`parent_c_suite`,
+`subsidiary_or_spinoff`, `board`). The composite score is the highest signal
+score (0 if none). Each signal carries a fixed coverage playbook (banking
+group and 2-3 actions) chosen by event type: template text, not derived from
+the filing. Scores are a triage ordering, not a rating, an investment view
+or a prediction; they can misread context, so each signal shows its quote
+and link.
 
 `check.py` verifies every catalyst quote word-for-word against the cached
 filing, every item number against the cached EDGAR history, that every
 tracked item in the recent 8-Ks produced a signal, and re-derives every
-score with its own copy of the rules.
+score with its own copy of the rules. `tests/test_catalyst_rules.py`
+checks both copies against the same sample sentences.
 
 ## How traceability works
 
@@ -166,14 +173,16 @@ filing metadata, KPI cards with year-on-year change, Plotly charts, the brief
 with expandable `[R#]`/`[S#]` citation badges (exact source URL and snippet),
 the searchable financials table with XBRL tags and inline snippets, Item 1A
 risk-factor diffs (new / reworded with word-level highlighting / removed),
-and the IB Catalysts & Playbook tab (composite score, one card per signal with
-its verbatim quote, `[C#]` source link and the fixed coverage playbook).
+and the IB Catalysts & Playbook tab (composite score, one card per quoted
+sentence with its verbatim quote, `[C#]` source link(s) and the fixed coverage
+playbook; a sentence that triggers two items, such as 1.01 and 2.01, is shown
+once with both labels).
 review.md is still written to `output/` but is not shown in the dashboard;
 if check.py fails for a company, its failures appear above the tabs. It makes no network requests;
 Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
 the canary test enforces both.
 
-The LUMEN fonts (Playfair Display, Instrument Serif, Plus Jakarta Sans,
+The LUMEN fonts (Playfair Display, Plus Jakarta Sans,
 JetBrains Mono) are self-hosted from `static/fonts/` (copied from the
 @fontsource packages, SIL Open Font License; licence files alongside) and
 served through Streamlit static serving, so the browser does not contact a

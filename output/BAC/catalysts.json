@@ -1,7 +1,7 @@
 {
   "ticker": "BAC",
   "company": "BANK OF AMERICA CORP /DE/",
-  "composite_score": 6,
+  "composite_score": 5,
   "composite_rule": "highest score among the signals below; 0 if there are none",
   "eightk_signal_count": 1,
   "scanned_8ks": [
@@ -46,7 +46,7 @@
       "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000364/bac-20260723.htm"
     }
   ],
-  "risk_surge_note": null,
+  "risk_surge_note": "2 genuinely new Item 1A paragraphs, below the threshold of 5: no surge signal",
   "rules": {
     "items": {
       "5.02": {
@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",
@@ -136,32 +149,6 @@
         ]
       },
       "id": "C1"
-    },
-    {
-      "source": "10-K Item 1A",
-      "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
-      "subtype": "risk_surge",
-      "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 14,
-      "form": "10-K",
-      "filing_date": "2026-02-25",
-      "accession": "0000070858-26-000157",
-      "items_listed": "",
-      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm",
-      "cache_file": "cache/www.sec.gov/bea43d3c03_bac-20251231.htm",
-      "snippet": "During 2025, the U.S. housing market continued to be impacted by elevated mortgage rates, including 30-year fixed-rate mortgages that more than doubled from 2021.",
-      "snippet_location": "first paragraph labelled new in Item 1A",
-      "playbook": {
-        "group": "Coverage + Strategic Advisory",
-        "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
-        ]
-      },
-      "id": "C2"
     }
   ]
 }

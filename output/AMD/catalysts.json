@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Planned retirement",
       "subtype": "retirement",
+      "scope": "board",
       "score": 5,
       "score_rule": "retirement of an officer or director",
       "form": "8-K",
@@ -140,19 +153,20 @@
     {
       "source": "10-K Item 1A",
       "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "event_type": "Item 1A new-risk surge",
       "subtype": "risk_surge",
+      "scope": "n/a",
       "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 16,
+      "score_rule": "5+ genuinely new Item 1A paragraphs (labelled new, word overlap < 0.25 with every prior paragraph, 25+ words)",
+      "new_paragraphs": 6,
       "form": "10-K",
       "filing_date": "2026-02-04",
       "accession": "0000002488-26-000018",
       "items_listed": "",
       "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
       "cache_file": "cache/www.sec.gov/ddcff05dd8_amd-20251227.htm",
-      "snippet": "•We may be required to satisfy financial obligations under guarantees and other commercial commitments.",
-      "snippet_location": "first paragraph labelled new in Item 1A",
+      "snippet": "In addition, strategic partnerships, acquisitions and business collaborations by and between our competitors may increase competition and adversely affect our business.",
+      "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
         "group": "Coverage + Strategic Advisory",
         "actions": [

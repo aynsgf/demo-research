@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",
@@ -140,19 +153,20 @@
     {
       "source": "10-K Item 1A",
       "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
+      "event_type": "Item 1A new-risk surge",
       "subtype": "risk_surge",
+      "scope": "n/a",
       "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 33,
+      "score_rule": "5+ genuinely new Item 1A paragraphs (labelled new, word overlap < 0.25 with every prior paragraph, 25+ words)",
+      "new_paragraphs": 5,
       "form": "10-K",
       "filing_date": "2026-03-02",
       "accession": "0001108524-26-000060",
       "items_listed": "",
       "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
       "cache_file": "cache/www.sec.gov/b9ca44b4cb_crm-20260131.htm",
-      "snippet": "•The evolving landscape related to environmental, social and governance matters.",
-      "snippet_location": "first paragraph labelled new in Item 1A",
+      "snippet": "•AI-native companies and emerging startups that leverage generative AI and large language models as the core foundation of their architecture, offering highly specialized, autonomous, or automated solutions that may bypass traditional business process workflows or displace established user interfaces;",
+      "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
         "group": "Coverage + Strategic Advisory",
         "actions": [

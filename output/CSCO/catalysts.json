@@ -1,7 +1,7 @@
 {
   "ticker": "CSCO",
   "company": "CISCO SYSTEMS, INC.",
-  "composite_score": 6,
+  "composite_score": 5,
   "composite_rule": "highest score among the signals below; 0 if there are none",
   "eightk_signal_count": 2,
   "scanned_8ks": [
@@ -46,7 +46,7 @@
       "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000057/csco-20260427.htm"
     }
   ],
-  "risk_surge_note": null,
+  "risk_surge_note": "2 genuinely new Item 1A paragraphs, below the threshold of 5: no surge signal",
   "rules": {
     "items": {
       "5.02": {
@@ -66,8 +66,8 @@
         "score": 7
       },
       "4.01": {
-        "event_type": "Auditor Change (Governance / Credit Alert)",
-        "score": 10
+        "event_type": "Auditor Change",
+        "score": "per sentence"
       },
       "4.02": {
         "event_type": "Non-Reliance / Restatement (Governance / Credit Alert)",
@@ -106,8 +106,20 @@
         "rule": "Item 5.02 filed; no CEO/CFO/COO or director departure, retirement or appointment sentence found (e.g. other officers or compensation terms)"
       }
     ],
+    "item_4_01": {
+      "severe": 10,
+      "routine": 4
+    },
+    "item_5_02_scope": {
+      "subsidiary_or_spinoff_step_down": {
+        "8": 5,
+        "5": 3
+      }
+    },
     "risk_surge": {
-      "min_new_paragraphs": 3,
+      "min_new_paragraphs": 5,
+      "max_overlap": 0.25,
+      "min_words": 25,
       "score": 6
     }
   },
@@ -116,8 +128,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",
@@ -126,7 +139,7 @@
       "items_listed": "5.02",
       "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000156/csco-20261007.htm",
       "cache_file": "cache/www.sec.gov/e265afa54b_csco-20261007.htm",
-      "snippet": "Appointment of Director On October 7, 2026, the Board of Directors (“Board”) of Cisco Systems, Inc. (“Cisco”) appointed Girish D. Rishi, CEO of Cognite Holding B.V., as a member of the Board effective October 9, 2026.",
+      "snippet": "Non-employee directors may instead elect to receive the annual cash retainer, committee cash retainer fees or other cash fees in fully vested shares of Cisco common stock, fully vested deferred stock units that would be settled in shares after the non-employee director leaves the Board, or a deferred cash payment under the Cisco Systems, Inc. Deferred Compensation Plan.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
         "group": "Coverage",
@@ -140,8 +153,9 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "C-Suite / Board Change",
+      "event_type": "Appointment / election",
       "subtype": "appointment",
+      "scope": "board",
       "score": 5,
       "score_rule": "appointment / election of an officer or director",
       "form": "8-K",
@@ -160,32 +174,6 @@
         ]
       },
       "id": "C2"
-    },
-    {
-      "source": "10-K Item 1A",
-      "item": "1A",
-      "event_type": "Strategic Vulnerability Signal (Item 1A new-risk surge)",
-      "subtype": "risk_surge",
-      "score": 6,
-      "score_rule": "3+ Item 1A paragraphs labelled new by the word-overlap comparison (fixed score 6)",
-      "new_paragraphs": 22,
-      "form": "10-K",
-      "filing_date": "2026-09-02",
-      "accession": "0000858877-26-000132",
-      "items_listed": "",
-      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
-      "cache_file": "cache/www.sec.gov/a0def52d8f_csco-20260725.htm",
-      "snippet": "•Variations in sales channels, product costs, or mix of products sold (e.g., hardware and software sales, including mix of cloud-based and on-premise software sales)",
-      "snippet_location": "first paragraph labelled new in Item 1A",
-      "playbook": {
-        "group": "Coverage + Strategic Advisory",
-        "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
-        ]
-      },
-      "id": "C3"
     }
   ]
 }
