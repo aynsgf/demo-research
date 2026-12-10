@@ -1,0 +1,119 @@
+{
+  "ticker": "BLK",
+  "company": "BlackRock, Inc.",
+  "cik": "0002012383",
+  "fetched_utc": "2026-12-10T16:22:30+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0002012383.json",
+      "cache_file": "cache/data.sec.gov/1e4f6e7b19_CIK0002012383.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-03-07 to 2025-12-03",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0002012383-submissions-001.json",
+      "cache_file": "cache/data.sec.gov/77a4581602_CIK0002012383-submissions-001.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2024-10-21 to 2025-03-06",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0002012383-submissions-002.json",
+      "cache_file": "cache/data.sec.gov/aef9e44762_CIK0002012383-submissions-002.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "report_date": "2025-12-31",
+      "accession": "0001193125-26-071966",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526071966/blk-20251231.htm",
+      "cache_file": "cache/www.sec.gov/1a180b62ff_blk-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-25",
+      "report_date": "2024-12-31",
+      "accession": "0000950170-25-026584",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/blk-20241231.htm",
+      "cache_file": "cache/www.sec.gov/253fd977b1_blk-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-09-30",
+      "accession": "0001193125-26-447043",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526447043/blk-20260930.htm",
+      "cache_file": "cache/www.sec.gov/0922b20fc8_blk-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-05",
+      "report_date": "2025-09-30",
+      "accession": "0001193125-25-267043",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312525267043/blk-20250930.htm",
+      "cache_file": "cache/www.sec.gov/578a851127_blk-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0001193125-26-420979",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526420979/0001193125-26-420979-index.htm",
+      "cache_file": "cache/www.sec.gov/d3ba784f4b_0001193125-26-420979-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0001193125-26-420979",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012383/000119312526420979/blk-ex99_1.htm",
+      "cache_file": "cache/www.sec.gov/9b7d14b016_blk-ex99_1.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002012383.json",
+      "cache_file": "cache/data.sec.gov/2e44b46518_CIK0002012383.json"
+    }
+  ]
+}

@@ -143,6 +143,8 @@ def display_value(value, units):
     neg = "-" if v < 0 else ""
     if units == "USD":
         return f"{neg}${abs(v) / 1e6:,.0f} million"
+    if units == "USD millions":
+        return f"{neg}${abs(v):,.1f} million"
     if units == "USD billions":
         return f"{neg}${abs(v):,.1f} billion"
     if units == "USD/shares":

@@ -1,0 +1,129 @@
+{
+  "ticker": "GS",
+  "company": "GOLDMAN SACHS GROUP INC",
+  "cik": "0000886982",
+  "fetched_utc": "2026-12-10T16:21:12+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000886982.json",
+      "cache_file": "cache/data.sec.gov/25507c8230_CIK0000886982.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-10-15 to 2025-12-09",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000886982-submissions-001.json",
+      "cache_file": "cache/data.sec.gov/c486624f74_CIK0000886982-submissions-001.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-07-30 to 2025-10-14",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000886982-submissions-002.json",
+      "cache_file": "cache/data.sec.gov/c15620859c_CIK0000886982-submissions-002.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-02-19 to 2025-04-22",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000886982-submissions-004.json",
+      "cache_file": "cache/data.sec.gov/c3c0c294bc_CIK0000886982-submissions-004.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "report_date": "2025-12-31",
+      "accession": "0000886982-26-000091",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000091/gs-20251231.htm",
+      "cache_file": "cache/www.sec.gov/d8ca1aaf6e_gs-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "report_date": "2024-12-31",
+      "accession": "0000886982-25-000005",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm",
+      "cache_file": "cache/www.sec.gov/af57970e21_gs-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-09-30",
+      "accession": "0000886982-26-000532",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm",
+      "cache_file": "cache/www.sec.gov/c94fdde938_gs-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-31",
+      "report_date": "2025-09-30",
+      "accession": "0000886982-25-001411",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225001411/gs-20250930.htm",
+      "cache_file": "cache/www.sec.gov/1fb6689df5_gs-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000886982-26-000529",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/0000886982-26-000529-index.htm",
+      "cache_file": "cache/www.sec.gov/b80e791253_0000886982-26-000529-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000886982-26-000529",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm",
+      "cache_file": "cache/www.sec.gov/64f009b264_a3q26gsearningsresults.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886982.json",
+      "cache_file": "cache/data.sec.gov/2e001d2a55_CIK0000886982.json"
+    }
+  ]
+}

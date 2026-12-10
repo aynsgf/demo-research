@@ -1,0 +1,16 @@
+{
+ "ticker": "WFC",
+ "latest_10k": "https://www.sec.gov/Archives/edgar/data/72971/000007297126000133/wfc-20251231_d2.htm",
+ "prior_10k": "https://www.sec.gov/Archives/edgar/data/72971/000007297125000066/wfc-20241231.htm",
+ "unchanged": 0,
+ "items": [
+  {
+   "change": "reworded",
+   "score": 0.931,
+   "latest": "Information in response to this Item 1A can be found in this report under Item 1 and in the 2025 Annual Report to Shareholders under \u201cFinancial Review \u2013 Risk Factors.\u201d That information is incorporated into this item by reference.",
+   "prior": "Information in response to this Item 1A can be found in this report under Item 1 and in the 2024 Annual Report to Shareholders under \u201cFinancial Review \u2013 Risk Factors.\u201d That information is incorporated into this item by reference.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  }
+ ]
+}

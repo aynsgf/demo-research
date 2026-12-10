@@ -23,8 +23,11 @@ from common import (NOT_FOUND, html_to_flat_text, load_manifest, out_dir,
 
 # (metric label, taxonomy, candidate tags in priority order, unit, kind)
 METRICS = [
+    # RevenuesNetOfInterestExpense is the standard tag banks use for total
+    # net revenue; the tag actually used is recorded in each row.
     ("Revenue", "us-gaap", ["RevenueFromContractWithCustomerExcludingAssessedTax",
-                            "Revenues", "SalesRevenueNet"], "USD", "duration"),
+                            "Revenues", "SalesRevenueNet", "RevenuesNetOfInterestExpense"],
+     "USD", "duration"),
     ("Gross margin", "us-gaap", ["GrossProfit"], "USD", "duration"),
     ("Research and development expense", "us-gaap",
      ["ResearchAndDevelopmentExpense"], "USD", "duration"),
@@ -46,7 +49,7 @@ FIELDS = ["row_id", "ticker", "metric", "value", "units", "period_type",
           "period_start", "period_end", "form", "accession", "filing_date",
           "source_role", "source_url", "evidence_type", "xbrl_tag",
           "xbrl_api_file", "snippet", "snippet_source_file", "snippet_match",
-          "formula", "note"]
+          "formula", "cross_check", "note"]
 
 
 def days(start, end):
@@ -57,15 +60,16 @@ def period_type(start, end):
     if not start:
         return "instant"
     n = days(start, end)
-    if 80 <= n <= 100:
+    # Ranges allow 52/53-week years and 12/16-week fiscal quarters (e.g. PepsiCo).
+    if 80 <= n <= 115:
         return "quarter"
-    if 170 <= n <= 190:
+    if 160 <= n <= 200:
         return "six months YTD"
-    if 260 <= n <= 280:
+    if 245 <= n <= 290:
         return "nine months YTD"
     if 350 <= n <= 380:
         return "fiscal year"
-    return f"other ({n} days)"
+    return "other duration"
 
 
 # ------------------------------------------------------------ inline XBRL
@@ -220,21 +224,44 @@ def main(ticker):
                 evidence_type="not_found", note="earnings release not found")
     else:
         text = html_to_flat_text(read_cached_text(er["cache_file"]))
+        # The release's quarter-end: the latest "quarter ended <date>" /
+        # "three months ended <date>" that falls 0-75 days before the 8-K was
+        # filed. Earlier dates in a release are comparisons (prior quarter,
+        # prior year), so they are ignored. None qualifying -> not found.
         qend = ""
-        m = re.search(r"quarter ended ([A-Z][a-z]+ \d{1,2}, \d{4})", text)
-        if m:
-            qend = datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat()
+        filed = date.fromisoformat(er["filing_date"])
+        cands = []
+        for m in re.finditer(r"(?:quarter|three months) ended ([A-Z][a-z]+\.? \d{1,2}, \d{4})", text):
+            try:
+                d = datetime.strptime(m.group(1).replace(".", ""), "%B %d, %Y").date()
+            except ValueError:
+                continue
+            if 0 <= (filed - d).days <= 75:
+                cands.append(d)
+        if cands:
+            qend = max(cands).isoformat()
 
         def sentence(pos):
-            a = max(text.rfind(". ", 0, pos) + 2, 0)
-            b = text.find(". ", pos)
-            return text[a: b + 1 if b != -1 else len(text)]
+            """Verbatim sentence or bullet around pos, at most ~400 characters."""
+            a = max(text.rfind(". ", 0, pos) + 2, text.rfind("•", 0, pos) + 1,
+                    text.rfind("·", 0, pos) + 1, pos - 200, 0)
+            ends = [x for x in (text.find(". ", pos), text.find("•", pos), text.find("·", pos)) if x != -1]
+            b = min(ends + [pos + 200, len(text)])
+            if b < len(text) and text[b] == ".":
+                b += 1
+            return text[a:b].strip()
 
         patterns = [
+            # Total revenue only: the word before "revenue" must be a bullet or
+            # sentence start, or quarterly/total/net/record. This rejects
+            # segment lines such as "Data Center revenue of ..." or
+            # "Securities lending revenue of ...".
             ("Revenue (release headline)",
-             r"revenue of \$(\d[\d,]*(?:\.\d+)?) (billion|million)", None),
+             r"(?:(?:^|[.•·]\s*)Revenues?|\b(?:[Qq]uarterly|[Tt]otal|[Nn]et|[Rr]ecord)\s+[Rr]evenues?)"
+             r" (?:of|was|were) \$(\d[\d,]*(?:\.\d+)?) (billion|million)", None),
             ("Diluted EPS (release headline)",
-             r"[Dd]iluted earnings per share (?:of|was|were) \$(\d+\.\d+)", "USD/shares"),
+             r"(?:(?:^|[.•·]\s*)Diluted|\b(?:[Qq]uarterly|GAAP)\s+[Dd]iluted) earnings per share "
+             r"(?:\(EPS\) )?(?:of|was|were) \$(\d+\.\d+)", "USD/shares"),
         ]
         for label, pat, unit in patterns:
             m = re.search(pat, text)
@@ -250,7 +277,7 @@ def main(ticker):
                     period_end=qend or NOT_FOUND, form="8-K EX-99.1",
                     accession=er["accession"], filing_date=er["filing_date"],
                     source_role="earnings_release", source_url=er["url"],
-                    evidence_type="text_snippet", snippet=sentence(m.start()),
+                    evidence_type="text_snippet", snippet=sentence(m.start(1)),
                     snippet_source_file=er["cache_file"], snippet_match="text",
                     note="unaudited press release figure, rounded by the company"
                          + ("" if qend else "; quarter-end date not found in release"))
@@ -291,6 +318,37 @@ def main(ticker):
             source_role="computed", evidence_type="computed",
             formula=f"diff({fy['row_id']},{ytd['row_id']})",
             note=f"{fy['row_id']} - {ytd['row_id']}; period_start shown is the YTD end date")
+
+    # ---------------- cross-check release headlines against filed XBRL figures.
+    # A verbatim snippet proves where a number came from, not that it is the
+    # company total for that quarter (it may be a segment, a full year, or a
+    # non-GAAP/managed figure). Compare with a filed figure for the same
+    # period-end where one exists: the latest 10-Q quarter, or the implied
+    # final quarter (fiscal year minus nine months).
+    implied = next((r for r in rows if r["metric"].startswith("Revenue, implied final quarter")), None)
+    for label, metric in (("Revenue (release headline)", "Revenue"),
+                          ("Diluted EPS (release headline)", "Diluted EPS")):
+        r = release.get(label)
+        if not r:
+            continue
+        if r["period_end"] in ("", NOT_FOUND):
+            r["cross_check"] = "not checked: release period not found"
+            continue
+        cands = [x for x in rows if x["source_role"] == "quarterly_latest" and x["metric"] == metric
+                 and x["period_type"] == "quarter" and x["period_end"] == r["period_end"]]
+        if metric == "Revenue" and implied and implied["period_end"] == r["period_end"]:
+            cands.append(implied)
+        if not cands:
+            r["cross_check"] = "no comparable filed figure for this period"
+            continue
+        c = cands[0]
+        dec = len(r["value"].split(".")[1]) if "." in r["value"] else 0
+        scale = {"USD billions": 1e9, "USD millions": 1e6}.get(r["units"], 1)
+        tol = 0.5 * 10 ** -dec * scale + 1e-9
+        same = abs(float(r["value"]) * scale - float(c["value"])) <= tol
+        r["cross_check"] = (f"matches filed figure {c['row_id']} within rounding" if same else
+                            f"DOES NOT MATCH filed figure {c['row_id']}: may be a segment, a different "
+                            "period, or a non-GAAP/managed-basis figure")
 
     path = os.path.join(out_dir(ticker), "financials.csv")
     with open(path, "w", newline="") as f:

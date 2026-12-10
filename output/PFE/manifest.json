@@ -1,0 +1,99 @@
+{
+  "ticker": "PFE",
+  "company": "PFIZER INC",
+  "cik": "0000078003",
+  "fetched_utc": "2026-12-10T16:23:20+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000078003.json",
+      "cache_file": "cache/data.sec.gov/a79cfc1291_CIK0000078003.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "report_date": "2025-12-31",
+      "accession": "0000078003-26-000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
+      "cache_file": "cache/www.sec.gov/c57f8d9608_pfe-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "report_date": "2024-12-31",
+      "accession": "0000078003-25-000054",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000054/pfe-20241231.htm",
+      "cache_file": "cache/www.sec.gov/b15eaa14ef_pfe-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-09-27",
+      "accession": "0000078003-26-000127",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
+      "cache_file": "cache/www.sec.gov/813fc5a120_pfe-20260927.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-04",
+      "report_date": "2025-09-28",
+      "accession": "0000078003-25-000150",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000150/pfe-20250928.htm",
+      "cache_file": "cache/www.sec.gov/648a583638_pfe-20250928.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0000078003-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/0000078003-26-000125-index.htm",
+      "cache_file": "cache/www.sec.gov/2af940b666_0000078003-26-000125-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "not found",
+      "filing_date": "not found",
+      "report_date": "not found",
+      "accession": "0000078003-26-000125",
+      "url": "not found",
+      "reason": "latest Item 2.02 8-K has no EX-99.1 in its index"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+      "cache_file": "cache/data.sec.gov/4578cea904_CIK0000078003.json"
+    }
+  ]
+}

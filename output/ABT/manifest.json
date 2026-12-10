@@ -1,0 +1,99 @@
+{
+  "ticker": "ABT",
+  "company": "ABBOTT LABORATORIES",
+  "cik": "0000001800",
+  "fetched_utc": "2026-12-10T16:23:40+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000001800.json",
+      "cache_file": "cache/data.sec.gov/1cbe40d4a8_CIK0000001800.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-20",
+      "report_date": "2025-12-31",
+      "accession": "0001628280-26-010185",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/abt-20251231.htm",
+      "cache_file": "cache/www.sec.gov/0583e87818_abt-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-21",
+      "report_date": "2024-12-31",
+      "accession": "0001628280-25-007110",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025007110/abt-20241231.htm",
+      "cache_file": "cache/www.sec.gov/884f1aa24d_abt-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-09-30",
+      "accession": "0001628280-26-070154",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm",
+      "cache_file": "cache/www.sec.gov/af6769ecee_abt-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-29",
+      "report_date": "2025-09-30",
+      "accession": "0001628280-25-047131",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025047131/abt-20250930.htm",
+      "cache_file": "cache/www.sec.gov/cf2f1ed6cb_abt-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0001628280-26-066601",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/0001628280-26-066601-index.htm",
+      "cache_file": "cache/www.sec.gov/def3db8ad3_0001628280-26-066601-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0001628280-26-066601",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/abt-2026q3xexhibitx991.htm",
+      "cache_file": "cache/www.sec.gov/79d49f9504_abt-2026q3xexhibitx991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000001800.json",
+      "cache_file": "cache/data.sec.gov/1b536caf3b_CIK0000001800.json"
+    }
+  ]
+}

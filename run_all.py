@@ -5,6 +5,7 @@ Usage:
   python3 run_all.py --all           every company in tickers.txt
   options: --force    re-download even if no newer filing exists
            --rebuild  regenerate CSV/brief/review/check even if unchanged
+           --offline  no network at all: rebuild from existing manifests/cache
 
 For each company:
   1. fetch.py re-downloads only the SEC filing history (one small request).
@@ -78,13 +79,20 @@ def check_counts(ticker):
     return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
 
 
-def process(ticker, sector, prev, version, force, rebuild):
+def process(ticker, sector, prev, version, force, rebuild, offline=False):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     entry = dict(prev or {})
-    entry.update(ticker=ticker, sector=sector, last_checked_utc=now)
+    entry.update(ticker=ticker, sector=sector)
+    if not offline:
+        entry["last_checked_utc"] = now
     print(f"\n=== {ticker} ===", flush=True)
     try:
-        res = fetch.main(ticker, force=force)
+        if offline:
+            man = json.load(open(os.path.join(ROOT, "output", ticker, "manifest.json")))
+            res = {"status": "offline", "company": man["company"],
+                   "latest_filing_date": entry.get("latest_filing_date", "")}
+        else:
+            res = fetch.main(ticker, force=force)
     except Exception as e:  # recorded, batch continues
         traceback.print_exc()
         entry.update(fetch_status="error", error=f"fetch: {type(e).__name__}: {e}")
@@ -127,8 +135,10 @@ def main(argv):
     st = load_status()
     for ticker, sector in todo:
         st["companies"][ticker] = process(ticker, sector, st["companies"].get(ticker),
-                                          version, "--force" in flags, "--rebuild" in flags)
-        st["last_sync_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                                          version, "--force" in flags, "--rebuild" in flags,
+                                          "--offline" in flags)
+        if "--offline" not in flags:
+            st["last_sync_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         save_status(st)  # after every company, so a crash loses nothing
 
     rows = [st["companies"][t] for t, _ in todo]

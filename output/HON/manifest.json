@@ -1,0 +1,99 @@
+{
+  "ticker": "HON",
+  "company": "HONEYWELL INTERNATIONAL INC",
+  "cik": "0000773840",
+  "fetched_utc": "2026-12-10T16:25:43+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000773840.json",
+      "cache_file": "cache/data.sec.gov/6f56abbe03_CIK0000773840.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-17",
+      "report_date": "2025-12-31",
+      "accession": "0000773840-26-000013",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+      "cache_file": "cache/www.sec.gov/e2da5ea9f2_hon-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-14",
+      "report_date": "2024-12-31",
+      "accession": "0000773840-25-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm",
+      "cache_file": "cache/www.sec.gov/127423c3b5_hon-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-09-30",
+      "accession": "0000773840-26-000143",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000143/hon-20260930.htm",
+      "cache_file": "cache/www.sec.gov/ec0fd62fcd_hon-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-23",
+      "report_date": "2025-09-30",
+      "accession": "0000773840-25-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000105/hon-20250930.htm",
+      "cache_file": "cache/www.sec.gov/c6faecaa13_hon-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-10-22",
+      "accession": "0000773840-26-000141",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000141/0000773840-26-000141-index.htm",
+      "cache_file": "cache/www.sec.gov/82e3ffe5a4_0000773840-26-000141-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "not found",
+      "filing_date": "not found",
+      "report_date": "not found",
+      "accession": "0000773840-26-000141",
+      "url": "not found",
+      "reason": "latest Item 2.02 8-K has no EX-99.1 in its index"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000773840.json",
+      "cache_file": "cache/data.sec.gov/fc6cde13ea_CIK0000773840.json"
+    }
+  ]
+}

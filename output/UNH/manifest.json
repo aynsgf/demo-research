@@ -1,0 +1,98 @@
+{
+  "ticker": "UNH",
+  "company": "UNITEDHEALTH GROUP INC",
+  "cik": "0000731766",
+  "fetched_utc": "2026-12-10T16:16:38+00:00",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000731766.json",
+      "cache_file": "cache/data.sec.gov/e6df0c5d83_CIK0000731766.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-03-02",
+      "report_date": "2025-12-31",
+      "accession": "0000731766-26-000062",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
+      "cache_file": "cache/www.sec.gov/4f6f5b4f70_unh-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "report_date": "2024-12-31",
+      "accession": "0000731766-25-000063",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unh-20241231.htm",
+      "cache_file": "cache/www.sec.gov/95dbe706c7_unh-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-09-30",
+      "accession": "0000731766-26-000266",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
+      "cache_file": "cache/www.sec.gov/95d656b2dd_unh-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-28",
+      "report_date": "2025-09-30",
+      "accession": "0000731766-25-000305",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176625000305/unh-20250930.htm",
+      "cache_file": "cache/www.sec.gov/71610aeda4_unh-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000731766-26-000255",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/0000731766-26-000255-index.htm",
+      "cache_file": "cache/www.sec.gov/f729a27f75_0000731766-26-000255-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000731766-26-000255",
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm",
+      "cache_file": "cache/www.sec.gov/91e79fd6a2_earningsrelease3q26unh.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731766.json",
+      "cache_file": "cache/data.sec.gov/b69ec4fda0_CIK0000731766.json"
+    }
+  ]
+}

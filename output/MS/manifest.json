@@ -1,0 +1,149 @@
+{
+  "ticker": "MS",
+  "company": "MORGAN STANLEY",
+  "cik": "0000895421",
+  "fetched_utc": "2026-12-10T16:21:28+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421.json",
+      "cache_file": "cache/data.sec.gov/20682e587b_CIK0000895421.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-11-03 to 2025-12-09",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421-submissions-001.json",
+      "cache_file": "cache/data.sec.gov/fc7e293427_CIK0000895421-submissions-001.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-10-02 to 2025-10-31",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421-submissions-002.json",
+      "cache_file": "cache/data.sec.gov/e7cb6993ac_CIK0000895421-submissions-002.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-08-27 to 2025-10-01",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421-submissions-003.json",
+      "cache_file": "cache/data.sec.gov/9bea8d51f5_CIK0000895421-submissions-003.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-02-26 to 2025-04-02",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421-submissions-007.json",
+      "cache_file": "cache/data.sec.gov/c9fe20e15c_CIK0000895421-submissions-007.json"
+    },
+    {
+      "role": "submissions_page",
+      "description": "EDGAR filing history, 2025-01-14 to 2025-02-25",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000895421-submissions-008.json",
+      "cache_file": "cache/data.sec.gov/77b5e5e9ab_CIK0000895421-submissions-008.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-19",
+      "report_date": "2025-12-31",
+      "accession": "0000895421-26-000086",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000086/ms-20251231.htm",
+      "cache_file": "cache/www.sec.gov/946b245ff3_ms-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-21",
+      "report_date": "2024-12-31",
+      "accession": "0000895421-25-000304",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000304/ms-20241231.htm",
+      "cache_file": "cache/www.sec.gov/da6a160aa7_ms-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-05",
+      "report_date": "2026-09-30",
+      "accession": "0000895421-26-000293",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000293/ms-20260930.htm",
+      "cache_file": "cache/www.sec.gov/d149db5d19_ms-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-03",
+      "report_date": "2025-09-30",
+      "accession": "0000895421-25-000539",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000539/ms-20250930.htm",
+      "cache_file": "cache/www.sec.gov/45c43b1e83_ms-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0000895421-26-000288",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/0000895421-26-000288-index.htm",
+      "cache_file": "cache/www.sec.gov/4f15d988aa_0000895421-26-000288-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-14",
+      "report_date": "2026-10-14",
+      "accession": "0000895421-26-000288",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
+      "cache_file": "cache/www.sec.gov/4f00915a17_a3q26msearningsrelease.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000895421.json",
+      "cache_file": "cache/data.sec.gov/13b664a6b2_CIK0000895421.json"
+    }
+  ]
+}

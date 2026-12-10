@@ -187,12 +187,14 @@ def main(ticker):
         L.append("")
     L.append(f"### Latest earnings release headline (8-K Ex. 99.1, unaudited) [{sid('earnings_release')}]")
     L.append("")
-    L.append("| Metric | Period | Value |")
-    L.append("|---|---|---|")
+    L.append("| Metric | Period | Value | Cross-check against filings |")
+    L.append("|---|---|---|---|")
     for r in rows:
         if r["source_role"] == "earnings_release":
             p = f"quarter ended {r['period_end']}" if r["period_end"] not in ("", NOT_FOUND) else NOT_FOUND
-            L.append(f"| {r['metric']} | {p} | {cell(r)} |")
+            cc = r.get("cross_check", "")
+            cc = re.sub(r"\b(R\d+)\b", r"[\1]", cc) if cc else ("not applicable" if r["value"] == NOT_FOUND else "")
+            L.append(f"| {r['metric']} | {p} | {cell(r)} | {cc} |")
     L.append("")
 
     # 3. What changed ------------------------------------------------------
@@ -227,7 +229,8 @@ def main(ticker):
     L.append("")
     if rel_rev and rel_rev["value"] != NOT_FOUND and implied and rel_rev["period_end"] == implied["period_end"]:
         a = float(rel_rev["value"]) * (1e9 if rel_rev["units"] == "USD billions" else 1e6)
-        tol = 0.05e9 if rel_rev["units"] == "USD billions" else 0.5e6
+        dec = len(rel_rev["value"].split(".")[1]) if "." in rel_rev["value"] else 0
+        tol = 0.5 * 10 ** -dec * (1e9 if rel_rev["units"] == "USD billions" else 1e6)
         verdict = ("These agree within the release's rounding."
                    if abs(a - float(implied["value"])) <= tol else
                    "These do NOT agree within the release's rounding; see review.md.")

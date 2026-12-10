@@ -54,10 +54,10 @@ Opening paragraphs of Item 1 (Business) of the latest 10-K, quoted verbatim [S1]
 
 ### Latest earnings release headline (8-K Ex. 99.1, unaudited) [S4]
 
-| Metric | Period | Value |
-|---|---|---|
-| Revenue (release headline) | quarter ended 2026-09-26 | $114.5 billion [R57] |
-| Diluted EPS (release headline) | quarter ended 2026-09-26 | $2.10 [R58] |
+| Metric | Period | Value | Cross-check against filings |
+|---|---|---|---|
+| Revenue (release headline) | quarter ended 2026-09-26 | $114.5 billion [R57] | matches filed figure [R85] within rounding |
+| Diluted EPS (release headline) | quarter ended 2026-09-26 | $2.10 [R58] | no comparable filed figure for this period |
 
 ## What changed
 

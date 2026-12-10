@@ -24,8 +24,8 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 ## 2. Weak or missing evidence
 
 - No 'not found' values among the metrics this tool looks for.
-- R57 Revenue (release headline) comes from a press release found by text pattern; it is unaudited and rounded. Check the snippet in the CSV.
-- R58 Diluted EPS (release headline) comes from a press release found by text pattern; it is unaudited and rounded. Check the snippet in the CSV.
+- R57 Revenue (release headline) comes from a press release found by text pattern; it is unaudited and rounded. Confirm the snippet describes TOTAL company figures, not a segment: "The Company posted quarterly revenue of $114.5 billion, up 12 percent year over year."
+- R58 Diluted EPS (release headline) comes from a press release found by text pattern; it is unaudited and rounded. Confirm the snippet describes TOTAL company figures, not a segment: "Diluted earnings per share was $2.10, up 14 percent year over year, and included a favorable impact of $0.05 from tariff refunds."
 - Computed by this tool, not reported by the company (27 rows; formula in the CSV `formula` column, re-checked by check.py): R59, R60, R61, R62, R63, R64, R65, R66, R67, R68, R69, R70, R71, R72, R73, R74, R75, R76, R77, R78, R79, R80, R81, R82, R83, R84, R85.
 - Risk-factor 'new / reworded / removed' labels come from a word-overlap heuristic (see risk_factor_changes.md); a reworded heading can appear as one new and one removed paragraph.
 - Only a short fixed list of standard XBRL tags is read. A company using different tags (e.g. other revenue tags) will show 'not found' even if the number exists.
@@ -35,6 +35,8 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 ## 3. Consistency checks run by this tool
 
 - Restatement check: 23 prior-year values were compared with the same values as reported in the latest filings' comparative columns; 0 differ.
+- R57 Revenue (release headline): matches filed figure R85 within rounding.
+- R58 Diluted EPS (release headline): no comparable filed figure for this period.
 - Release headline revenue (R57: 114.5 USD billions) vs implied final quarter from filings (R85: 114477000000 USD): agree within the release's rounding.
 
 ## 4. Counterarguments and alternative readings

@@ -1,0 +1,100 @@
+# Review checklist: INTERNATIONAL BUSINESS MACHINES CORP (IBM)
+
+This file is for the person checking brief.md. The tool collects and arranges public SEC data; it does not judge it. Nothing here or in the brief has been verified by a human yet.
+
+## 1. What a human must verify
+
+- [ ] Open each source URL in brief.md (Sources) and confirm it is the right company, form and period.
+- [ ] Confirm the document pairing: the prior-year 10-Q must cover the same fiscal quarter as the latest 10-Q (report dates below).
+- [ ] Spot-check at least the Key numbers against the face financial statements in the filing (not only the XBRL data).
+- [ ] Confirm the 8-K used is the latest earnings release and that Exhibit 99.1 is the press release.
+- [ ] Read the business-summary quotes in context: are they representative?
+- [ ] Read Item 1A of both 10-Ks side by side for the paragraphs flagged as new/reworded/removed; the matching is a word-overlap heuristic.
+- [ ] Run `python3 check.py IBM` and confirm it passes.
+
+| Role | Form | Filed | Period end | Accession |
+|---|---|---|---|---|
+| annual_latest | 10-K | 2026-02-24 | 2025-12-31 | 0000051143-26-000010 |
+| annual_prior | 10-K | 2025-02-25 | 2024-12-31 | 0000051143-25-000015 |
+| quarterly_latest | 10-Q | 2026-10-22 | 2026-09-30 | 0000051143-26-000095 |
+| quarterly_prior_year | 10-Q | 2025-10-23 | 2025-09-30 | 0000051143-25-000064 |
+| earnings_8k_index | 8-K | 2026-10-21 | 2026-10-21 | 0000051143-26-000093 |
+| earnings_release | 8-K EX-99.1 | 2026-10-21 | 2026-10-21 | 0000051143-26-000093 |
+
+## 2. Weak or missing evidence
+
+- NOT FOUND: R4 Operating income (annual_latest): no fact for this filing's own period under these tags
+- NOT FOUND: R15 Operating income (annual_prior): no fact for this filing's own period under these tags
+- NOT FOUND: R29 Operating income (quarterly_latest): no fact for this filing's own period under these tags
+- NOT FOUND: R45 Operating income (quarterly_prior_year): no fact for this filing's own period under these tags
+- NOT FOUND: R55 Revenue (release headline) (earnings_release): pattern not found: (?:(?:^|[.•·]\s*)Revenues?|\b(?:[Qq]uarterly|[Tt]otal|[Nn]et|[Rr]ecord)\s+[Rr]evenues?) (?:of|was|were) \$(\d[\d,]*(?:\.\d+)?) (billion|million)
+- NOT FOUND: R56 Diluted EPS (release headline) (earnings_release): pattern not found: (?:(?:^|[.•·]\s*)Diluted|\b(?:[Qq]uarterly|GAAP)\s+[Dd]iluted) earnings per share (?:\(EPS\) )?(?:of|was|were) \$(\d+\.\d+)
+- XBRL value without a matching inline element in the filing document: R1 Revenue (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R2 Gross margin (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R3 Research and development expense (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R5 Net income (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R6 Diluted EPS (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R7 Operating cash flow (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R8 Cash and cash equivalents (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R9 Total assets (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R10 Total liabilities (annual_latest). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R12 Revenue (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R13 Gross margin (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R14 Research and development expense (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R16 Net income (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R17 Diluted EPS (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R18 Operating cash flow (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R19 Cash and cash equivalents (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R20 Total assets (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- XBRL value without a matching inline element in the filing document: R21 Total liabilities (annual_prior). Weaker evidence: rests on the SEC XBRL API only.
+- Computed by this tool, not reported by the company (23 rows; formula in the CSV `formula` column, re-checked by check.py): R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67, R68, R69, R70, R71, R72, R73, R74, R75, R76, R77, R78, R79.
+- Risk-factor 'new / reworded / removed' labels come from a word-overlap heuristic (see risk_factor_changes.md); a reworded heading can appear as one new and one removed paragraph.
+- Only a short fixed list of standard XBRL tags is read. A company using different tags (e.g. other revenue tags) will show 'not found' even if the number exists.
+- Segment, product and geographic data is not extracted.
+- Business-summary and risk-factor text extraction depends on finding 'Item 1' / 'Item 1A' headings in the HTML; unusual layouts can break it.
+
+## 3. Consistency checks run by this tool
+
+- Restatement check: 20 prior-year values were compared with the same values as reported in the latest filings' comparative columns; 0 differ.
+- PERIOD LENGTH DIFFERS: Revenue fiscal year is 364 days vs 365 days a year earlier (R1 vs R12); growth rates are distorted (e.g. a 53-week year).
+- Release-vs-filings revenue cross-check: not possible (missing value or periods differ).
+
+## 4. Counterarguments and alternative readings
+
+- A single-quarter year-on-year change can reflect product-launch timing, channel inventory or currency moves rather than a trend. Look at YTD and fiscal-year rows too.
+- All figures are GAAP as tagged in XBRL. Management may emphasise different (non-GAAP) measures in the release; those are not extracted.
+- Net income and EPS can move on one-off items (tax charges, legal settlements, investment gains). Read the income-tax and contingencies notes.
+- Diluted EPS growth can exceed net income growth because of share buybacks; that is not operating improvement.
+- Changed risk-factor wording is often legal or editorial. Equally, an unchanged risk factor does not mean the risk is unchanged.
+- Balance-sheet values are single-day snapshots and can be seasonal.
+
+## 5. Possibly stale assumptions
+
+- Report generated 2026-12-10; filings fetched 2026-12-10T16:20:20+00:00.
+- Latest 10-K: filed 2026-02-24 (289 days ago).
+- Prior 10-K (for risk-factor comparison): filed 2025-02-25 (653 days ago).
+- Latest 10-Q: filed 2026-10-22 (49 days ago).
+- Comparable prior-year 10-Q (same quarter, one year earlier): filed 2025-10-23 (413 days ago).
+- 8-K filing index page: filed 2026-10-21 (50 days ago).
+- Latest earnings release (8-K Item 2.02, Exhibit 99.1): filed 2026-10-21 (50 days ago).
+- Shares outstanding is as of 2026-09-30 (R38); it changes with buybacks.
+- Risk factors are as of the latest 10-K filing date; events since then are not reflected.
+- SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, monitored contact address at fetch time. Confirm before presenting.
+- The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.
+- Filings made after 2026-10-22 that this tool did not read:
+  - 2026-11-19 8-K
+  - 2026-11-16 424B5
+  - 2026-11-13 FWP
+  - 2026-11-09 424B3
+  - 2026-11-02 25-NSE
+
+## 6. What this tool is not allowed to do
+
+- Use any data source other than sec.gov (enforced in sec_client.py; tested in tests/test_canary.py).
+- Use any firm, client or personal data.
+- Give buy/sell/hold views, price targets, valuations or forecasts (check.py rejects such wording outside verbatim quotes).
+- Fill a gap with a guess or estimate: missing items say 'not found'.
+- Send data anywhere: the only network calls are GET requests to sec.gov.
+- Write the SEC contact email into code or output files (it is read from the SEC_CONTACT_EMAIL environment variable at run time).
+- Paraphrase or summarise filings with AI: the brief contains only verbatim quotes, CSV numbers and fixed template text.
+

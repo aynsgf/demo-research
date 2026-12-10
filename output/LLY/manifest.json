@@ -1,0 +1,99 @@
+{
+  "ticker": "LLY",
+  "company": "ELI LILLY & Co",
+  "cik": "0000059478",
+  "fetched_utc": "2026-12-10T16:22:46+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000059478.json",
+      "cache_file": "cache/data.sec.gov/8f93e73edd_CIK0000059478.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-12",
+      "report_date": "2025-12-31",
+      "accession": "0000059478-26-000013",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+      "cache_file": "cache/www.sec.gov/1efd5bb84c_lly-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-19",
+      "report_date": "2024-12-31",
+      "accession": "0000059478-25-000067",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000067/lly-20241231.htm",
+      "cache_file": "cache/www.sec.gov/f33a8759d4_lly-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-09-30",
+      "accession": "0000059478-26-000108",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+      "cache_file": "cache/www.sec.gov/8523190d9f_lly-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-30",
+      "report_date": "2025-09-30",
+      "accession": "0000059478-25-000254",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm",
+      "cache_file": "cache/www.sec.gov/4575eb0078_lly-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0000059478-26-000104",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/0000059478-26-000104-index.htm",
+      "cache_file": "cache/www.sec.gov/79e7bc7a55_0000059478-26-000104-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0000059478-26-000104",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
+      "cache_file": "cache/www.sec.gov/68e904e3e7_q326lillysalesandearningsp.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json",
+      "cache_file": "cache/data.sec.gov/d41a316a11_CIK0000059478.json"
+    }
+  ]
+}

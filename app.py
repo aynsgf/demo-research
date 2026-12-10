@@ -27,7 +27,7 @@ BG, CARD, BORDER, TEXT = "#0B1120", "#111827", "#1F2937", "#F9FAFB"
 MUTED, ACCENT, POS, NEG, AMBER, SLATE = "#94A3B8", "#38BDF8", "#10B981", "#F43F5E", "#F59E0B", "#475569"
 
 st.set_page_config(page_title="EDGAR Research Platform", page_icon="▣", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")
 
 # ----------------------------------------------------------------- styling
 st.markdown(f"""
@@ -126,7 +126,7 @@ def mtime(path):
 
 
 @st.cache_data(show_spinner=False)
-def _read(path, _mt):
+def _read(path, mt):  # mt (file mtime) is part of the cache key
     with open(path, encoding="utf-8") as f:
         return f.read()
 
@@ -141,7 +141,7 @@ def read_json(path):
 
 
 @st.cache_data(show_spinner=False)
-def _rows(path, _mt):
+def _rows(path, mt):  # mt (file mtime) is part of the cache key
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
@@ -310,13 +310,13 @@ with st.sidebar:
     st.write("")
     if rows:
         st.download_button("⬇ financials.csv", data=read(os.path.join(tdir, "financials.csv")),
-                           file_name=f"{ticker}_financials.csv", mime="text/csv", use_container_width=True)
+                           file_name=f"{ticker}_financials.csv", mime="text/csv", width="stretch")
     if brief_md:
         st.download_button("⬇ brief.md", data=brief_md, file_name=f"{ticker}_brief.md",
-                           mime="text/markdown", use_container_width=True)
+                           mime="text/markdown", width="stretch")
     if review_md:
         st.download_button("⬇ review.md", data=review_md, file_name=f"{ticker}_review.md",
-                           mime="text/markdown", use_container_width=True)
+                           mime="text/markdown", width="stretch")
     n_pass = sum(1 for t, _ in tickers if companies.get(t, {}).get("check") == "PASS")
     st.markdown(f"<div style='color:{MUTED};font-size:0.74rem;margin-top:14px'>Coverage: {n_pass}/{len(tickers)} "
                 "companies pass check.py.<br>Data: SEC EDGAR only. No investment recommendation. "
@@ -402,7 +402,7 @@ def plot_layout(fig, title):
         barmode="group", bargap=0.28, bargroupgap=0.08, height=370,
         margin=dict(l=10, r=10, t=44, b=40),
         legend=dict(orientation="h", yanchor="top", y=-0.12, xanchor="center", x=0.5, bgcolor="rgba(0,0,0,0)"),
-        yaxis=dict(gridcolor=BORDER, zerolinecolor=BORDER, tickprefix="$", ticksuffix="B"),
+        yaxis=dict(gridcolor=BORDER, zerolinecolor=BORDER, tickprefix="$", ticksuffix="B", tickformat=",.0f"),
         xaxis=dict(gridcolor="rgba(0,0,0,0)"),
         hoverlabel=dict(bgcolor="#0F172A", bordercolor=ACCENT, font=dict(color=TEXT)))
     return fig
@@ -438,7 +438,7 @@ with c1:
         fig.add_bar(name="Latest quarter", x=x, y=a, marker_color=ACCENT, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         st.plotly_chart(plot_layout(fig, "Latest quarter vs prior-year quarter (10-Q, $B)"),
-                        use_container_width=True, config={"displayModeBar": False})
+                        width="stretch", config={"displayModeBar": False})
     else:
         st.markdown("<div class='card'>Quarterly comparison: not found in XBRL facts.</div>", unsafe_allow_html=True)
 with c2:
@@ -456,7 +456,7 @@ with c2:
         fig.add_bar(name=f"As of {asof}", x=x, y=a, marker_color=POS, hovertext=ha,
                     hovertemplate="%{x}<br>%{hovertext}<extra></extra>")
         st.plotly_chart(plot_layout(fig, f"Balance sheet snapshot ({'10-Q' if bs_new.startswith('q') else '10-K'}, $B)"),
-                        use_container_width=True, config={"displayModeBar": False})
+                        width="stretch", config={"displayModeBar": False})
     else:
         st.markdown("<div class='card'>Balance sheet: not found in XBRL facts.</div>", unsafe_allow_html=True)
 
@@ -533,7 +533,7 @@ with t2:
     st.dataframe(
         view[["row_id", "metric", "display", "value", "units", "period_type", "period_start", "period_end", "form",
               "filing_date", "accession", "evidence_type", "xbrl_tag", "snippet", "formula", "source_url"]],
-        hide_index=True, use_container_width=True, height=460,
+        hide_index=True, width="stretch", height=460,
         column_config={
             "row_id": st.column_config.TextColumn("Row", width="small"),
             "display": st.column_config.TextColumn("Display"),

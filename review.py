@@ -67,7 +67,8 @@ def main(ticker):
     for r in rows:
         if r["evidence_type"] == "text_snippet":
             L.append(f"- {r['row_id']} {r['metric']} comes from a press release found by text "
-                     "pattern; it is unaudited and rounded. Check the snippet in the CSV.")
+                     "pattern; it is unaudited and rounded. Confirm the snippet describes TOTAL "
+                     f"company figures, not a segment: \"{r['snippet'][:160]}\"")
 
     comp = [r["row_id"] for r in rows if r["evidence_type"] == "computed"]
     if comp:
@@ -127,6 +128,12 @@ def main(ticker):
                                  f"vs {b} days a year earlier ({r['row_id']} vs {o['row_id']}); "
                                  "growth rates are distorted (e.g. a 53-week year).")
                         break
+    for r in rows:
+        if r.get("cross_check", "").startswith("DOES NOT MATCH"):
+            L.append(f"- RELEASE MISMATCH: {r['row_id']} {r['metric']} = {r['value']} {r['units']} "
+                     f"{r['cross_check']}. Treat the release figure as unverified.")
+        elif r.get("cross_check"):
+            L.append(f"- {r['row_id']} {r['metric']}: {r['cross_check']}.")
     rel = next((r for r in rows if r["metric"] == "Revenue (release headline)"), None)
     imp = next((r for r in rows if r["metric"].startswith("Revenue, implied final quarter")), None)
     if rel and imp and rel["value"] != NOT_FOUND:
