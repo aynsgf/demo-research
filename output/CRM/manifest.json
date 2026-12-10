@@ -1,0 +1,99 @@
+{
+  "ticker": "CRM",
+  "company": "Salesforce, Inc.",
+  "cik": "0001108524",
+  "fetched_utc": "2026-12-10T16:19:40+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+      "cache_file": "cache/data.sec.gov/32a16ea810_CIK0001108524.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-03-02",
+      "report_date": "2026-01-31",
+      "accession": "0001108524-26-000060",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "cache_file": "cache/www.sec.gov/b9ca44b4cb_crm-20260131.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-03-05",
+      "report_date": "2025-01-31",
+      "accession": "0001108524-25-000006",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+      "cache_file": "cache/www.sec.gov/24668ef978_crm-20250131.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-12-03",
+      "report_date": "2026-10-31",
+      "accession": "0001108524-26-000260",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+      "cache_file": "cache/www.sec.gov/e42929fa53_crm-20261031.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-12-04",
+      "report_date": "2025-10-31",
+      "accession": "0001108524-25-000238",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000238/crm-20251031.htm",
+      "cache_file": "cache/www.sec.gov/ea99ae1c7f_crm-20251031.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-12-02",
+      "report_date": "2026-12-02",
+      "accession": "0001108524-26-000258",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/0001108524-26-000258-index.htm",
+      "cache_file": "cache/www.sec.gov/c88c1f4ad5_0001108524-26-000258-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-12-02",
+      "report_date": "2026-12-02",
+      "accession": "0001108524-26-000258",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+      "cache_file": "cache/www.sec.gov/796949a062_crm-q3fy27xexhibit991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+      "cache_file": "cache/data.sec.gov/54660e82c5_CIK0001108524.json"
+    }
+  ]
+}

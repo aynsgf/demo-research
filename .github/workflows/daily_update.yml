@@ -1,0 +1,98 @@
+# Daily SEC EDGAR refresh for the 50 companies in tickers.txt.
+#
+# Schedule: weekdays 11:00 UTC = 6:00 AM New York in winter (EST),
+# 7:00 AM in summer (EDT). GitHub may start scheduled runs some minutes late,
+# and it only runs schedules for workflows on the default branch (main).
+#
+# Needs a repository secret named SEC_CONTACT_EMAIL (Settings -> Secrets and
+# variables -> Actions). It is passed to the pipeline as an environment
+# variable and never written to files; check.py fails if it appears in any.
+name: Daily SEC update
+
+on:
+  schedule:
+    - cron: "0 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-download all filings even if nothing new was filed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # to commit output/ and logs/ back to main
+
+concurrency:
+  group: daily-sec-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Raw SEC downloads are kept in the Actions cache, not in git
+      # (about 1 GB for 50 companies). A cold cache simply re-downloads.
+      - name: Restore SEC download cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: sec-cache-${{ github.run_id }}
+          restore-keys: sec-cache-
+
+      - name: Canary test (only sec.gov is reachable from the code)
+        run: python -m unittest discover -s tests -v
+
+      - name: Refresh filings and rebuild briefs
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: |
+          if [ -z "$SEC_CONTACT_EMAIL" ]; then
+            echo "::error::Repository secret SEC_CONTACT_EMAIL is not set"; exit 1
+          fi
+          python run_all.py --all ${{ inputs.force && '--force' || '' }}
+
+      - name: Save SEC download cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: sec-cache-${{ github.run_id }}
+
+      - name: Commit updated output and logs to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output logs
+          if git diff --cached --quiet; then
+            echo "No changes to commit"; exit 0
+          fi
+          git commit -m "Daily SEC update $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Fail the run if any company did not pass check.py
+        run: |
+          python - <<'PY'
+          import json, sys
+          st = json.load(open("output/status.json"))["companies"]
+          bad = {t: (c.get("check"), c.get("error", "")) for t, c in st.items()
+                 if c.get("check") != "PASS" or c.get("error")}
+          for t, (chk, err) in sorted(bad.items()):
+              print(f"::warning::{t}: check={chk} {err}")
+          print(f"{len(st) - len(bad)}/{len(st)} companies PASS")
+          sys.exit(1 if bad else 0)
+          PY

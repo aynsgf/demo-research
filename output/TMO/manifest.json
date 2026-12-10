@@ -1,0 +1,99 @@
+{
+  "ticker": "TMO",
+  "company": "THERMO FISHER SCIENTIFIC INC.",
+  "cik": "0000097745",
+  "fetched_utc": "2026-12-10T16:23:31+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000097745.json",
+      "cache_file": "cache/data.sec.gov/7a13c6c2d2_CIK0000097745.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "report_date": "2025-12-31",
+      "accession": "0000097745-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm",
+      "cache_file": "cache/www.sec.gov/1e3cff2810_tmo-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-20",
+      "report_date": "2024-12-31",
+      "accession": "0000097745-25-000010",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "cache_file": "cache/www.sec.gov/82f38dc1c5_tmo-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-09-26",
+      "accession": "0000097745-26-000179",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000179/tmo-20260926.htm",
+      "cache_file": "cache/www.sec.gov/03641eebcb_tmo-20260926.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-31",
+      "report_date": "2025-09-27",
+      "accession": "0000097745-25-000159",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000159/tmo-20250927.htm",
+      "cache_file": "cache/www.sec.gov/6e5e89bb9b_tmo-20250927.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0000097745-26-000173",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/0000097745-26-000173-index.htm",
+      "cache_file": "cache/www.sec.gov/dde5a9cdf8_0000097745-26-000173-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-21",
+      "accession": "0000097745-26-000173",
+      "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/q32026earnings8kex99_1.htm",
+      "cache_file": "cache/www.sec.gov/0a031a8fe0_q32026earnings8kex99_1.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097745.json",
+      "cache_file": "cache/data.sec.gov/0c2bb911e0_CIK0000097745.json"
+    }
+  ]
+}

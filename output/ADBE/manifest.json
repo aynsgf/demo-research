@@ -1,0 +1,99 @@
+{
+  "ticker": "ADBE",
+  "company": "ADOBE INC.",
+  "cik": "0000796343",
+  "fetched_utc": "2026-12-10T16:19:48+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+      "cache_file": "cache/data.sec.gov/9d696a4c56_CIK0000796343.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-01-15",
+      "report_date": "2025-11-28",
+      "accession": "0000796343-26-000003",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+      "cache_file": "cache/www.sec.gov/f31e0836af_adbe-20251128.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-01-13",
+      "report_date": "2024-11-29",
+      "accession": "0000796343-25-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+      "cache_file": "cache/www.sec.gov/5f625f930d_adbe-20241129.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-09-22",
+      "report_date": "2026-08-28",
+      "accession": "0000796343-26-000156",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+      "cache_file": "cache/www.sec.gov/4a6c928755_adbe-20260828.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-09-24",
+      "report_date": "2025-08-29",
+      "accession": "0000796343-25-000107",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/adbe-20250829.htm",
+      "cache_file": "cache/www.sec.gov/1a9deaeebb_adbe-20250829.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-09",
+      "accession": "0000796343-26-000177",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/0000796343-26-000177-index.htm",
+      "cache_file": "cache/www.sec.gov/ec40da00b3_0000796343-26-000177-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-09",
+      "accession": "0000796343-26-000177",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+      "cache_file": "cache/www.sec.gov/acee775bda_adbeex991q426.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+      "cache_file": "cache/data.sec.gov/b9f0c6daf7_CIK0000796343.json"
+    }
+  ]
+}

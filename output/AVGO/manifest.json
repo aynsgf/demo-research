@@ -1,0 +1,99 @@
+{
+  "ticker": "AVGO",
+  "company": "Broadcom Inc.",
+  "cik": "0001730168",
+  "fetched_utc": "2026-12-10T16:19:21+00:00",
+  "edgar_history_start": "2018-02-06",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0001730168.json",
+      "cache_file": "cache/data.sec.gov/a0bd7325c9_CIK0001730168.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2025-12-18",
+      "report_date": "2025-11-02",
+      "accession": "0001730168-25-000121",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+      "cache_file": "cache/www.sec.gov/9ec697cb94_avgo-20251102.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2024-12-20",
+      "report_date": "2024-11-03",
+      "accession": "0001730168-24-000139",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/avgo-20241103.htm",
+      "cache_file": "cache/www.sec.gov/6206dcd561_avgo-20241103.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-09-10",
+      "report_date": "2026-08-02",
+      "accession": "0001730168-26-000080",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "cache_file": "cache/www.sec.gov/721a96cd48_avgo-20260802.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-09-10",
+      "report_date": "2025-08-03",
+      "accession": "0001730168-25-000098",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000098/avgo-20250803.htm",
+      "cache_file": "cache/www.sec.gov/55f60ce562_avgo-20250803.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-09",
+      "accession": "0001730168-26-000089",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/0001730168-26-000089-index.htm",
+      "cache_file": "cache/www.sec.gov/b3d84a26b1_0001730168-26-000089-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-12-09",
+      "report_date": "2026-12-09",
+      "accession": "0001730168-26-000089",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+      "cache_file": "cache/www.sec.gov/bd4891c6dd_avgo-11012026x8kxex99.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+      "cache_file": "cache/data.sec.gov/3a2843b7a5_CIK0001730168.json"
+    }
+  ]
+}

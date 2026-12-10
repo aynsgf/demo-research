@@ -1,0 +1,98 @@
+{
+  "ticker": "XOM",
+  "company": "ExxonMobil Holdings Corp",
+  "cik": "0002115436",
+  "fetched_utc": "2026-12-10T16:16:23+00:00",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0002115436.json",
+      "cache_file": "cache/data.sec.gov/6184e86d63_CIK0002115436.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "not found",
+      "filing_date": "not found",
+      "report_date": "not found",
+      "accession": "not found",
+      "url": "not found",
+      "reason": "no matching filing in EDGAR history"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "not found",
+      "filing_date": "not found",
+      "report_date": "not found",
+      "accession": "not found",
+      "url": "not found",
+      "reason": "no matching filing in EDGAR history"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-09-30",
+      "accession": "0002115436-26-000020",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+      "cache_file": "cache/www.sec.gov/5c2626fb28_xom-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "not found",
+      "filing_date": "not found",
+      "report_date": "not found",
+      "accession": "not found",
+      "url": "not found",
+      "reason": "no matching filing in EDGAR history"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0002115436-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/0002115436-26-000018-index.htm",
+      "cache_file": "cache/www.sec.gov/05c16b27e5_0002115436-26-000018-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0002115436-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+      "cache_file": "cache/www.sec.gov/1db1deaa72_livef8k3q26991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002115436.json",
+      "cache_file": "cache/data.sec.gov/852b451052_CIK0002115436.json"
+    }
+  ]
+}

@@ -1,0 +1,1536 @@
+{
+ "ticker": "CRM",
+ "latest_10k": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+ "prior_10k": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+ "unchanged": 98,
+ "items": [
+  {
+   "change": "new",
+   "score": 0.318,
+   "latest": "\u2022The evolving landscape related to environmental, social and governance matters.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.554,
+   "latest": "If our security measures, or those of our third-party data center providers, cloud computing platform providers, customers, partners, other third-party vendors or the underlying Internet infrastructure, are breached or otherwise compromised, resulting in the unauthorized access to, disclosure, alteration, corruption, destruction or loss of customer data, our data or our IT systems, or disruption of authorized access thereto, our services may be perceived as insecure, customers may reduce or terminate their use of our services, and we may incur significant reputational harm, legal liability, regulatory scrutiny or a negative financial impact.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.519,
+   "latest": "\u2022efforts by threat actors, including criminal organizations, state-sponsored actors and nation-states, to launch coordinated cyberattacks or supply chain attacks on our infrastructure or that of our third-party vendors, including through ransomware, destructive malware, distributed denial-of-service attacks or exploitation of previously unknown \u201czero-day\u201d vulnerabilities;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.375,
+   "latest": "\u2022vulnerabilities arising from new technologies and infrastructures, including those from acquisitions, enhancements and updates to our existing products, and the adoption and deployment of AI technologies within our products, services, internal systems, which may introduce novel security, data governance, or operational risks;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.5,
+   "latest": "\u2022vulnerabilities in products or components within the broad ecosystem in which our services operate and upon which they depend;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.514,
+   "latest": "Although we devote significant resources to protecting our data and IT systems, we can provide no assurances that our security measures, including systems and processes designed to protect the confidentiality, integrity and availability of our customers\u2019 and our customers\u2019 customers\u2019 proprietary and sensitive data, will be effective or that a material cybersecurity incident will not occur. Our ability to mitigate these risks may be impacted by the following:",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.355,
+   "latest": "\u2022evolving and increasingly sophisticated techniques used to breach or disrupt IT systems and infrastructure, including the use or exploitation of AI technologies by threat actors to accelerate, scale or personalize cyberattacks, which may increase speed and effectiveness and limit our ability to anticipate, detect or mitigate such threats;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.571,
+   "latest": "\u2022the increasing complexity of our internal IT systems as we integrate acquired businesses and adopt new technologies and data-sharing models; and",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.575,
+   "latest": "In the normal course of business, we and our customers are and have been the target of malicious cyberattacks and other security threats. Although to date we have not identified any security incidents involving our systems that have had a material financial impact on us, there can be no assurance that future incidents will not be material or significant. As our market presence grows, we may face increased risks of cyberattacks and other security threats. Additionally, as AI technologies, including generative and agentic AI, continue to evolve, threat actors are using and exploiting these technologies to enhance the sophistication, scale, speed and effectiveness of security threats that may be more difficult to detect and defend against. Any delay in detecting, containing, or remediating a cybersecurity incident may result in additional harm, and in certain cases the full scope and impact of any such incident may not be immediately apparent.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.563,
+   "latest": "A cybersecurity incident could result in unauthorized access to, or the loss or denial of authorized access to, our IT systems or data, or those of our customers, including intellectual property and other proprietary, sensitive or confidential information. We are subject to contractual, regulatory and other legal obligations to notify relevant stakeholders of certain security incidents. For example, SEC rules require disclosure on Form 8-K of the nature, scope and timing of any material cybersecurity incident and the reasonably likely impact of such incident. Assessing whether an incident is material or reportable may require complex judgment and investigation, and disclosure of an incident may itself adversely affect our reputation, customer relationships and exposure to legal or regulatory proceedings. A security incident or related disclosure could result in loss of confidence in the security of our services, harm our reputation, negatively impact future sales, disrupt our business operations, increase insurance premiums and result in legal, regulatory and financial liability. Additionally, it may take considerable time for us to investigate and evaluate the full impact of cybersecurity attacks, particularly for sophisticated attacks, which may inhibit our ability to provide prompt, full and reliable information about the incident to our customers, regulators and the public. Further, there can be no assurance that our insurance coverage will be sufficient in type or amount to cover the losses arising from a cybersecurity incident. In addition, prevention, detection, investigation and remediation of actual or suspected vulnerabilities or incidents, including determining whether notification or disclosure is required, may not be straightforward, may result in significant direct and indirect costs, including increased infrastructure and security spending and the diversion of resources from development activities.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.25,
+   "latest": "\u2022in the case of foreign acquisitions, challenges with integrating operations across different cultures and languages and addressing the particular economic, currency, political, cybersecurity, regulatory and market risks associated with certain countries;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.342,
+   "latest": "number of factors, including general economic conditions and customer receptiveness to price changes related to these additional features and services. In addition, the markets and monetization strategies for certain offerings, including Agentforce and Data 360, remain relatively new and uncertain and may present additional risks and challenges.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.216,
+   "latest": "\u2022compliance with complex and evolving governmental laws and regulations, such as those governing AI;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.45,
+   "latest": "\u2022uncertainty regarding changes in trade policies, including trade wars, the threat or imposition of tariffs or other trade restrictions, as well as any retaliatory actions;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.524,
+   "latest": "\u2022perceptions of U.S.-based companies in the regions where we operate or plan to operate;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.524,
+   "latest": "Pricing and packaging strategies for enterprise and other customers for our existing and future service offerings, including for our AI offerings such as Agentforce, may not be widely accepted by new or existing customers. Our adoption of or failure to adopt, as well as the manner and time of, changes to our pricing and packaging models and strategies may harm our business.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.57,
+   "latest": "We have undertaken various restructuring initiatives intended to improve operating margins and continue advancing our ongoing commitment to profitable growth, which have included a workforce reduction, select data center exits, and office space reductions within certain markets. These restructuring actions, or any similar actions taken in the future, could negatively impact our ability to attract, integrate, retain and motivate key employees.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.151,
+   "latest": "\u2022AI-native companies and emerging startups that leverage generative AI and large language models as the core foundation of their architecture, offering highly specialized, autonomous, or automated solutions that may bypass traditional business process workflows or displace established user interfaces;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.438,
+   "latest": "Policies we adopt or choose not to adopt, on social and ethical issues, particularly regarding the development, deployment or use of our products, may be viewed as controversial by employees, customers, potential customers, or regulators who have varied, evolving and oftentimes conflicting expectations. These perceptions have in the past, and may in the future, impact our ability to attract or retain employees and customers and may result in negative publicity or reputational harm. Our decisions about whether to conduct business with potential customers, or whether to continue or expand relationships with existing customers, may also impact our stakeholder relationships and reputation. Actions taken by our customers or employees, including through the use or misuse of our products or technologies for unlawful activities, improper information sharing or other harmful purposes, may result in reputational harm, regulatory scrutiny or legal liability. Regulatory frameworks such as the EU Digital Services Act (\u201cDSA\u201d), the EU AI Act and other rapidly evolving and sometimes conflicting global laws and regulations related to AI, privacy and consumer protection could increase compliance costs, restrict features or data flows, delay launches and expose us to penalties or litigation.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.31,
+   "latest": "We are increasingly building AI into many of our offerings, including generative and agentic AI. As with many technical innovations, AI offerings, such as Agentforce, and our Agentforce 360 Platform present additional risks and challenges that could affect customer adoption and therefore our business. For example, the development and deployment of AI offerings, including those involving information regarding our customers\u2019 customers, raise emerging ethical, legal and operational considerations. If we enable or offer solutions that draw controversy due to their perceived or actual impact on human rights, privacy, employment or other social concerns, we may experience new or heightened governmental or regulatory scrutiny, investigations, enforcement actions, fines or penalties and reputational or competitive harm.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.2,
+   "latest": "As we develop and deploy AI applications in our products and services, including in customer-facing contexts, the speed, scale and complexity of related data processing may increase. AI applications may be targeted or misused, or may perform in ways that are inaccurate, biased, unreliable or otherwise harmful, or that implicate personal or proprietary data in ways that may be difficult to anticipate, detect or control. Such issues could result in regulatory scrutiny, litigation, contractual disputes, loss of customer trust or reputational harm.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.224,
+   "latest": "Inadequate or ineffective AI development, testing, deployment, content labeling, governance, monitoring or oversight, whether by us or others, could result in our AI applications not operating as intended or with reduced functionality, reduced acceptance of our products and services or diminished confidence in the decisions, predictions, analysis or other content that our AI applications produce. Such risks may be heightened as AI applications are integrated into a broader range of our products and services. This could subject us to regulatory scrutiny, competitive harm, legal liability and reputational damage.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.179,
+   "latest": "We may rely in part on third-party models, datasets, cloud infrastructure or other technologies in developing or offering certain AI applications. Our reliance on such third parties exposes us to risks relating to performance, availability, security vulnerabilities, intellectual property claims, licensing restrictions, cost increases or changes in terms of service. If a third-party provider modifies, suspends or terminates access to its models, data or infrastructure, or if such technologies fail to perform as expected, our ability to offer, scale or support certain AI applications may be adversely affected, and we may incur additional costs to mitigate such impacts.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.214,
+   "latest": "The rapid evolution of AI technologies and related regulatory requirements will require the allocation of significant resources to develop, test, monitor and maintain our products and services in order to comply with applicable laws and regulations and to address concerns relating to accuracy, bias, transparency, explainability, security and data provenance. Uncertainty surrounding new and emerging AI applications, including generative AI content creation and AI agents, may require additional investment in compliance programs, governance frameworks, licensing arrangements, documentation, auditing and risk mitigation processes, which may be complex, costly and could impact our profit margins. Moreover,",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.269,
+   "latest": "expansion of our AI capabilities to content generation, including through Agentforce and other generative AI offerings, introduces additional risks and responsibilities.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.264,
+   "latest": "AI technologies may produce content that is inaccurate, misleading, biased, offensive or unsafe, and may implicate privacy, security or intellectual property rights, including through the generation of copyrighted or other protected material. If our customers or others rely on such content to their detriment, or if regulators or rights holders assert claims relating to AI-generated content, we may be exposed to litigation, regulatory investigations, enforcement actions, indemnification obligations, monetary penalties or other liabilities, or reputational harm. Developing, testing and deploying AI technologies may also increase the cost profile of our offerings due to the computing costs required. If we are unable to effectively mitigate these risks, or if our mitigation efforts result in excessive costs, our reputation, business, operating results and financial condition may be adversely affected.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.336,
+   "latest": "These laws continue to evolve and expand, including through the adoption of new comprehensive data protection regimes such as India\u2019s Digital Personal Data Protection Act 2023, and through the introduction of additional implementing rules and regulations in various jurisdictions. As a result, we and our customers may become subject to additional regulatory burdens. New EU laws, including the DSA, the Data Act and the AI Act, have also been adopted and, depending on how they are implemented, interpreted and enforced, may impose additional rules, restrictions or compliance requirements on the development, deployment or use of our products and services, including AI-enabled features.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.443,
+   "latest": "Historically, certain legal frameworks have provided safe harbors to companies that host or transmit content provided by others, including limitations on liability for monetary damages arising from copyright infringement or defamation based on customer-provided content. There is increasing legislative, regulatory and judicial scrutiny of these safe harbors, and ongoing legal efforts to repeal, narrow or limit these protections that were previously available to us. The loss or further erosion of these protections may require us to alter, limit or discontinue certain of our services, or may impose additional contractual terms on customers to mitigate potential liability for customer misconduct.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.429,
+   "latest": "Compliance with these laws and regulations may require us to make changes to our practices, products or services to enable us or our customers to meet applicable legal requirements, and may increase our potential liability exposure through new or higher potential penalties, fines, investigations or litigation, including in connection with data breaches. Privacy and data protection laws and regulations are also subject to differing interpretations and may be inconsistent or conflicting across jurisdictions. These factors have increased scrutiny from customers, particularly those in the public sector and highly regulated industries and may be perceived differently from customer to customer. In addition, we may be subject to increased liability exposure or regulatory scrutiny related to the use of certain technologies associated with the collection, management or processing of data, including the use of cookies and similar technologies. These developments could reduce demand for our services, require us to take on more onerous contractual obligations, restrict our ability to store, transfer and otherwise process data or, in some cases, limit our or our customers\u2019 ability to offer our services in certain locations, deploy our solutions, reach current or prospective customers, or derive insights from customer data on a global basis. For example, statutory damages available through a private right of action for certain data breaches under the CCPA may increase our and our customers\u2019 potential liability exposure and the demands customers place on us.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.399,
+   "latest": "In July 2020, the Court of Justice of the European Union (\u201cCJEU\u201d) invalidated the EU-U.S. Privacy Shield Framework, one of the mechanisms that previously permitted transfers of personal data from the European Economic Area (\u201cEEA\u201d) to the United States. Even though the CJEU decision upheld the use of Standard Contractual Clauses (\u201cSCCs\u201d) as a lawful transfer mechanism, the decision created ongoing uncertainty regarding EU-to-U.S. data transfers. While the EU and U.S. governments have since adopted the EU-U.S. Data Privacy Framework to facilitate such transfers and address the concerns raised by the CJEU, it remains uncertain whether this framework will withstand future legal challenges. As a result, regulators may continue to interpret the CJEU\u2019s decision and the reasoning underlying it as significantly restricting certain cross-border data transfers increasing the cost and complexity of providing our services in certain markets. Certain countries outside of the EEA have enacted or are considering enacting laws that require varying degrees of local data residency or localization. Additionally, recent governmental actions and geopolitical developments have increased the perceived risk that our services, particularly in the EU, could be disrupted, suspended or terminated.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.409,
+   "latest": "Furthermore, the uncertain and evolving regulatory environment and broader trust climate may heighten concerns regarding data privacy, cybersecurity, and artificial intelligence, particularly where advanced analytics or automated functionality is involved, which could cause our customers or their end users to limit the data they provide or their use of our products and services. Even the perception that personal data is not adequately protected or that our products or services do not comply with applicable regulatory requirements could inhibit sales, reduce adoption of our offerings or otherwise adversely affect our business.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.375,
+   "latest": "contracts, refunding or suspending of payments, forfeiture of profits, payment of fines and suspension or debarment from future government business, as well as reputational harm. Additionally, our relationships with certain government entities may result in negative publicity or reputational harm. Furthermore, pressures on and uncertainty regarding the U.S. federal government\u2019s budget and potential changes in budgetary priorities could adversely affect the funding for and purchases of our services by government organizations. The occurrence of any of the foregoing could adversely impact our future sales, costs of doing business and operating results.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.364,
+   "latest": "Global tax developments may have a material impact to our business, cash flows, or financial results. For example, heightened interest in multinationals participating in the digital economy led many countries to adopt Pillar Two, a 15% corporate minimum tax proposed by the Organization for Economic Cooperation and Development (\u201cOECD\u201d). In January 2026, the OECD introduced new guidance including a \"side-by-side safe harbor\" which, if elected, exempts U.S. parented groups from certain provisions of Pillar Two. However, the election does not relieve foreign subsidiaries from certain jurisdiction specific minimum taxes. The guidance will need to be incorporated into local tax legislation to be effective.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "reworded",
+   "score": 0.605,
+   "latest": "In addition to government activity, privacy advocates and industry groups have established or may establish new self-regulatory standards or voluntary certification requirements that customers may expect us to meet. If we are unable to maintain required certifications or comply with such standards, our ability to provide our services to certain customers could be adversely affected. We have also observed increased private enforcement of data protection obligations, including through private actions for alleged noncompliance, which could result in litigation, harm to our business, reputational harm or liability. For example, in 2020 we were named as a defendant in a legal proceeding brought by a Dutch privacy advocacy group (the Privacy Collective) on behalf of certain Dutch citizens alleging violations of the GDPR and Dutch Telecommunications Act. Although the claims were initially dismissed, that decision was later reversed on appeal, and that matter remains pending before the Dutch Supreme Court. Although we believe we have strong defenses in these or similar matters, current or future claims of this nature could cause reputational harm or liability. In addition, a shift in consumers\u2019 data privacy expectations or other social, economic or political developments could impact regulatory enforcement priorities, require our cooperation with regulators and increase the cost of compliance with applicable privacy regulations.",
+   "prior": "In addition to government activity, privacy advocates and other industry groups have established or may establish new self-regulatory standards that may place additional burdens on our ability to provide our services globally. Our customers expect us to meet voluntary certification and other standards established by third parties. If we are unable to maintain these certifications or meet these standards, it could adversely affect our ability to provide our solutions to certain customers and could harm our business. In addition, we have seen a trend toward the private enforcement of data protection obligations, including through private actions for alleged noncompliance, which could harm our business and negatively impact our reputation. For example, in 2020 we were made a party to a legal proceeding brought by a Dutch privacy advocacy group (the Privacy Collective) on behalf of certain Dutch citizens that claims we violated the GDPR and Dutch Telecommunications Act through the processing and sharing of data in connection with our Audience Studio and Data Studio products. In December 2021, the Amsterdam District Court declared the Privacy Collective\u2019s claims against us inadmissible and dismissed the case, however, this ruling was appealed by the Privacy Collective. The appeal hearing took place in the Amsterdam Court of Appeal in February 2024 and the appellate court reversed the district court\u2019s judgment. We have appealed that appellate decision to the Dutch Supreme Court. We were also named as a defendant in a similar lawsuit brought in the UK, which has subsequently been dismissed. Although we believe we have a strong defense for these claims, these or similar future claims could cause reputational harm to our brand or result in liability. In addition, a shift in consumers\u2019 data privacy expectations or other social, economic or political developments could impact the regulatory enforcement of privacy regulations, which could require our cooperation and increase the cost of compliance with the imposed regulations.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.608,
+   "latest": "Further, jurisdictions are increasingly applying existing data privacy, consumer protection and other laws to AI, including emerging AI technologies such as generative AI, and are also enacting, or considering enacting, AI-specific legal frameworks, such as the EU AI Act, and the Utah Artificial Intelligence Policy Act, the Colorado Artificial Intelligence Act and the draft CCPA regulations on automated decision-making technology. As these laws and regulations are implemented, interpreted and enforced, they may impose additional compliance obligations or restrictions on our products, services or business practices. Any failure, or perceived failure, by us to comply with applicable AI-related legal requirements could have an adverse impact on our business.",
+   "prior": "Further, countries and states are applying their data and consumer protection laws to AI, and particularly generative AI, and/or are enacting or considering legal frameworks on AI, such as the Utah Artificial Intelligence Policy Act, the Colorado Artificial Intelligence Act and the draft CCPA regulations on automated decision-making technology. Any failure or perceived failure by us to comply with such requirements could have an adverse impact on our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.62,
+   "latest": "Our business depends, in part, on sales to government organizations, and significant changes in the contracting or fiscal policies of such government organizations could adversely affect our business and operating results. Contracting with federal, state, local and foreign governments or state-owned entities subjects us to various procurement regulations and other requirements relating to these contracts\u2019 formation, administration and performance, and how we engage with government officials. Government contracts may also at times be modified or terminated for convenience. We are from time to time subject to audits, inquiries and investigations relating to our government contracts, which may result in adverse perceptions of our business, reductions in utilization of our services or termination of our contracts without cause and at any time. Additionally, any violations could result in various civil and criminal penalties and administrative sanctions, including termination of",
+   "prior": "Contracting with federal, state, local and foreign governments or state-owned entities subjects us to various procurement regulations and other requirements relating to these contracts\u2019 formation, administration and performance, and how we engage with government officials. We are from time to time subject to audits, inquiries and investigations relating to our government contracts, which may result in adverse perceptions of our business, reductions in utilization of our services or termination of our contracts without cause and at any time. Additionally, any violations could result in various civil and criminal penalties and administrative sanctions, including termination of contracts, refunding or suspending of payments, forfeiture of profits, payment of fines and suspension or debarment from future government business, as well as reputational harm. Additionally, our contracting with certain government entities may result in negative publicity or reputational harm. Any of these risks related to contracting with governmental entities could adversely impact our future sales, costs of doing business and operating results.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.625,
+   "latest": "\u2022permit the Board to make, alter or repeal our bylaws; and",
+   "prior": "\u2022provide that the Board is expressly authorized to make, alter or repeal our bylaws; and",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.63,
+   "latest": "We may face greater costs, longer sales cycles, greater competition and less predictability in completing some of our sales to large enterprise customers, including governmental entities and customers in regulated industries. In these market segments, the customer\u2019s decision to use our services is often an enterprise-wide decision and may require us to provide greater levels of education regarding the use and benefits of our services, as well as address other concerns, such as heightened privacy and data protection requirements.",
+   "prior": "As we target more of our sales efforts at larger enterprise customers, including governmental entities, and specific industries, such as financial services and healthcare and life sciences, we may face greater costs, longer sales cycles, greater competition and less predictability in completing some of our sales. In these market segments, the customer\u2019s decision to use our services is often an enterprise-wide decision and, if so, may require us to provide greater levels of education regarding the use and benefits of our services, as well as addressing concerns regarding privacy and data protection laws and regulations of prospective customers with international operations or whose own customers operate internationally.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.63,
+   "latest": "There are also various statutes, regulations and regulatory rulings governing direct email marketing and text messaging, including the Telephone Consumer Protection Act (\u201cTCPA\u201d) and related Federal Communication Commission orders, which impose significant restrictions on the use of telephone calls and text messages to mobile telephone numbers without prior consent. We have been, and may in the future be, subject to class action and individual lawsuits alleging that one of our businesses or customers violated the TCPA or similar communications-based laws. A determination that we or our customers failed to comply with such requirements could expose us to significant statutory damages or other liabilities that could, individually or in the aggregate, materially harm our business. In addition, many jurisdictions across the world are considering, or have begun implementing, changes to antitrust and competition laws, regulations or interpretative positions intended to enhance competition in digital markets or address practices perceived to be anticompetitive. These developments may result in new or expanded legal or regulatory obligations that require changes to our business practices, increased compliance costs, or other measures that could adversely affect our business and operating results.",
+   "prior": "There are various statutes, regulations and rulings relevant to direct email marketing and text-messaging, including the Telephone Consumer Protection Act (\u201cTCPA\u201d) and related Federal Communication Commission orders, which impose significant restrictions on the ability to utilize telephone calls and text messages to mobile telephone numbers as a means of communication, when the prior consent of the person being contacted has not been obtained. We have been, and may in the future be, subject to one or more class-action lawsuits, as well as individual lawsuits, containing allegations that one of our businesses or customers violated the TCPA. A determination that we or our customers violated the TCPA or other communications-based statutes could expose us to significant damage awards that could, individually or in the aggregate, materially harm our business. In addition, many jurisdictions across the world are currently considering, or have already begun implementing, changes to antitrust and competition laws, regulations or interpretative positions to enhance competition in digital markets and address practices by certain digital platforms that they perceive to be anticompetitive. These regulatory efforts could result in laws, regulations or interpretative positions that may require us to change certain of our business practices, undertake new compliance obligations or otherwise may have an adverse impact on our business and results.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.632,
+   "latest": "\u2022potential identified or unknown security vulnerabilities in acquired products or technologies that expose us to additional cybersecurity risks, delay integration into our service offerings, or create challenges in increasing or maintaining the security standards of the acquired technologies;",
+   "prior": "\u2022potential identified or unknown security vulnerabilities in acquired products that expose us to additional security risks or delay our ability to integrate the product into our service offerings, as well as difficulties in increasing or maintaining the security standards for acquired technology;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.632,
+   "latest": "Geopolitical crises, natural disasters or other catastrophic events have in the past and may in the future cause damage or disruption to our people, operations, international commerce and the global economy, and thus could have a strong negative effect on us. Our business operations, as well as the business operations of our customers and third-party providers or suppliers that we rely on, are subject to interruption by geopolitical crises, natural disasters, fire, power or water shutoffs or shortages, telecommunications failures, terrorist attacks, acts of violence, political and/or civil unrest, acts of war or other military actions, actual or threatened public health emergencies and other events beyond our control. For example, the occurrence of regional conflicts, epidemics or a global pandemic have in the past and may in the future materially affect how we and our customers operate our businesses, as well as our operating results and cash flows. Although we maintain crisis management and disaster response plans, if such catastrophic events occur it could make it difficult or impossible for us to deliver our services to our customers or negatively impact demand for our services, which could materially and adversely affect our financial condition and operating results.",
+   "prior": "Geopolitical crises, natural disasters or other catastrophic events have in the past and may in the future cause damage or disruption to our people, operations, international commerce and the global economy, and thus could have a strong negative effect on us. Our business operations, the business operations of third-party providers or suppliers that we rely on to conduct our business and the business operations of our customers are subject to interruption by geopolitical crises, natural disasters, fire, power or water shutoffs or shortages, telecommunications failures, terrorist attacks, acts of violence, political and/or civil unrest, acts of war or other military actions, actual or threatened public health emergencies and other events beyond our control.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.633,
+   "latest": "\u2022Any breaches in our security measures or those of our third-party data center providers, cloud computing platform providers, customers, partners, or other third-party vendors, or the underlying Internet infrastructure that cause unauthorized access to, disclosure, alteration, corruption, destruction or loss of customer data, our data or our IT systems, or disruption of authorized access thereto.",
+   "prior": "\u2022Any breaches in our security measures or those of our third-party data center hosting facilities, cloud computing platform providers or third-party service partners, or the underlying infrastructure of the Internet that cause unauthorized access to a customer\u2019s data, our data or our IT systems, or the blockage or disablement of authorized access to our services.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.634,
+   "latest": "As of January 31, 2026, we had a substantial level of outstanding debt, including our Senior Notes. We are also party to the Revolving Loan Credit Agreement, which provides for our $5.0 billion Credit Facility, as well as the Informatica Credit Agreements. Although there were no outstanding borrowings under the Credit Facility as of January 31, 2026, we may use the proceeds of future borrowings under the Credit Facility for general corporate purposes. In November 2025, we borrowed the full $6.0 billion available under the Informatica Credit Agreements to finance a portion of the cash consideration for our acquisition of Informatica, repay existing indebtedness of Informatica and its subsidiaries, and pay related fees, costs, and expenses.",
+   "prior": "As of January 31, 2025, we had a substantial level of outstanding debt, including our Senior Notes. We are also party to the Revolving Loan Credit Agreement, which provides for our $5.0 billion Credit Facility. Although there were no outstanding borrowings under the Credit Facility as of January 31, 2025, we may use the proceeds of future borrowings under the Credit Facility for general corporate purposes.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.639,
+   "latest": "We are subject to income taxes in the United States and various other jurisdictions. Significant judgment is often required in the determination of our worldwide provision for income taxes. Our effective tax rate could be impacted by changes in our earnings and losses in countries with differing statutory tax rates, changes in operations, changes in non-deductible expenses, changes in the tax effects of stock-based compensation expense, changes in the valuation of deferred tax assets and liabilities and our ability to utilize them, the applicability of withholding taxes, effects from acquisitions and changes in accounting principles and tax laws. Any changes, ambiguity or uncertainty in taxing jurisdictions\u2019 administrative interpretations, decisions, policies and positions could also materially impact our income tax liabilities. For example, as a result of the One Big Beautiful Bill Act (\u201cOBBBA\u201d), we could be subject to Corporate Alternative Minimum Tax (\u201cCAMT\u201d). While certain changes brought forth by the OBBBA, notably, the immediate deduction of domestic research and development expenditures favorably impact our cash flows from operating activities, our tax provision may be adversely impacted to the extent additional clarification or interpretive guidance related to the OBBBA is released, or if there are changes to our valuation allowance assessment related to CAMT.",
+   "prior": "We are subject to income taxes in the United States and various other jurisdictions. Significant judgment is often required in the determination of our worldwide provision for income taxes. Our effective tax rate could be impacted by changes in our earnings and losses in countries with differing statutory tax rates, changes in operations, changes in non-deductible expenses, changes in the tax effects of stock-based compensation expense, changes in the valuation of deferred tax assets and liabilities and our ability to utilize them, the applicability of withholding taxes, effects from acquisitions and changes in accounting principles and tax laws. Any changes, ambiguity or uncertainty in taxing jurisdictions\u2019 administrative interpretations, decisions, policies and positions could also materially impact our income tax liabilities.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.641,
+   "latest": "Our ability to acquire other businesses or technologies, or integrate acquired businesses effectively, may be impaired by trade tensions and increased global scrutiny of foreign investments and acquisitions in the technology sector. Governments may continue to adopt or tighten restrictions of this nature, some of which may apply to acquisitions or integrations of businesses by us, and such restrictions or government actions could negatively impact our business and financial results.",
+   "prior": "Our ability to acquire other businesses or technologies, or integrate acquired businesses effectively, may be impaired by trade tensions and increased global scrutiny of foreign investments and acquisitions in the technology sector. For example, several countries, including the United States and countries in Europe and the Asia-Pacific region, are considering or have adopted restrictions of varying kinds on transactions involving foreign investments and acquisitions. Antitrust authorities in a number of countries have also reviewed acquisitions in the technology industry with increased scrutiny. Governments may continue to adopt or tighten restrictions of this nature, some of which may apply to acquisitions or integrations of businesses by us, and such restrictions or government actions could negatively impact our business and financial results.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.647,
+   "latest": "Due to the unpredictability of future general economic and financial market conditions, we may not be able to realize our projected revenue growth plans. We plan our expense and investment levels based on estimates of future revenue and future anticipated rate of growth. We may not be able to adjust our spending appropriately if the addition of new subscriptions or the renewals of existing subscriptions fall short of our expectations, and unanticipated events may cause us to incur expenses beyond what we anticipated. A portion of our expenses may also be fixed in nature for some minimum amount of time, such as with costs capitalized to obtain revenue contracts, data center and infrastructure service contracts or office leases, so it may not be possible to reduce costs in a timely manner, or at all, without the payment of fees to exit certain obligations early. Additionally, if sales through indirect channels or for consumption-based product offerings increase, this may lead to greater difficulty in forecasting revenue and anticipated rate of growth. As a result, our revenues, operating results and cash flows may",
+   "prior": "Due to the unpredictability of future general economic and financial market conditions, including from the global economic impact of ongoing conflicts, such as the war in Ukraine and the regional conflict in the Middle East; the pace of change and innovation in enterprise cloud computing services; the impact of foreign currency exchange rate fluctuations; uncertainty regarding changes in trade policy; changing interest rates and inflation; the growing complexity of our business, including the use of multiple pricing and packaging models and the increasing amount of revenue from term software license sales; and our increasing focus on enterprise cloud computing services, we may not be able to realize our projected revenue growth plans. We plan our expense and investment levels based on estimates of future revenue and future anticipated rate of growth. We may not be able to adjust our spending appropriately if the addition of new subscriptions or the renewals of existing subscriptions fall short of our expectations, and unanticipated events may cause us to incur expenses beyond what we anticipated. A portion of our expenses may also be fixed in nature for some minimum amount of time, such as with costs capitalized to obtain revenue contracts, data center and infrastructure service contracts or office leases, so it may not be possible to reduce costs in a timely manner, or at all, without the payment of fees to exit certain obligations early. Additionally, if sales through indirect channels or for consumption-based product offerings increase, this may lead to greater difficulty in forecasting revenue and anticipated rate of growth. As a result, our revenues, operating results and cash flows may fluctuate significantly on a quarterly basis and revenue growth rates may not be sustainable and may decline in the future. If we are not able to provide continued operating margin expansion, our business could be harmed and the market price of our common stock could decline.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.656,
+   "latest": "Regulation related to the provision of services over the Internet continues to evolve, as federal, state and foreign governments adopt new, or modify existing, laws and regulations addressing data privacy, cybersecurity, data protection, data sovereignty and the collection, storage, hosting, transfer, use and other processing of data. The volume, complexity and scope of these regulatory requirements may continue to increase, including in response to heightened geopolitical tensions. In some cases, data privacy laws and regulations, such as the EU\u2019s General Data Protection Regulation (\u201cGDPR\u201d), impose obligations directly on us as both a data controller and a data processor, as well as on many of our customers. In addition, domestic data privacy laws, such as the California Consumer Privacy Act, as amended by the California Privacy Rights Act (\u201cCCPA\u201d), and similar laws that have passed, gone into effect or are being considered in numerous other U.S. states, impose obligations on us and many of our customers, potentially as both a covered business and service provider.",
+   "prior": "Regulation related to the provision of services over the Internet is evolving, as federal, state and foreign governments continue to adopt new, or modify existing, laws and regulations addressing data privacy, cybersecurity, data protection, data sovereignty and the collection, processing, storage, hosting, transfer and use of data, generally. In some cases, data privacy laws and regulations, such as the EU\u2019s General Data Protection Regulation (\u201cGDPR\u201d), impose obligations directly on us as both a data controller and a data processor, as well as on many of our customers. In addition, domestic data privacy laws, such as the California Consumer Privacy Act as amended by the California Privacy Rights Act (\u201cCCPA\u201d), and laws that have recently passed and/or gone into effect in many other states similarly impose new obligations on us and many of our customers, potentially as both a covered business and service provider. These laws continue to evolve, including, for example, India\u2019s Digital Personal Data Protection Act 2023, and as various jurisdictions introduce similar proposals, which often include subsequent rules and regulation, we and our customers become subject to additional regulatory burdens. New EU laws, including the DSA, the Data Act and the AI Act, may impose additional rules and restrictions on the use of our products and services.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.658,
+   "latest": "As we scale our operations, the volume and nature of data processed by our offerings continue to evolve, including as a result of the deployment of AI technologies, and our infrastructure capacity requirements, including network capacity, computing power and energy requirements, may increase as a result. Additionally, increased energy consumption, including as a result of AI adoption, climate-related events, energy market volatility, and power grid disruptions may increase the operational costs related to inputs across our value chain, including for data centers. If we experience significant strains on our data center capacity, whether due to insufficient infrastructure capacity or for other reasons outside of our control, our customers could experience performance degradation or service outages that may subject us to financial liabilities, result in customer losses, subject us to litigation and harm our reputation and business. As we add data centers and capacity and continue to move to cloud computing platform providers, we move or transfer our data and our customers\u2019 data from time to time. Despite precautions taken during this process, any unsuccessful data transfers may impair the delivery of our services, which may damage our business.",
+   "prior": "As we scale our operations, the amount and type of information transferred on our offerings continues to evolve, including as a result of the deployment of AI technologies, and our infrastructure capacity requirements, including network capacity and computing power, may increase as a result. If we do not accurately plan for our infrastructure capacity requirements and we experience significant strains on our data center capacity, our customers could experience performance degradation or service outages that may subject us to financial liabilities, result in customer losses and harm our reputation and business. As we add data centers and capacity and continue to move to cloud computing platform providers, we move or transfer our data and our customers\u2019 data from time to time. Despite precautions taken during this process, any unsuccessful data transfers may impair the delivery of our services, which may damage our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.667,
+   "latest": "\u2022Volatility in our stock price and associated litigation.",
+   "prior": "\u2022Volatility in the market price of our common stock and associated litigation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.667,
+   "latest": "We have in the past and may in the future identify defects in or experience disruptions to our services. Such issues may arise in a variety of circumstances, including from customers using our services in unanticipated ways that disrupt access for other customers; from employee, contractor or other third-party action or inaction; or from the complexity of our services, which incorporate a variety of hardware, proprietary software and third-party and open-source software. Across the industry, cloud services frequently contain undetected errors when first introduced or when new versions or enhancements are released.",
+   "prior": "We have in the past and may in the future find defects in or experience disruptions to our services. Such issues may arise in a variety of circumstances, including due to our customers using our services in unanticipated ways that may cause a disruption in services for other customers attempting to access their data; as a result of employee, contractor or other third-party action or inaction; or due to the complexity of our services, which incorporate a variety of hardware, proprietary software and third-party and open-source software. Across the industry, cloud services frequently contain undetected errors when first introduced or when new versions or enhancements are released. We may also encounter difficulties integrating acquired or licensed technologies into our services and in augmenting the technologies we use to meet quality standards that are consistent with our brand and reputation, which may result in our services containing errors or defects.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.667,
+   "latest": "As part of our business strategy, we periodically acquire complementary businesses, joint ventures, services and technologies and intellectual property rights. We continue to evaluate such opportunities and expect to make such acquisitions and other transactions and arrangements in the future, which may involve numerous risks and could create unforeseen operating difficulties and expenditures, including:",
+   "prior": "As part of our business strategy, we periodically acquire complementary businesses, joint ventures, services and technologies and intellectual property rights. We continue to evaluate such opportunities and expect to make such acquisitions in the future.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.676,
+   "latest": "Since our customers rely on our products and services for important aspects of their operations, errors, defects, service disruptions or other performance issues have in the past adversely impacted our customers and could do so in the future. As a result, customers could elect to not renew their services, delay or withhold payment or make warranty or other claims against us. Such outcomes could reduce future sales, increase in our allowance for doubtful accounts, increase collection cycles and expose us to litigation and related expenses.",
+   "prior": "Since our customers use our services for important aspects of their business, errors, defects, disruptions in service or other performance problems have in the past adversely impacted our customers\u2019 businesses and could do so in the future. As a result, customers could elect to not renew our services or delay or withhold payment to us. We could also lose future sales or customers may make warranty or other claims against us, which could result in an increase in our allowance for doubtful accounts, an increase in collection cycles for accounts receivable or the expense and risk of litigation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.677,
+   "latest": "\u2022challenges converting the acquired company\u2019s revenue recognition policies and forecasting the related revenues, including both consumption- and subscription-based revenues and term software license revenue;",
+   "prior": "\u2022challenges converting the acquired company\u2019s revenue recognition policies and forecasting the related revenues, including both consumption- and subscription-based revenues and term software license revenue, as well as appropriate allocation of the customer consideration to the individual deliverables;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.679,
+   "latest": "If we fail to protect our intellectual property rights adequately, our competitors may gain access to our technology, affecting our brand, causing us to incur significant expenses and harming our business. Any of our patents, trademarks or other intellectual property rights may be challenged by others or invalidated through administrative process or litigation. While we have many U.S. patents and pending U.S. and international patent applications, we may be unable to obtain patent protection for the technology covered in our patent applications or the patent protection may not be obtained quickly enough to meet our business needs. In addition, our existing patents and any patents issued in the future may not provide us with competitive advantages, or may be successfully challenged by third parties. Similar uncertainty applies to our U.S. and international trademark registrations and applications. Furthermore, legal standards relating to the validity, enforceability and scope of protection of intellectual property rights are uncertain, and we also may face proposals to change the scope of protection for some intellectual property rights in the U.S. and elsewhere. Additionally, the intellectual property ownership and license rights, including copyright, surrounding AI technologies, which we are increasingly building into our product offerings, has not been fully addressed by U.S. courts or other federal or state laws or regulations, and some U.S. governmental entities and courts have expressed the view that U.S. copyright and patent protection should be limited to protecting inventions and works of authorship created by humans. If this position becomes widely accepted, intellectual property ownership and license rights, including copyright, may be limited, or not available at all, for inventions or works developed in part or wholly by AI technologies. Furthermore, the use or adoption of AI technologies in our products and services may expose us to copyright infringement or other intellectual property misappropriation claims related to AI training or output. Effective patent, trademark, copyright and trade secret protection may not be available to us in every country in which our services are available and legal changes and uncertainty in various countries\u2019 intellectual property regimes may result in making conduct that we believe is lawful to be deemed violative of others\u2019 rights. The laws of some foreign countries may not be as protective of intellectual property rights as those in the U.S., and mechanisms for enforcement of intellectual property rights may be inadequate. Also, our involvement in standard-setting activity, our contribution to open source projects, various competition law regimes or the need to obtain licenses from others may require us to license our intellectual property in certain circumstances. Accordingly, despite our efforts, we may be unable to prevent third parties from using our intellectual property.",
+   "prior": "advantages, or may be successfully challenged by third parties. Similar uncertainty applies to our U.S. and international trademark registrations and applications. Furthermore, legal standards relating to the validity, enforceability and scope of protection of intellectual property rights are uncertain, and we also may face proposals to change the scope of protection for some intellectual property rights in the U.S. and elsewhere. Additionally, the intellectual property ownership and license rights, including copyright, surrounding AI technologies, which we are increasingly building into our product offerings, has not been fully addressed by U.S. courts or other federal or state laws or regulations, and the use or adoption of AI technologies in our products and services may expose us to copyright infringement or other intellectual property misappropriation claims related to AI training or output. Effective patent, trademark, copyright and trade secret protection may not be available to us in every country in which our services are available and legal changes and uncertainty in various countries\u2019 intellectual property regimes may result in making conduct that we believe is lawful to be deemed violative of others\u2019 rights. The laws of some foreign countries may not be as protective of intellectual property rights as those in the U.S., and mechanisms for enforcement of intellectual property rights may be inadequate. Also, our involvement in standard-setting activity, our contribution to open source projects, various competition law regimes or the need to obtain licenses from others may require us to license our intellectual property in certain circumstances. Accordingly, despite our efforts, we may be unable to prevent third parties from using our intellectual property.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.68,
+   "latest": "\u2022A more time-consuming and expensive sales cycle, pricing pressure and implementation and configuration challenges for sales efforts to larger enterprise customers.",
+   "prior": "\u2022A more time-consuming and expensive sales cycle, pricing pressure and implementation and configuration challenges as we target more of our sales efforts at larger enterprise customers.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.686,
+   "latest": "Any adverse determination or settlement could prevent us from offering our services to others, could be material to our financial condition or cash flows, or both, or could otherwise adversely affect our current or future operating results, including our results of operations or cash flows in a particular period.",
+   "prior": "Any adverse determination or settlement could prevent us from offering our services to others, could be material to our financial condition or cash flows, or both, or could otherwise adversely affect our operating results, including our operating cash flow in a particular period. In addition, depending on the nature and timing of any such dispute, an unfavorable resolution of a legal matter could materially affect our current or future results of operations or cash flows in a particular period.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.689,
+   "latest": "Sales to larger enterprise customers may involve more time-consuming and expensive sales cycles, pricing pressure and implementation and configuration challenges, and, for some complex transactions, delayed revenue recognition, all of which could harm our business and operating results.",
+   "prior": "As more of our sales efforts are targeted at larger enterprise customers, our sales cycle may become more time-consuming and expensive, we may encounter pricing pressure and implementation and configuration challenges, and we may have to delay revenue recognition for some complex transactions, all of which could harm our business and operating results.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.7,
+   "latest": "\u2022regulatory challenges from antitrust or other regulatory authorities that may block, delay or impose conditions on the completion of transactions or the integration of acquired operations;",
+   "prior": "\u2022regulatory challenges from antitrust or other regulatory authorities that may block, delay or impose conditions (such as divestitures, ownership or operational restrictions or other structural or behavioral remedies) on the completion of transactions or the integration of acquired operations;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.7,
+   "latest": "\u2022prohibit stockholder action by written consent, requiring all stockholder actions to be taken at a stockholder meeting;",
+   "prior": "\u2022prohibit stockholder action by written consent, which requires all stockholder actions to be taken at a meeting of our stockholders;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.703,
+   "latest": "\u2022our limited control over our customers, partners, and third-party vendors (including those authorized by customers to access their data), or over the processing of data by such third parties, which may limit our ability to maintain the integrity or security of such transmissions or processing.",
+   "prior": "\u2022our limited control over our customers or third-party technology providers (including those authorized by customers to access their data), or the processing of data by third-party technology providers, which may not allow us to maintain the integrity or security of such transmissions or processing.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.714,
+   "latest": "\u2022operational and financial difficulties and strains on resources in integrating acquired operations, technologies, services, platforms and personnel (including cultural integration and retention of employees);",
+   "prior": "\u2022operational and financial difficulties and strains on resources in integrating acquired operations, technologies, services, platforms and personnel;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.719,
+   "latest": "Provisions in our governing documents and Delaware law might discourage, delay or prevent a change of control of the Company or changes in our management and, therefore, depress our stock price.",
+   "prior": "Provisions in our amended and restated certificate of incorporation and bylaws and Delaware law might discourage, delay or prevent a change of control of the Company or changes in our management and, therefore, depress the market price of our common stock.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.731,
+   "latest": "Social, ethical, and regulatory issues, including the development, deployment, use or capabilities of AI in our offerings, may result in reputational harm, legal liability and increased compliance costs.",
+   "prior": "Social and ethical issues, including the use or capabilities of AI in our offerings, may result in reputational harm and liability.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.736,
+   "latest": "The hardware, software, data and cloud computing platforms that we rely on, including, for example, the large language models leveraged in our AI offerings, may not continue to be available at reasonable prices, on commercially reasonable terms or at all. Any loss of the right to use such hardware, software, data or cloud computing platforms could significantly increase our expenses and disrupt or delay the provision of our services until equivalent technology is either developed internally or obtained from third parties and integrated into our systems. There can be no assurance that such replacement technology would be available or implemented in a timely manner or at all.",
+   "prior": "The hardware, software, data and cloud computing platforms that we rely on, including, for example, the large language models leveraged in our AI offerings, may not continue to be available at reasonable prices, on commercially reasonable terms or at all. Any loss of the right to use any of these hardware, software, data or cloud computing platforms could significantly increase our expenses and disrupt or otherwise result in delays in the provisioning of our services until equivalent technology is either developed by us, or, if available, is identified, obtained through purchase or license and integrated into our services, and no assurance can be provided that such equivalent technology would be developed or obtained in a timely manner or at all.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.747,
+   "latest": "Equality and sustainability are core values of the Company. In furtherance of these values, we have in the past and may in the future establish and disclose quantitative and qualitative statements related to equality and sustainability matters, which are subject to numerous risks and dependencies. The proliferation of regulations and guidance addressing climate, human capital and other topics at the regional, state and national levels has required and may continue to require significant effort and resources, and our practices, processes and controls may not ensure compliance with evolving standards. Further, various regulations or guidance may conflict with each other, making universal compliance challenging as a multinational company, and our status as a government contractor in various jurisdictions, including but not limited to the U.S. where we are headquartered, may also result in greater exposure or differentiated obligations or requirements with which we would seek to comply. The standards and frameworks for tracking and reporting on these matters continue to evolve, and our use, interpretation or application of such frameworks and standards may change from time to time or differ from those of other companies, which may result in a lack of consistent or meaningful comparative data from period to period or between Salesforce and other companies. In addition, our practices and disclosures may not satisfy, appropriately respond to the concerns of or be supported by all investors, customers, partners, regulators, enforcement authorities or other stakeholders, whose expectations and requirements are evolving, varied, and oftentimes conflicting. Any violation of, non-compliance with or failure to meet such expectations or requirements, or negative publicity related to our practices or disclosures, could result in harm to our reputation, our ability to attract or retain employees, and our attractiveness as an investment, business partner, acquiror or service provider, could expose us to increased scrutiny or to regulatory or enforcement actions or litigation, and could cause us to incur increased costs to address or defend against such actions.",
+   "prior": "Equality and sustainability are core values of the Company. In furtherance of these values, we have in the past and may in the future establish and disclose quantitative and qualitative statements related to ESG matters, which are aspirational and subject to numerous risks and dependencies. The proliferation of regulations addressing climate, human capital and other ESG topics at the regional, state, national and international levels has required and may continue to require significant effort and resources, and our practices, processes and controls may not ensure compliance with evolving standards. Further, various regulations may conflict with each other, making universal compliance challenging as a multinational company, and our status as a government contractor in various jurisdictions, including but not limited to the U.S. where we are headquartered, may also result in greater exposure or differentiated obligations or requirements with which we would seek to comply. The standards and frameworks for tracking and reporting on ESG matters continue to evolve, and our use, interpretation or application of such frameworks and standards may change from time to time or differ from those of other companies, which may result in a lack of consistent or meaningful comparative data from period to period or between Salesforce and other companies. In addition, our ESG practices and disclosures may not satisfy, appropriately respond to the concerns of or be supported by all investors, customers, partners, regulators, enforcement authorities or other stakeholders (including those in support of and those in",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.758,
+   "latest": "While we seek to mitigate our business risks associated with climate change by establishing appropriate environmental programs and partnering with organizations who are focused on mitigating their own climate-related risks, there are inherent climate-related risks where our business is conducted. In particular, increased energy consumption, including as a result of AI-related growth, climate-related events, energy market volatility, and power grid disruptions, may increase the operational costs related to inputs across our value chain, including for data centers. Any of our primary locations may be vulnerable to the adverse effects of climate change. For example, our offices globally are projected to continue to experience climate-related events at increased frequency, including drought, water scarcity, heat waves, cold waves, flooding, wildfires and resultant air quality impacts and power shutoffs. These events in turn have impacts on inflation risks, the cost and availability of insurance, food security, water security (including for water availability for data center cooling), energy security and on our employees\u2019 health, productivity and well-being. Changing market dynamics, global policy developments and the increasing frequency and impact of extreme weather events on critical infrastructure in the United States and elsewhere have the potential to disrupt our business, as well as the business of the companies we invest in, third-party providers or suppliers that we rely on, and our customers, and may cause us to experience higher attrition, losses and additional costs to maintain or resume operations.",
+   "prior": "While we seek to mitigate our business risks associated with climate change by establishing appropriate environmental programs and partnering with organizations who are also focused on mitigating their own climate-related risks, there are inherent climate-related risks where our business is conducted. Any of our primary locations may be vulnerable to the adverse effects of climate change. For example, our offices globally have historically experienced, and are projected to continue to experience, climate-related events at an increasing frequency, including drought, water scarcity, heat waves, cold waves, flooding, wildfires and resultant air quality impacts and power shutoffs associated with climate-related events. These events in turn have impacts on inflation risks, the cost and availability of insurance, food security, water security (including for water availability for data center cooling), energy security and on our employees\u2019 health, productivity and well-being. Furthermore, it is more difficult to mitigate the impact of these events on our employees working remotely or at client sites. Changing market dynamics, global policy developments and the increasing frequency and impact of extreme weather events on critical infrastructure in the United States and elsewhere have the potential to disrupt our business, the business of companies we invest in, the business of third-party providers or suppliers that we rely on to conduct our business and the business of our customers, and may cause us to experience higher attrition, losses and additional costs to maintain or resume operations. In particular, climate-related events, energy market volatility, and power grid disruptions may increase the operational costs related to inputs across our value chain, including for data centers. Perceived associations with data centers\u2019 growing energy demand or data center/AI-related changes to existing environmental pledges in certain jurisdictions may also result in increased targeting of our sites and operations by activists. Additionally, failure to uphold, meet or make timely forward progress against our public commitments and goals related to climate action could adversely impact the resilience of our business to the impacts of climate-related events.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.765,
+   "latest": "Our stock price is likely to be volatile and could subject us to litigation.",
+   "prior": "The market price of our common stock is likely to be volatile and could subject us to litigation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.772,
+   "latest": "Our future success depends in part on our ability to sell additional features and services, more subscriptions or enhanced editions of our services to our current customers. This may also require increasingly sophisticated and costly sales efforts that are targeted at senior management. Similarly, the rate at which our customers purchase new or enhanced services depends on a",
+   "prior": "Our future success also depends in part on our ability to sell additional features and services, more subscriptions or enhanced editions of our services to our current customers. This may also require increasingly sophisticated and costly sales efforts that are targeted at senior management. Similarly, the rate at which our customers purchase new or enhanced services depends on a number of factors, including general economic conditions and customer receptiveness to any price changes related to these additional features and services.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.777,
+   "latest": "We have experienced and may in the future experience defects in our, our customers\u2019, or third-party vendors\u2019 products and components, which may create vulnerabilities that inadvertently permit unauthorized access to protected customer data. We can provide no assurance that such defects or vulnerabilities will not occur in the future, have a material adverse effect on our business or subject us to substantial liability. Vulnerabilities in open-source, proprietary or third-party products and components can persist even after security patches have been issued if updates are not timely implemented or if threat actors exploit vulnerabilities before remediation is complete. In some cases, vulnerabilities may not be immediately detected, which may make it difficult to recover critical services and lead to damaged assets.",
+   "prior": "We have experienced and may in the future experience defects in our products that create vulnerabilities that inadvertently permit access to protected customer data. We can provide no assurance that such product defects or other vulnerabilities will not occur in the future, have a material adverse effect on our business or subject us to substantial liability. Vulnerabilities in open source or any proprietary or third-party product can persist even after security patches have been issued if customers have not installed the most recent updates, or if the attackers exploited the vulnerabilities before patching was complete. In some cases, vulnerabilities may not be immediately detected, which may make it difficult to recover critical services and lead to damaged assets.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.777,
+   "latest": "If we are unable to develop enhancements to, and new features for, our existing or new services that keep pace with rapid technological developments, our business could be harmed. The success of enhancements, new features and services depends on several factors, including its timely completion and introduction and market acceptance, as well as our ability to integrate all our product and service offerings and develop adequate selling capabilities in new markets. Failure in this regard may significantly impair our revenue growth as well as negatively impact our operating results if the additional costs are not offset by additional revenues. In addition, because our services are designed to operate over various network technologies and on a variety of mobile devices, operating systems and computer hardware and software platforms, we need to continuously modify and enhance our services to keep pace with changes in these technologies, as well as continue to maintain and support our services on legacy systems. We may not be successful in developing these modifications and enhancements or in bringing them to market timely.",
+   "prior": "If we are unable to develop enhancements to, and new features for, our existing or new services that keep pace with rapid technological developments, our business could be harmed. The success of enhancements, new features and services depends on several factors, including its timely completion, introduction and market acceptance, as well as our ability to integrate all of our product and service offerings and develop adequate selling capabilities in new markets. Failure in this regard may significantly impair our revenue growth as well as negatively impact our operating results if the additional costs are not offset by additional revenues. In addition, because our services are designed to operate over various network technologies and on a",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.782,
+   "latest": "Our efforts to expand our current service offerings may not succeed and may reduce our revenue growth rate. In addition, the markets and monetization strategies for certain offerings, including Agentforce and Data 360, remain relatively new and uncertain and our expansion into such offerings, and related investments, may present additional risks and challenges. For example, we offer certain products, including Agentforce and Data 360, through a consumption-based business model and may increase the number of products through which we do so. We have limited experience with determining optimal pricing for our consumption-based contracts and may have lower levels of customer consumption of our products than we expect which may",
+   "prior": "Our efforts to expand our current service offerings may not succeed and may reduce our revenue growth rate. In addition, the markets and monetization strategies for certain offerings, including Agentforce and Data Cloud, remain relatively new and uncertain and as a result our expansion into such offerings, and related investments, may present additional risks and challenges. For example, we offer certain products, including Agentforce and Data Cloud, through a consumption-based business model and may increase the number of products through which we do so. We have limited experience with determining optimal pricing for our consumption-based contracts. Additionally, due to customer flexibility in the timing of their consumption, we could have lower levels of customer consumption of our products than we expect which may result in suboptimal pricing for consumption-based contracts. Further, the introduction of future platform changes and upgrades may not result in long term revenue growth.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.789,
+   "latest": "Our success depends substantially upon the continued services of our executive officers and other key members of management, particularly our chief executive officer. We are also substantially dependent on existing development and operations personnel because of the complexity of our services and technologies. Our executive officers, key management, and development and operations personnel could terminate their employment with us at any time. Effective succession planning is important to our long-term success, and changes in our management team or the loss of one or more of our key employees or groups of employees could seriously harm our business.",
+   "prior": "Our success depends substantially upon the continued services of our executive officers and other key members of management, particularly our chief executive officer. We are also substantially dependent on the continued service of our existing development and operations personnel because of the complexity of our services and technologies. Our executive officers, key management, development or operations personnel could terminate their employment with us at any time. Effective succession planning for management is important to our long-term success, and changes in our management team resulting from the hiring, departure or realignment of executives may be disruptive to our business. If we do not develop adequate succession planning for our key personnel, the loss of one or more of our key employees or groups of employees could seriously harm our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.791,
+   "latest": "We continue to experience significant growth in our customer base, including through acquisitions, which has placed a strain on our management, administrative, operational and financial infrastructure. We anticipate that significant additional investments, including in human capital software, agentic AI and other technologies, will be required to scale our operations and increase productivity, address the needs of our customers, develop and enhance our services, expand into new geographic areas and support continued growth. These investments will increase our cost base, making it more difficult to offset any future revenue shortfalls by reducing expenses in the short term. We may not be able to make these investments as quickly or effectively as necessary to successfully scale our operations.",
+   "prior": "We continue to experience significant growth in our customer base, including through acquisitions, which has placed a strain on and in the future may strain our management, administrative, operational and financial infrastructure. We anticipate that significant additional investments, including in human capital software, as well as leveraging agentic AI and other technologies, will be required to scale our operations and increase productivity, to address the needs of our customers, to further develop and enhance our services, to expand into new geographic areas and to scale with our overall growth. These investments will increase our cost base, making it more difficult for us to offset any future revenue shortfalls by reducing expenses in the",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.8,
+   "latest": "\u2022Provisions in our governing documents and Delaware law that might discourage, delay or prevent a change of control of the Company or changes in our management.",
+   "prior": "\u2022Provisions in our certificate of incorporation and bylaws and Delaware law that might discourage, delay or prevent a change of control of the Company or changes in our management.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.809,
+   "latest": "Our success depends on the willingness of a growing community of third-party developers and vendors to build applications and provide integrations, data and content that are complementary to our services. Without the continued development of these applications and provision of such integrations, data and content, both current and potential customers may not find our services sufficiently attractive, which could impact future sales. In addition, for those customers who authorize a third-party technology partner to access their data, we do not provide any warranty related to the functionality, security or integrity of the data access, transmission or processing. Despite contract provisions to protect us, customers may look to us to support and provide warranties for the third-party applications, integrations, data and content, even though not developed or sold by us, which may expose us to potential claims, liabilities and obligations, all of which could harm our reputation and our business.",
+   "prior": "Our success depends on the willingness of a growing community of third-party developers and technology providers to build applications and provide integrations, data and content that are complementary to our services. Without the continued development of these applications and provision of such integrations, data and content, both current and potential customers may not find our services sufficiently attractive, which could impact future sales. In addition, for those customers who authorize a third-party technology partner to access their data, we do not provide any warranty related to the functionality, security or integrity of the data access, transmission or processing. Despite contract provisions to protect us, customers may look to us to",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.818,
+   "latest": "The evolving landscape related to environmental, social and governance matters may expose us to risks that could adversely affect our reputation and performance.",
+   "prior": "The evolving landscape related to ESG matters may expose us to risks that could adversely affect our reputation and performance.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.824,
+   "latest": "\u2022Social, ethical, and regulatory issues, including the development, deployment, use or capabilities of AI in our offerings.",
+   "prior": "\u2022Social and ethical issues, including the use or capabilities of AI in our offerings.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.829,
+   "latest": "We rely on third-party data center hosting facilities and cloud computing platform providers located in the United States and other countries, as well as the many different underlying networks and services that power the Internet, to deliver our products and services and operate critical business systems. We also rely on hardware purchased or leased from, software licensed from, and cloud computing platforms provided by third parties in order to offer our products and services, including database software, hardware and data from multiple vendors. Any disruption, degradation or failure of our systems, or those of the third parties on which we rely, could result in service interruptions and harm our business. We have experienced service interruptions and interruptions may occur in the future. As our reliance on these third-party systems increases, and particularly on third-party cloud computing platforms, our exposure to service interruptions and performance or quality issues may also increase. Service interruptions or other performance or quality issues may cause us to issue credits or pay penalties, cause customers to assert warranty or other claims or terminate their subscriptions, and adversely affect attrition rates and our ability to attract new customers, which could reduce revenue. Our business and reputation would also be harmed if our customers and potential customers perceive our services as unreliable.",
+   "prior": "We currently rely on third-party data center hosting facilities and cloud computing platform providers located in the United States and other countries, as well as the many different underlying networks and services that power the Internet, to deliver our products, services and business operations and to operate critical business systems. We also rely on computer hardware purchased or leased from, software licensed from, and cloud computing platforms provided by, third parties in order to offer our services, including database software, hardware and data from a variety of vendors. Any disruption or damage to, or failure of our systems generally, including the systems of third-party providers we rely on, could result in service interruptions and harm our business. We have from time to time experienced service interruptions and such interruptions may occur in the future. As we increase our reliance on these third-party systems, particularly with respect to third-party cloud computing platforms, our exposure to damage from service interruptions or other performance or quality issues may increase. Service interruptions or other performance or quality issues may cause us to issue credits or pay penalties, cause customers to make warranty or other claims against us or to terminate their subscriptions, and adversely affect our attrition rates and our ability to attract new customers, all of which would reduce our revenue. Our business and reputation would also be harmed if our customers and potential customers believe our services are unreliable.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.84,
+   "latest": "\u2022attempts to misuse our marketing, advertising, messaging or social products and functionalities to impersonate persons or organizations and disseminate information that is false, misleading or malicious;",
+   "prior": "\u2022third-party attempts to abuse our marketing, advertising, messaging or social products and functionalities to impersonate persons or organizations and disseminate information that is false, misleading or malicious;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.853,
+   "latest": "Our success will depend in part upon the ability of our senior management to plan and manage our projected growth effectively. We must continue to increase the productivity of our existing employees and to hire, train and manage employees as needed. Additionally, changes in our work environment and workforce may not meet the needs and expectations of our workforce or may create operational and workplace culture challenges, which could negatively impact our ability to increase employee productivity or attract and retain our employees and could adversely affect our operations. Furthermore, new AI offerings and technologies, which are integrated into our operations, may disrupt workforce needs and could adversely affect our operations if not managed properly. To manage the expected growth of our operations and personnel, we will need to continue to improve our operational, financial and management controls, our reporting systems and procedures and our utilization of real estate. If we fail to successfully scale our operations and increase productivity, we may be unable to execute our business plan and the value of our common stock could decline.",
+   "prior": "Our success will depend in part upon the ability of our senior management to plan and manage our projected growth effectively. To do so, we must continue to increase the productivity of our existing employees and to hire, train and manage new employees as needed. Additionally, changes in our work environment and workforce may not meet the needs and expectations of our workforce or may create operational and workplace culture challenges, which could negatively impact our ability to increase employee productivity or attract and retain our employees and could adversely affect our operations. To manage the expected domestic and international growth of our operations and personnel, we will need to continue to improve our operational, financial and management controls, our reporting systems and procedures and our utilization of real estate. If we fail to successfully scale our operations and increase productivity, we may be unable to execute our business plan and the value of our common stock could decline.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.853,
+   "latest": "We periodically change and make adjustments to our sales organization in response to market opportunities, competitive threats, management changes, product introductions or enhancements, acquisitions, sales performance, increases in sales headcount, cost levels and other internal and external considerations. Such changes have in some periods resulted in, and may in the future result in, a reduction of productivity, which could negatively impact our operating results. Further, any significant change to our sales organization\u2019s compensation structure may be disruptive and negatively affect our operating results.",
+   "prior": "We periodically change and make adjustments to our sales organization in response to market opportunities, competitive threats, management changes, product introductions or enhancements, acquisitions, sales performance, increases in sales headcount, cost levels and other internal and external considerations. Such sales organization changes have in some periods resulted in, and may in the future result in, a reduction of productivity, which could negatively impact our rate of growth in the current and future quarters and operating results, including revenue. In addition, any significant change to the way we structure our compensation of our sales organization may be disruptive and may affect our revenue growth.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.857,
+   "latest": "We sell our services throughout the world and are subject to risks and challenges associated with international business. The risks and challenges associated with sales to customers outside the United States or those that can affect international operations generally, include:",
+   "prior": "We sell our services throughout the world and are subject to risks and challenges associated with international business. We intend to seek to continue to expand our international sales efforts. The risks and challenges associated with sales to customers outside the United States or those that can affect international operations generally, include:",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.861,
+   "latest": "Our services involve the storage and transmission of our customers\u2019 and our customers\u2019 customers\u2019 proprietary and other sensitive data, including financial, health and other personal information. Our services and underlying infrastructure have in the past and may in the future be breached or compromised, including, for example, as a result of the following:",
+   "prior": "Our services involve the storage and transmission of our customers\u2019 and our customers\u2019 customers\u2019 proprietary and other sensitive data, including financial, health and other personal information. Our services and underlying infrastructure may in the future be materially breached or compromised as a result of the following:",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.867,
+   "latest": "\u2022attacks on, or vulnerabilities in, the underlying networks and services that power the Internet on which our products depend, most of which are not under our control or the control of our third-party vendors, partners or customers; and",
+   "prior": "\u2022attacks on, or vulnerabilities in, the many different underlying networks and services that power the Internet that our products depend on, most of which are not under our control or the control of our vendors, partners or customers; and",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.869,
+   "latest": "If our customers do not renew their subscriptions or if they reduce subscriptions at renewal, our revenue and current remaining performance obligation could decline and our business may suffer. If customer usage of consumption-based offerings is below expected levels, our revenue could decline. If we cannot accurately predict subscription renewals or upgrade rates or optimal pricing for consumption-based contracts, we may not meet our revenue targets, which may adversely affect our stock price.",
+   "prior": "If our customers do not renew their subscriptions for our services or if they reduce the number of paying subscriptions at the time of renewal, our revenue and current remaining performance obligation could decline and our business may suffer. If customer usage of certain consumption-based offerings is below expected levels, our revenue could decline. If we cannot accurately predict subscription renewals or upgrade rates or optimal pricing for consumption-based contracts, we may not meet our revenue targets, which may adversely affect the market price of our common stock.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.894,
+   "latest": "The costs of compliance with, and other burdens imposed by, privacy laws, regulations and standards may limit the use and adoption of our services, reduce overall demand for our services, make it more difficult to meet expectations from our commitments to customers and our customers\u2019 customers, lead to significant fines, penalties or liabilities for noncompliance, impact our reputation or slow the pace at which we close sales transactions particularly where customers request specific warranties or broad indemnities for noncompliance with privacy laws, any of which could harm our business.",
+   "prior": "The costs of compliance with, and other burdens imposed by, privacy laws, regulations and standards may limit the use and adoption of our services, reduce overall demand for our services, make it more difficult to meet expectations from our commitments to customers and our customers\u2019 customers, lead to significant fines, penalties or liabilities for noncompliance, impact our reputation, or slow the pace at which we close sales transactions, in particular where customers request specific warranties and unlimited indemnity for noncompliance with privacy laws, any of which could harm our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.897,
+   "latest": "If we experience significant fluctuations in our rate of anticipated growth and fail to balance our expenses with our revenue forecasts, our business could be harmed and our stock price could decline.",
+   "prior": "If we experience significant fluctuations in our rate of anticipated growth and fail to balance our expenses with our revenue forecasts, our business could be harmed and the market price of our common stock could decline.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.9,
+   "latest": "Our certificate of incorporation and bylaws contain provisions that could depress our stock price by acting to discourage, delay or prevent a change in control of the Company or changes in our management that our stockholders may deem advantageous. These provisions among other things:",
+   "prior": "Our amended and restated certificate of incorporation and bylaws contain provisions that could depress the market price of our common stock by acting to discourage, delay or prevent a change in control of the Company or changes in our management that the stockholders of the Company may deem advantageous. These provisions among other things:",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.903,
+   "latest": "Some companies that have experienced volatility in their stock price have been the subject of securities class action litigation, such as the securities litigation brought against Slack before our acquisition. Such litigation, whether against us or an acquired subsidiary, could result in substantial costs and a diversion of management\u2019s attention and resources and any liability resulting from or the settlement of such litigation could result in material adverse impacts to our operating cash flows or results of operations for a given period.",
+   "prior": "in the trading price of their stock have been the subject of securities class action litigation, such as the securities litigation against Slack that was brought before our acquisition. Such litigation, whether against us or an acquired subsidiary, could result in substantial costs and a diversion of management\u2019s attention and resources and any liability resulting from or the settlement of such litigation could result in material adverse impacts to our operating cash flows or results of operations for a given period.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.905,
+   "latest": "\u2022attempts to fraudulently induce our employees, customers, partners, or third-party vendors to disclose sensitive information to gain unauthorized access to our or our customers\u2019 data or IT systems;",
+   "prior": "\u2022third-party attempts to fraudulently induce our employees, partners or customers to disclose sensitive information to gain access to our customers\u2019 data or IT systems, or our data or our IT systems;",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.906,
+   "latest": "We may be subject to risks from governmental sanctions and export and import controls that could impair our ability to compete in international markets and subject us to liability if we are not in full compliance with applicable laws.",
+   "prior": "We are subject to governmental sanctions and export and import controls that could impair our ability to compete in international markets and may subject us to liability if we are not in full compliance with applicable laws.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.909,
+   "latest": "\u2022Privacy concerns and laws as well as evolving regulation of cloud computing, AI services, increased restriction of cross-border data transfers and other regulatory developments.",
+   "prior": "\u2022Privacy concerns and laws as well as evolving regulation of cloud computing, increased restriction of cross-border data transfers and other regulatory developments.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.909,
+   "latest": "Privacy concerns and laws as well as evolving regulation of cloud computing, AI services, cross-border data transfers and other domestic or foreign regulations may limit the use and adoption of our services and adversely affect our business.",
+   "prior": "Privacy concerns and laws as well as evolving regulation of cloud computing, AI services, cross-border data transfer restrictions and other domestic or foreign regulations may limit the use and adoption of our services and adversely affect our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.917,
+   "latest": "\u2022The occurrence of natural disasters and other catastrophic events beyond our control.",
+   "prior": "\u2022The occurrence of natural disasters and other events beyond our control.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.917,
+   "latest": "\u2022employee or contractor errors, omissions or intentional acts that compromise our security systems.",
+   "prior": "\u2022employee or contractor errors or intentional acts that compromise our security systems.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.924,
+   "latest": "We believe that the brand identities we have developed, including associations with trust, customer success, innovation, equality and sustainability have significantly contributed to the success of our business. Maintaining and enhancing the Salesforce brand and our other brands is critical to expanding our base of customers, partners and employees. Our brand strength depends largely on our ability to remain a technology leader and provide high-quality innovative products, services and features in a secure, reliable manner that enhances our customers\u2019 success even as we scale and expand our services. In order to maintain and enhance the strength of our brands, we have made and may in the future make substantial investments to expand or improve our product offerings and services, including our investments in data and AI technologies, or we may enter new markets that may be accompanied by initial complications or ultimately prove to be unsuccessful.",
+   "prior": "We believe that the brand identities we have developed, including associations with trust, customer success, innovation, equality and sustainability have significantly contributed to the success of our business. Maintaining and enhancing the Salesforce brand and our other brands is critical to expanding our base of customers, partners and employees. Our brand strength, particularly for our core services, depends largely on our ability to remain a technology leader and to continue to provide high-quality innovative products, services and features in a secure, reliable manner that enhances our customers\u2019 success even as we scale and expand our services. In order to maintain and enhance the strength of our brands, we have made and may in the future make substantial investments to expand or improve our product offerings and services, or we may enter new markets that may be accompanied by initial complications or ultimately prove to be unsuccessful.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.931,
+   "latest": "\u2022Any discontinuance by third-party developers and vendors in embracing our technology delivery model and enterprise cloud computing services, or customers asking us for warranties for third-party applications, integrations, data and content.",
+   "prior": "\u2022Any discontinuance by third-party developers and providers in embracing our technology delivery model and enterprise cloud computing services, or customers asking us for warranties for third-party applications, integrations, data and content.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.932,
+   "latest": "Our customers have no obligation to renew their subscriptions after the expiration of their contractual subscription period, which is typically 12 to 36 months, and in the normal course of business, some customers have elected not to renew. Our customers may renew for fewer subscriptions, renew for shorter contract lengths or switch to lower cost offerings of our services. It is difficult to predict attrition rates given our varied customer base and the number of multi-year subscription contracts. Our attrition rates may increase or fluctuate as a result of various factors, including customer dissatisfaction, customers\u2019 spending levels, mix of customer base, decreases in the number of users at our customers, competition, pricing increases or changes, such as the increased prevalence of consumption-based pricing models and economic downturns.",
+   "prior": "Our customers have no obligation to renew their subscriptions for our services after the expiration of their contractual subscription period, which is typically 12 to 36 months, and in the normal course of business, some customers have elected not to renew. In addition, our customers may renew for fewer subscriptions, renew for shorter contract lengths or switch to lower cost offerings of our services, particularly in times of general economic uncertainty. It is difficult to predict attrition rates given our varied customer base and the number of multi-year subscription contracts. Our attrition rates may increase or fluctuate as a result of various factors, including customer dissatisfaction with our services, customers\u2019 spending levels, mix of customer base, decreases in the number of users at our customers, competition, pricing increases or changes, such as the increased prevalence of consumption-based pricing models and economic downturns.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.932,
+   "latest": "Our customers sometimes require highly skilled and trained service professionals to successfully implement our applications and depend on our support organization to resolve technical issues relating to our applications. Implementation services may be performed by us, our customers, a third party, or a combination thereof. Our strategy is to work with third parties to increase the breadth of capability and depth of capacity for delivery of these services to our customers. If customers are not satisfied with the quality and timing of work or with the type of services or solutions delivered, we could incur additional costs to address the situation, the profitability of that work might be impaired, our revenue recognition could be impacted and the customer\u2019s dissatisfaction with the services received could negatively impact our ability to sell our other offerings to that customer or retain existing customers. In addition, negative publicity related to our customer relationships, regardless of its accuracy, may further damage our business by affecting our ability to compete for new business with current or prospective customers. We may be unable to respond quickly enough to accommodate short-term increases in customer demand for support services across our varying and diverse offerings. In addition, our sales process is highly dependent on our applications and business reputation and on positive recommendations from our existing customers. Any failure or perceived",
+   "prior": "Our customers sometimes require highly skilled and trained service professionals to successfully implement our applications and depend on our support organization to resolve technical issues relating to our applications. Implementation services may be performed by us, our customers, a third party, or a combination thereof. Our strategy is to work with third parties to increase the breadth of capability and depth of capacity for delivery of these services to our customers. If customers are not satisfied with the quality and timing of work by us or a third party or with the type of services or solutions delivered, we could incur additional costs to address the situation, the profitability of that work might be impaired, our revenue recognition could be impacted and the customer\u2019s dissatisfaction with the services received could negatively impact our ability to sell our other offerings to that customer or retain existing customers. In addition, negative publicity related to our customer relationships, regardless of its accuracy, may further damage our business by affecting our ability to compete for new business with current or prospective customers. We may be unable to respond quickly enough to accommodate short-term increases in customer demand for support services across our varying and diverse offerings. In addition, our sales process is highly dependent on our applications and business reputation and on positive recommendations from our existing customers. Any failure or perceived failure to maintain high-quality professional and technical support services could adversely affect our reputation, our ability to sell our service offerings to existing and prospective customers, and our business, operating results and financial position.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.933,
+   "latest": "Further, in some cases, industry-specific, regionally-specific or product-specific laws, regulations or interpretive positions may impact our ability, as well as the ability of our customers, partners and data providers, to collect, augment, analyze, use, transfer and share personal and other information that is integral to certain services we provide. The interpretation of many of these statutes, regulations and rulings is evolving in the courts and administrative agencies and an inability to comply may have an adverse impact on our business and results. This impact may be particularly acute in countries that have passed or are considering passing legislation that requires data to remain localized \u201cin country,\u201d as this may impose financial costs on companies required to store data in jurisdictions not of their choosing and to use nonstandard operational processes that add complexity and are difficult and costly to integrate with global processes. This is also true with respect to the global proliferation of laws regulating the financial services industry, including its use of cloud services. In Europe, the Digital Operational Resilience Act (\u201cDORA\u201d) aims to ensure the resilience of the EU financial sectors, including through mandatory risk management, incident reporting, resilience testing and third-party outsourcing restrictions. The UK has implemented similar legislation and other countries may follow.",
+   "prior": "Further, in some cases, industry-specific, regionally-specific or product-specific laws, regulations or interpretive positions may impact our ability, as well as the ability of our customers, partners and data providers, to collect, augment, analyze, use, transfer and share personal and other information that is integral to certain services we provide. The interpretation of many of these statutes, regulations and rulings is evolving in the courts and administrative agencies and an inability to comply may have an adverse impact on our business and results. This impact may be particularly acute in countries that have passed or are considering passing legislation that requires data to remain localized \u201cin country,\u201d as this may impose financial costs on companies required to store data in jurisdictions not of their choosing and to use nonstandard operational processes that add complexity and are difficult and costly to integrate with global processes. This is also true with respect to the global proliferation of laws regulating the financial services industry, including its use of cloud services. In Europe, the Digital Operational Resilience Act (\u201cDORA\u201d), which aims to ensure the resilience of the EU financial sectors, including through mandatory risk management, incident reporting, resilience testing and third-party outsourcing restrictions, went into effect in January 2025. The UK is advancing similar legislation and other countries may follow.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.934,
+   "latest": "In addition, larger enterprise customers and governmental entities often demand more configuration, integration services and features. These sales opportunities often require us to devote greater sales support and professional services resources to individual customers, driving up costs and time required to complete sales and diverting our own sales and professional services resources to a smaller number of larger transactions, while potentially requiring us to delay revenue recognition on some of these transactions until the technical or implementation requirements have been met.",
+   "prior": "In addition, larger customers and governmental entities often demand more configuration, integration services and features. As a result of these factors, these sales opportunities often require us to devote greater sales support and professional services resources to individual customers, driving up costs and time required to complete sales and diverting our own sales and professional services resources to a smaller number of larger transactions, while potentially requiring us to delay revenue recognition on some of these transactions until the technical or implementation requirements have been met.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.94,
+   "latest": "Our overall performance depends in part on worldwide economic and geopolitical conditions. The United States and other key international economies have experienced significant economic and market downturns in the past, and are likely to experience additional cyclical downturns from time to time in which economic activity is impacted by falling demand for a variety of goods and services, restricted credit, poor liquidity, reduced corporate profitability, volatility in credit, equity and foreign exchange markets, inflation, bankruptcies and overall uncertainty with respect to the economy. These economic conditions can arise suddenly and the full impact of such conditions can be difficult to predict. In addition, geopolitical and domestic political developments, such as uncertainty regarding changes in trade policy, including the threat or imposition of tariffs or other trade restrictions and related retaliatory actions, as well as other events beyond our control, such as war in Ukraine and the regional conflict in the Middle East, have increased and may continue to increase levels of political and economic unpredictability globally and the volatility of global financial markets. Moreover, these conditions have affected and may continue to affect the rate of IT spending; could adversely affect our customers\u2019 ability or willingness to attend our events or to purchase our enterprise cloud computing services; have delayed and may delay customer purchasing decisions; and have reduced and may in the future reduce the value and duration of customer subscription contracts or cause our customers to seek to modify their existing subscription contracts. All of these risks and conditions could materially adversely affect our future sales, attrition rates and operating results.",
+   "prior": "Our overall performance depends in part on worldwide economic and geopolitical conditions. The United States and other key international economies have experienced significant economic and market downturns in the past, and are likely to experience additional cyclical downturns from time to time in which economic activity is impacted by falling demand for a variety of goods and services, restricted credit, poor liquidity, reduced corporate profitability, volatility in credit, equity and foreign exchange markets, inflation, bankruptcies and overall uncertainty with respect to the economy. These economic conditions can arise suddenly and the full impact of such conditions can be difficult to predict. In addition, geopolitical and domestic political developments, such as uncertainty regarding changes in trade policy and other events beyond our control, such as war in Ukraine and the regional conflict in the Middle East, have increased and may continue to increase levels of political and economic unpredictability globally and the volatility of global financial markets. Moreover, these conditions have affected and may continue to affect the rate of IT spending; could adversely affect our customers\u2019 ability or willingness to attend our events or to purchase our enterprise cloud computing services; have delayed and may delay customer purchasing decisions; and have reduced and may in the future reduce the value and duration of customer subscription contracts or cause our customers to seek to modify their existing subscription contracts. All of these risks and conditions could materially adversely affect our future sales, attrition rates and operating results.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.943,
+   "latest": "If third-party developers and vendors do not continue to embrace our technology delivery model and enterprise cloud computing services, or if our customers seek warranties from us for third-party applications, integrations, data and content, our business could be harmed.",
+   "prior": "If third-party developers and providers do not continue to embrace our technology delivery model and enterprise cloud computing services, or if our customers seek warranties from us for third-party applications, integrations, data and content, our business could be harmed.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.949,
+   "latest": "In addition, we have in the past been, and may in the future be, sued by third parties who seek to target us for actions taken by our customers, including through the use or misuse of our products. For example, we have been subject to allegations in legal proceedings that we should be liable for the use of certain of our products by third parties. Although we believe we have a strong defense for these claims, such claims could cause reputational harm to our brand or result in liability. Regardless of outcome, these types of claims could cause reputational harm to our brand or result in liability.",
+   "prior": "In addition, we have in the past been, and may in the future be, sued by third parties who seek to target us for actions taken by our customers, including through the use or misuse of our products. For example, we have been subject to allegations in legal proceedings that we should be liable for the use of certain of our products by third parties. Although we believe we have a strong defense for these claims, such claims could cause reputational harm to our brand or result in liability.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.952,
+   "latest": "Geopolitical crises, natural disasters and other catastrophic events beyond our control have in the past and may in the future materially adversely affect us.",
+   "prior": "Geopolitical crises, natural disasters and other events beyond our control have in the past and may in the future materially adversely affect us.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.957,
+   "latest": "In addition, we may face more competition as we expand our service offerings. Some of our current and potential competitors may have competitive advantages, such as greater name recognition, longer operating histories, more significant installed bases, broader geographic scope, broader suites of service offerings and larger marketing budgets, as well as substantially greater financial, technical, personnel and other resources. In addition, many of our current and potential competitors have established marketing relationships and access to larger customer bases, and have major distribution agreements with consultants, system integrators and resellers. We also experience competition from smaller competitors that may be more agile in responding to customers\u2019 demands and offer more targeted and simplified solutions. Our competitors may be able to respond more quickly and effectively than we can to new or changing opportunities, technologies, standards or customer requirements, or provide competitive pricing, more flexible contracts or faster implementations. Additionally, as we continue to increasingly build AI into many of our offerings, we face more competition as AI technologies are increasingly integrated into the markets in which we compete. New AI offerings may disrupt our service offerings or transform workforce needs and negatively impact demand for our offerings, or our competitors may be able to incorporate AI into their offerings more efficiently or successfully than we are able to and achieve greater and faster adoption. Even if our products and services are more effective than the products and services that our competitors offer, potential customers might select competitive products and services in lieu of purchasing our products and services. For all of these reasons, we may not be able to compete successfully against our competitors, which could negatively impact our future sales and harm our business.",
+   "prior": "In addition, we may face more competition as we expand our product offerings. Some of our current and potential competitors may have competitive advantages, such as greater name recognition, longer operating histories, more significant installed bases, broader geographic scope, broader suites of service offerings and larger marketing budgets, as well as substantially greater financial, technical, personnel and other resources. In addition, many of our current and potential competitors have established marketing relationships and access to larger customer bases, and have major distribution agreements with consultants, system integrators and resellers. We also experience competition from smaller, younger competitors that may be more agile in responding to customers\u2019 demands and offer more targeted and simplified solutions. Our competitors may be able to respond more quickly and effectively than we can to new or changing opportunities, technologies, standards or customer requirements, or provide competitive pricing, more flexible contracts or faster implementations. Additionally, as we continue to increase building AI into many of our offerings, we face more competition as AI technologies are increasingly integrated into the markets in which we compete. New AI offerings may disrupt workforce needs and negatively impact demand for our offerings, or our competitors may be able to incorporate AI into their offerings more efficiently or successfully than we are able to and achieve greater and faster adoption. Even if our services are more effective than the products and services that our competitors offer, potential customers might select competitive products and services in lieu of purchasing our services. For all of these reasons, we may not be able to compete successfully against our competitors, which could negatively impact our future sales and harm our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.958,
+   "latest": "The technology industry is subject to substantial and continuous competition for engineers with high levels of experience in designing, developing and managing software and technology services, as well as competition for sales executives, data scientists and development and operations personnel. We have experienced challenges with significant competition in talent recruitment and retention, particularly for engineers with experience in AI, and may not be successful in recruiting or retaining such talent. We have experienced and expect to continue to experience difficulty in hiring, developing, integrating and retaining highly skilled employees with appropriate qualifications. These difficulties may be amplified by evolving restrictions on immigration, travel, or availability of visas for skilled technology workers. Additionally, our compensation arrangements and benefits may not always be successful in attracting new employees or retaining and motivating our existing personnel. If we fail to attract new personnel or fail to retain current personnel, our business and future growth prospects could be severely harmed.",
+   "prior": "The technology industry is subject to substantial and continuous competition for engineers with high levels of experience in designing, developing and managing software and technology services, as well as competition for sales executives, data scientists and operations personnel. We have experienced challenges with significant competition in talent recruitment and retention, and may not in the future be successful in recruiting or retaining such talent. We have experienced and expect to continue to experience difficulty in hiring, developing, integrating and retaining highly skilled employees with appropriate qualifications. These difficulties may be amplified by evolving restrictions on immigration, travel, or availability of visas for skilled technology workers. Additionally, our compensation arrangements and benefits may not always be successful in attracting new employees or retaining and motivating our existing personnel. If we fail to attract new personnel or fail to retain and motivate our current personnel, our business and future growth prospects could be severely harmed.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.973,
+   "latest": "Additionally, if we fail to timely anticipate or identify significant technology trends and developments, or if we do not devote appropriate resources to adapting to such trends and developments, our business could be harmed. Uncertainties about the timing and nature of new network platforms or technologies, modifications to existing platforms or technologies, including text messaging capabilities within these platforms, or changes in customer usage patterns thereof could increase our research and development or service delivery expenses or lead to our increased reliance on certain vendors. Any failure of our services to operate effectively with future network platforms and technologies could reduce the demand for our services, result in customer dissatisfaction and harm our business.",
+   "prior": "Additionally, if we fail to timely anticipate or identify significant technology trends and developments, or if we do not devote appropriate resources to adapting to such trends and developments, our business could be harmed. Uncertainties about the timing and nature of new network platforms or technologies, modifications to existing platforms or technologies, including text messaging capabilities, or changes in customer usage patterns thereof could increase our research and development or service delivery expenses or lead to our increased reliance on certain vendors. Any failure of our services to operate effectively with future network platforms and technologies could reduce the demand for our services, result in customer dissatisfaction and harm our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.974,
+   "latest": "\u2022Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and software vendors, as well as Internet infrastructure, or from our inability to adequately plan for and manage service interruptions or infrastructure capacity requirements.",
+   "prior": "\u2022Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and software vendors, as well as internet availability, or from our inability to adequately plan for and manage service interruptions or infrastructure capacity requirements.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.978,
+   "latest": "Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and software vendors, as well as Internet infrastructure, or from our inability to adequately plan for and manage service interruptions or infrastructure capacity requirements, could impair the delivery of our services and harm our business.",
+   "prior": "Any interruptions or delays in services from third parties, including data center hosting facilities, cloud computing platform providers and other hardware and software vendors, as well as internet availability, or from our inability to adequately plan for and manage service interruptions or infrastructure capacity requirements, could impair the delivery of our services and harm our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.981,
+   "latest": "Our ability to meet our expense and debt obligations will depend on our future performance, which will be affected by financial, business, economic, regulatory and other factors. We will not be able to control many of these factors, such as economic conditions and governmental regulations. Further, our operations may not generate sufficient cash to enable us to service our debt or contractual obligations resulting from our leases. If we fail to make a payment on our debt, we could be in default on such debt. If we are at any time unable to generate sufficient cash flows from operations to service our indebtedness when payment is due, we may be required to attempt to renegotiate the terms of the instruments relating to the indebtedness, seek to refinance all or a portion of the indebtedness or obtain additional financing. There can be no assurance that we would be able to successfully renegotiate such terms, that any such refinancing would be possible or that any additional financing could be obtained on terms that are favorable or acceptable to us. Any new or refinanced debt may be subject to substantially higher interest rates, which could adversely affect our financial condition and impact our business.",
+   "prior": "Our ability to meet our expenses and debt obligations will depend on our future performance, which will be affected by financial, business, economic, regulatory and other factors. We will not be able to control many of these factors, such as economic conditions and governmental regulations. Further, our operations may not generate sufficient cash to enable us to service our debt or contractual obligations resulting from our leases. If we fail to make a payment on our debt, we could be in default on such debt. If we are at any time unable to generate sufficient cash flows from operations to service our indebtedness when payment is due, we may be required to attempt to renegotiate the terms of the instruments relating to the indebtedness, seek to refinance all or a portion of the indebtedness or obtain additional financing. There can be no assurance that we would be able to successfully renegotiate such terms, that any such refinancing would be possible or that any additional financing could be obtained on terms that are favorable or acceptable to us. Any new or refinanced debt may be subject to substantially higher interest rates, which could adversely affect our financial condition and impact our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.984,
+   "latest": "We are exposed to volatility in our operating results due to changes in market prices, observable price changes and impairments of our strategic investments. The measurement of our non-marketable equity securities at fair value is inherently subjective and requires management judgment and estimation. The resulting gains or losses could be material depending on market conditions and events, particularly in periods with economic uncertainty, inflation, geopolitical conflict, volatile public equity markets or unsettled global market conditions.",
+   "prior": "We are exposed to volatility in our operating results due to changes in market prices, observable price changes and impairments of our strategic investments. The measurement of our non-marketable equity and debt securities at fair value is inherently subjective and requires management judgment and estimation. The resulting gains or losses could be material depending on market conditions and events, particularly in periods with economic uncertainty, inflation, geopolitical conflict, volatile public equity markets or unsettled global market conditions.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.986,
+   "latest": "We manage a portfolio of strategic investments in both privately held and publicly traded companies focused primarily on enterprise cloud companies, technology startups and system integrators. While we invest in companies that we believe are digitally transforming their industries, advancing responsible generative AI, improving customer experiences, helping us expand our solution ecosystem or supporting other corporate initiatives, we may still experience unforeseen reputational harm associated with our investments. Our investments range from early- to late-stage companies, including investments made concurrent with a company\u2019s initial public offering. Investments in early-stage companies are inherently speculative, as these companies may not yet be revenue-generating and could still be in the process of developing their products and services at the time of our investment. The financial success of our investment in any company is typically dependent on a liquidity event, such as a public offering, acquisition or other favorable market event reflecting appreciation to the cost of our initial investment. Our investments may face challenges from regulatory authorities potentially resulting in unexpected costs, delays, or unfavorable conditions imposed on transactions involving our investment portfolio. In certain cases, our ability to sell these investments may be impacted by contractual obligations to hold the securities for a set period of time after a public offering. All of our investments are subject to a risk of partial or total loss of invested capital.",
+   "prior": "We manage a portfolio of strategic investments in both privately held and publicly traded companies focused primarily on enterprise cloud companies, technology startups and system integrators. While we invest in companies that we believe are digitally transforming their industries, advancing responsible generative AI, improving customer experiences, helping us expand our solution ecosystem or supporting other corporate initiatives, we may still experience unforeseen brand or reputational harm associated with our investments. Our investments range from early to late stage companies, including investments made concurrent with a company\u2019s initial public offering. Investments in early stage companies are inherently speculative, as these companies may not yet be revenue-generating and could still be in the process of developing their products and services at the time of our investment. The financial success of our investment in any company is typically dependent on a liquidity event, such as a public offering, acquisition or other favorable market event reflecting appreciation to the cost of our initial investment. Our investments may face challenges from regulatory authorities, including antitrust authorities, potentially resulting in unexpected costs, delays, or unfavorable conditions imposed on transactions involving our investment portfolio. In certain cases, our ability to sell these investments may be impacted by contractual obligations to hold the securities for a set period of time after a public offering. All of our investments are subject to a risk of partial or total loss of invested capital.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.99,
+   "latest": "Our solutions are subject to trade control laws and regulations where we conduct our business activities, including the U.S. Commerce Department\u2019s Export Administration Regulations, U.S. customs regulations, U.S. supply chain regulations and various economic and trade sanctions regulations administered by the U.S. Treasury Department\u2019s Office of Foreign Assets Control. If we fail to comply with applicable trade control laws and regulations, we and certain of our employees could be subject to substantial civil or criminal penalties, including the possible loss of trade privileges; fines, which may be imposed on us and responsible employees or managers; and, in extreme cases, the incarceration of responsible employees or managers. Obtaining necessary authorizations, including any required licenses, may be time-consuming, requires expenditure of corporate resources, is not guaranteed, and may result in the delay or loss of sales opportunities or the ability to realize value from certain acquisitions or engagements. Acquisitions may also subject us to successor liability and other integration compliance risks. Furthermore, export control and economic sanctions laws and regulations may prohibit or limit the transfer of certain products and services to embargoed or sanctioned countries, governments and parties. We can provide no assurance that any of the precautions we take to prevent our solutions from being provisioned or provided to sanctions targets in violation of applicable regulations will be effective, and, accordingly, our solutions could be provisioned or provided to those targets, including by our resellers or other third parties, which could have negative consequences for our business, including government investigations, penalties and reputational harm. Changes in our solutions or trade control laws and regulations may create delays in the introduction, sale and deployment of our solutions in international markets or prevent the export or import of our solutions to certain countries, governments or persons altogether. Any decreased use of our solutions or limitation on our ability to export or sell our solutions may adversely affect our business, financial condition and results of operations. Sanctions and export and import control regulations in the United States and other countries are subject to change and uncertainty, including as a result of tariff policy changes, rapidly evolving technology, increased government regulation of AI and cloud service solutions, and geopolitical developments such as events affecting relations between the United States and China, multi-jurisdictional sanctions on Russia, the war in Ukraine and regional conflict in the Middle East. Regulators in the United States and elsewhere have signaled an increased emphasis on sanctions and export control enforcement, including efforts to combat diversion of services to sanctioned countries and parties, several recent high-profile enforcement actions and increased pressure for companies to self-disclose potential violations.",
+   "prior": "Our solutions are subject to trade control laws and regulations where we conduct our business activities, including the U.S. Commerce Department\u2019s Export Administration Regulations, U.S. customs regulations, U.S. supply chain regulations and various economic and trade sanctions regulations administered by the U.S. Treasury Department\u2019s Office of Foreign Assets Control. If we fail to comply with applicable trade control laws and regulations, we and certain of our employees could be subject to substantial civil or criminal penalties, including the possible loss of trade privileges; fines, which may be imposed on us and responsible employees or managers; and, in extreme cases, the incarceration of responsible employees or managers. Obtaining necessary authorizations, including any required licenses, may be time-consuming, requires expenditure of corporate resources, is not guaranteed, and may result in the delay or loss of sales opportunities or the ability to realize value from certain acquisitions or engagements. Acquisitions may also subject us to successor liability and other integration compliance risks. Furthermore, export control and economic sanctions laws and regulations may prohibit or limit the transfer of certain products and services to embargoed or sanctioned countries, governments and parties. We can provide no assurance that any of the precautions we take to prevent our solutions from being provisioned or provided to sanctions targets in violation of applicable regulations will be effective, and, accordingly, our solutions could be provisioned or provided to those targets, including by our resellers or other third parties, which could have negative consequences for our business, including government investigations, penalties and reputational harm. Changes in our solutions or trade control laws and regulations may create delays in the introduction, sale and deployment of our solutions in international markets or prevent the export or import of our solutions to certain countries, governments or persons altogether. Any decreased use of our solutions or limitation on our ability to export or sell our solutions may adversely affect our business, financial condition and results of operations. Sanctions and export and import control regulations in the United States and other countries are subject to change and uncertainty, including as a result of rapidly evolving technology, increased government regulation of AI and cloud service solutions, and geopolitical developments such as events affecting relations between the United States and China, multi-jurisdictional sanctions on Russia, the war in Ukraine and regional conflict in the Middle East. Regulators in the United States and elsewhere have signaled an increased emphasis on sanctions and export control enforcement, including efforts to combat diversion of services to sanctioned countries and parties, several recent high-profile enforcement actions and increased pressure for companies to self-disclose potential violations.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "restructured",
+   "score": 0.903,
+   "latest": "For many of our offerings, our production environment and customer data are replicated at geographically separate facilities. Certain offerings, including those added through acquisitions, may be delivered through alternate facilities or arrangements. We do not control the operation of any of these facilities, and they may be vulnerable to damage or interruption from events outside of our control, such as natural disasters or supply chain disruptions. Despite precautions taken at these facilities, such as disaster recovery and business continuity arrangements, unanticipated events, problems, operational failures",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 0.926,
+   "latest": "or other disruptions could result in prolonged service interruptions, and there can be no assurance that such interruptions would be remediated without significant cost, in a timely manner or at all.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "\u2022difficulty of transitioning the acquired technology onto our existing platforms;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 0.985,
+   "latest": "Any of these risks could harm our business or negatively impact our results of operations. In addition, to facilitate acquisitions, we may seek additional equity or debt financing, which may not be available on terms favorable to us or at all, which may affect our ability to complete subsequent acquisitions, and which may affect the risks of owning our common stock. If we finance acquisitions by issuing equity or convertible or other debt securities or taking out loans, our existing stockholders may be diluted, or we could face constraints related to the terms of, and repayment obligation related to, the incurrence of indebtedness that could affect our stock price. For example, in connection with our acquisition of Informatica, we entered into the Informatica Credit Agreements on an unsecured basis. In November 2025, the Company borrowed the full $6.0 billion available under the Informatica Credit Agreements to finance a portion of the cash consideration for the acquisition, repay existing indebtedness of Informatica and its subsidiaries, and pay related fees, costs, and expenses. For more information, see Note 9 \u201cDebt\u201d to the consolidated financial statements in Item 8 of Part 2.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 0.974,
+   "latest": "We regularly upgrade or replace our software systems and processes. If the implementations of these new applications are delayed, or if we encounter problems with our new systems and processes or in migrating away from our existing systems and processes, our operations could be negatively impacted. For example, in the second quarter of fiscal 2026, we implemented a new enterprise resource planning system (\u201cERP\u201d). Among other things, our ERP is essential to our financial planning, reporting, and compliance programs, and any unforeseen problems with our new ERP or in migrating away from previous systems and processes could harm our ability to manage our business.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "\u2022regional economic and political conditions, natural disasters, acts of war, terrorism and actual or threatened public health emergencies, or other geopolitical events, including the evolving relations between the United States and China, the United States and Russia, and ongoing conflicts, such as the war in Ukraine and the regional conflict in the Middle East;",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "failure to maintain high-quality professional and technical support services could adversely affect our reputation, our ability to sell our service offerings to existing and prospective customers, and our business, operating results and financial position.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "result in suboptimal pricing. Further, the introduction of future platform changes and upgrades may not result in long term revenue growth.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "Our customers and potential customers conduct business in a variety of industries, including financial services, the public sector, healthcare and telecommunications. Regulators in certain industries have adopted and may in the future adopt regulations or interpretive positions regarding the use of cloud computing, AI services and other outsourced services. The costs of compliance with, and other burdens imposed by, industry-specific laws, regulations and interpretive positions may limit our customers\u2019 use and adoption of our services and reduce overall demand for our services. Compliance with these regulations may also require us to devote greater resources to support certain customers, which may increase costs and lengthen sales cycles. For example, some financial services regulators have imposed guidelines for use of cloud computing services that",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "mandate specific controls or require financial services enterprises to obtain regulatory approval prior to outsourcing certain functions. If we are unable to comply with these guidelines or controls, or if our customers are unable to obtain regulatory approval to use our services where required, our business may be harmed. In addition, an inability to satisfy the standards of certain voluntary third-party certification bodies that our customers may expect may have an adverse impact on our business and results. Any inability in the future to achieve or maintain industry-specific certifications or other requirements or standards relevant to our customers may harm our business and adversely affect our results.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "fluctuate significantly on a quarterly basis and revenue growth rates may not be sustainable and may decline in the future. If we are not able to provide continued operating margin expansion, our business could be harmed and our stock price could decline.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "The indentures governing our Senior Notes and the Revolving Loan Credit Agreement impose restrictions on us and require us to maintain compliance with specified covenants. Our ability to comply with these covenants may be affected by events beyond our control. A failure to comply with the covenants and other provisions of our outstanding debt could result in events of default under such instruments, which could permit acceleration of all of our debt and borrowings. Any required repayment of our debt as a result of a fundamental change or other acceleration would lower our current cash on our balance sheet such that we would not have those funds available for use in our business.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "Our quarterly results have fluctuated, and are likely to fluctuate in the future, as a result of a number of known and unknown factors, including: the factors described in this Item 1, Part 1A of this Annual Report; the cyclical nature and seasonality of our sales cycle and our customers\u2019 businesses, especially our Commerce service offering customers; the global economic impact of geopolitical events, including ongoing conflicts and uncertainty about the interest rate environment; the timing of contract execution and term software license sales; the amount and timing of operating costs and capital expenditures related to the operations and expansion of our business; the timing of commission, bonus and other compensation payments to",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "employees; expenses related to our real estate or changes in the nature or extent of our use of existing real estate, including our office leases and data centers; expenses related to significant, unusual or discrete events, which are recorded in the period in which the events occur, including litigation or other dispute-related settlement payments; and equity or debt issuances, including as consideration in or in conjunction with acquisitions. In addition, our fiscal fourth quarter has historically been our strongest quarter for new business and renewals, and the year-over-year compounding effect of this seasonality in billing patterns and overall new business and renewal activity causes the value of invoices that we generate in the fourth quarter to continually increase in proportion to our billings in the other three quarters of our fiscal year. As a result, our fiscal first quarter has typically been our largest collections and operating cash flow quarter. Many of these factors are outside of our control, and the occurrence of one or more of them might negatively and materially impact our operating results.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "restructured",
+   "score": 1.0,
+   "latest": "The stock market in general, and the market for technology companies in particular, has historically been highly volatile. Accordingly, our stock price has been and is likely to continue to be subject to wide fluctuations. Our stock price could be affected by many factors, some of which are beyond our control, including: the factors described in this Item 1, Part 1A of this Annual Report; announcements or rumors by us or our competitors regarding technological innovations, new services or service enhancements, strategic alliances, mergers, other strategic acquisitions or significant agreements, customer additions, customer cancellations or delays in customer purchases; investor sentiment regarding AI-related business models, our competitors, and our industry in general; variations in our financial results and how those results compare to analyst expectations; changes to guidance or long-range targets, in the estimates of our operating results or in recommendations by securities analysts that follow our stock; variations in investors\u2019 or analysts\u2019 valuation metrics and modeling for our business; the issuance of, changes to, or our ability to meet or exceed, our forward-looking guidance and long-range targets, estimates or recommendations by analysts, or expectations of investors, analysts or others; the coverage of our business in the press, social media, and analyst community; the economy as a whole, geopolitical conditions, including global trade and health concerns, market conditions in our and our customers\u2019 industries, and financial institution instability; trading activity by our stockholders, including institutional or activist investors; changes in the amounts and frequency of share repurchases or dividends; issuance of equity, debt or other convertible securities; changes to our credit ratings; and issues impacting our brand and reputation.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "removed",
+   "score": 0.554,
+   "latest": "",
+   "prior": "If our security measures or those of our third-party data center hosting facilities, cloud computing platform providers or third-party service partners, or the underlying infrastructure of the Internet are breached, and unauthorized access is obtained to a customer\u2019s data, our data or our IT systems, or authorized access is blocked or disabled, our services may be perceived as not being secure, customers may curtail or stop using our services, and we may incur significant reputational harm, legal exposure and liabilities, or a negative financial impact.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.519,
+   "latest": "",
+   "prior": "\u2022efforts by hackers or sophisticated groups, such as criminal organizations, state-sponsored organizations or nation-states, to launch coordinated cyberattacks on internally built infrastructure or on third-party cloud-computing platform providers, including ransomware, destructive malware and distributed denial-of-service attacks;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.375,
+   "latest": "",
+   "prior": "\u2022vulnerabilities existing within new technologies and infrastructures, including those from acquired companies, or resulting from enhancements and updates to our existing service offerings;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.5,
+   "latest": "",
+   "prior": "\u2022vulnerabilities in the products or components across the broad ecosystem that our services operate in conjunction with and are dependent on;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.514,
+   "latest": "",
+   "prior": "These risks are mitigated, to the extent possible, by our ability to maintain and improve business and data governance policies and enhance processes and internal security controls, including our ability to escalate and respond to known and potential risks. We can provide no assurances that our security measures, including implemented systems and processes designed to protect our customers\u2019 and our customers\u2019 customers\u2019 proprietary and other sensitive data, will provide absolute security or otherwise be effective or that a material breach will not occur. For example, our ability to mitigate these risks may be impacted by the following:",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.355,
+   "latest": "",
+   "prior": "\u2022evolving techniques used to breach or sabotage IT systems and infrastructure, including as a result of the increased use of AI technologies by bad actors, which are generally not recognized until launched against a target, and could result in our being unable to anticipate or implement adequate measures to prevent such techniques;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.571,
+   "latest": "",
+   "prior": "\u2022the increasing complexity of our internal IT systems as we incorporate and secure IT environments from acquired companies and early adoption of new technologies and new ways of sharing data; and",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.575,
+   "latest": "",
+   "prior": "In the normal course of business, we are and have been the target of malicious cyberattacks and have experienced other security incidents. Although, to date, such identified security events have not had a material financial impact, there can be no assurance that future cyberattacks will not be material or significant. Additionally, as our market presence grows, we may face increased risks of cyberattacks or security threats, and as AI technologies, including generative AI models, develop rapidly, threat actors are using these technologies to create new sophisticated attack methods that are increasingly automated, targeted and coordinated and more difficult to defend against.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.563,
+   "latest": "",
+   "prior": "A security breach or incident could result in unauthorized parties obtaining access to, or the denial of authorized access to, our IT systems or data, or our customers\u2019 systems or data, including intellectual property and proprietary, sensitive or other confidential information. We have contractual and other legal obligations to notify relevant stakeholders of security breaches. For example, SEC rules require disclosure on Form 8-K of the nature, scope and timing of any material cybersecurity incident and the reasonably likely impact of any such incident. A security breach or resulting mandatory disclosure could result in a loss of confidence in the security of our services, damage our reputation, negatively impact our future sales, disrupt our business and lead to increases in insurance premiums and legal, regulatory and financial exposure and liability. Further, there can be no assurance that our insurance coverage will be sufficient to cover the financial, legal, business, or reputational losses that may result from a cybersecurity incident or breach of our IT systems. Finally, the detection, prevention and remediation of known or potential security vulnerabilities, including determining whether a cybersecurity incident is notifiable or reportable, may not be straightforward and may result in additional financial burdens due to additional direct and indirect costs to respond to or alleviate problems caused by the actual or perceived security breach, such as additional infrastructure capacity spending to mitigate any system degradation and the reallocation of resources from development activities.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.159,
+   "latest": "",
+   "prior": "\u2022challenges entering into new markets in which we have little or no experience or where competitors may have stronger market positions;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.25,
+   "latest": "",
+   "prior": "\u2022currency and regulatory risks associated with foreign countries and potential additional cybersecurity and compliance risks resulting from entry into new markets;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.2,
+   "latest": "",
+   "prior": "\u2022failure to fully assimilate, integrate or retrain acquired employees, which may lead to retention risk with respect to both key acquired employees and our existing key employees or disruption to existing teams or our workplace culture;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.292,
+   "latest": "",
+   "prior": "\u2022difficulties in and financial costs of addressing acquired compensation structures inconsistent with our compensation structure;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.216,
+   "latest": "",
+   "prior": "\u2022compliance with complex and evolving governmental laws and regulations, including employment, tax, anti-corruption, import/export, customs, anti-boycott, sanctions and embargoes, antitrust, cybersecurity, sustainability and industry-specific laws and regulations, including rules related to compliance by our third-party resellers;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.531,
+   "latest": "",
+   "prior": "\u2022uncertainty regarding the imposition of and changes in trade policies, including trade wars, tariffs or other trade restrictions or the threat of such actions, or other geopolitical events, including the evolving relations between the United States and China, the United States and Russia, and ongoing conflicts, such as the war in Ukraine and the regional conflict in the Middle East;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.189,
+   "latest": "",
+   "prior": "\u2022regional data privacy laws and other regulatory requirements that apply to outsourced service providers and to the transmission of our customers\u2019 data across international borders;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.433,
+   "latest": "",
+   "prior": "Pricing and packaging strategies for enterprise and other customers for our existing and future service offerings, including for our AI offerings such as Agentforce, may not be widely accepted by new or existing customers. We offer certain products, such as Agentforce and Data Cloud, through a consumption-based pricing model, and we have limited experience with determining the optimal pricing for our consumption-based contracts. Due to customer flexibility in the timing of their consumption, we could have lower levels of customer consumption of our products than we expect may result in suboptimal",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.524,
+   "latest": "",
+   "prior": "pricing for consumption-based contracts. Our adoption of or failure to adopt, as well as the manner and time of, changes to our pricing and packaging models and strategies may harm our business.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.57,
+   "latest": "",
+   "prior": "In January 2023, we announced a restructuring plan intended to reduce operating costs, improve operating margins and continue advancing our ongoing commitment to profitable growth, which included a reduction of our workforce and office space reductions within certain markets. The workforce reduction was substantially completed by the end of fiscal 2024, and real estate actions are expected to be completed by the end of fiscal 2026. Additionally, throughout fiscal 2025 we initiated further targeted workforce and office space reductions. These restructuring actions, or any similar actions taken in the future, could negatively impact our ability to attract, integrate, retain and motivate key employees.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.224,
+   "latest": "",
+   "prior": "In addition, we have secured the naming rights to facilities controlled by third parties, such as office towers and a transit center, and any negative events or publicity arising in connection with these facilities could adversely impact our brand.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.438,
+   "latest": "",
+   "prior": "Policies we adopt or choose not to adopt on social and ethical issues, especially regarding the use of our products, may be unpopular with some of our employees or with our customers or potential customers, and have in the past impacted and may in the future impact our ability to attract or retain employees and customers. Our decisions about whether to conduct business with potential customers, or whether to continue or expand business with existing customers, may also impact our ability to attract or retain employees and customers, and could result in negative publicity or reputational harm. Further, actions taken by our customers and employees, including through the use or misuse of our products or new technologies for illegal activities or improper information sharing, may result in reputational harm or possible liability, particularly in light of regulatory requirements like the Digital Services Act (\u201cDSA\u201d) from the EU. For example, we have been subject to allegations in legal proceedings that we should be liable for the use of certain of our products by third parties. Although we believe that we have a strong defense against these allegations, legal proceedings can be lengthy, expensive and disruptive to our operations and the outcome of any claims or litigation, regardless of the merits, is inherently uncertain. Regardless of outcome, these types of claims could cause reputational harm to our brand or result in liability.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.443,
+   "latest": "",
+   "prior": "In addition, various safe harbors have historically been provided to those who hosted content provided by others, such as safe harbors from monetary damages for copyright infringement arising from copyrighted content provided by customers and others and for defamation and other torts arising from information provided by customers and others. There is an increasing demand for repealing or limiting these safe harbors by either judicial decision or legislation, and we have active legal proceedings that have been impacted by the repeal or limiting of safe harbors that were previously available to us. Loss of these safe harbors may require altering or limiting some of our services or may require additional contractual terms to avoid liabilities for our customers\u2019 misconduct.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.429,
+   "latest": "",
+   "prior": "Although we monitor the regulatory, judicial and legislative environment and have invested in addressing these developments, these laws may require us to make additional changes to our practices and services to enable us or our customers to meet the new legal requirements, and may also increase our potential liability exposure through new or higher potential penalties for noncompliance, including as a result of penalties, fines and lawsuits related to data breaches. Furthermore, privacy laws and regulations are subject to differing interpretations and may be inconsistent among jurisdictions. These and other requirements are causing increased scrutiny among customers, particularly in the public sector and highly regulated industries, and may be perceived differently from customer to customer. These developments could reduce demand for our services, require us to take on more onerous obligations in our contracts, restrict our ability to store, transfer and process data or, in some cases, impact our ability or our customers\u2019 ability to offer our services in certain locations, to deploy our solutions, to reach current and prospective customers, or to derive insights from customer data globally. For example, in July 2020, the Court of Justice of the European Union (\u201cCJEU\u201d) invalidated the EU-U.S. Privacy Shield Framework, one of the mechanisms that allowed companies, including us, to transfer personal data from the European Economic Area (\u201cEEA\u201d) to the United States. Even though the CJEU decision upheld the Standard Contractual Clauses (\u201cSCCs\u201d) as an adequate transfer mechanism, the decision created uncertainty around the validity of all EU-to-U.S. data transfers. While the EU and U.S. governments have since adopted the EU-U.S. Data Privacy Framework to foster EU-to-U.S. data transfers and address the concerns raised in the aforementioned CJEU decision, it is uncertain whether this framework will be overturned in court like the previous two EU-U.S. bilateral cross-border transfer frameworks. As a result, regulators may continue to be inclined to interpret the CJEU\u2019s decision, and the logic behind it, as significantly restricting certain cross-border transfers and the cost and complexity of providing our services in certain markets may increase. Certain countries outside of the EEA have also passed or are considering passing laws requiring varying degrees of local data residency. By way of further example, statutory damages available through a private right of action for certain data breaches under the CCPA, may increase our and our customers\u2019 potential liability and the demands our customers place on us.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.409,
+   "latest": "",
+   "prior": "Furthermore, the uncertain and shifting regulatory environment and trust climate may raise concerns regarding data privacy and cybersecurity, which may cause our customers or our customers\u2019 customers to resist providing the data necessary to allow our customers to use our services effectively. In addition, new products we develop or acquire in connection with changing events may expose us to liability or regulatory risk. Even the perception that the privacy and security of personal information are not satisfactorily protected or do not meet regulatory requirements could inhibit sales of our products or services and could limit adoption of our cloud-based solutions.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.364,
+   "latest": "",
+   "prior": "Global tax developments applicable to multinational businesses may have a material impact to our business, cash flows, or financial results. Such developments, for example, may include certain provisions introduced by certain Organization for Economic Co-operation and Development\u2019s proposals including the implementation of the global minimum tax under the Pillar Two model rules, and the European Commission\u2019s and certain major jurisdictions\u2019 heightened interest in and taxation of",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.235,
+   "latest": "",
+   "prior": "companies participating in the digital economy. Furthermore, governments\u2019 responses to macroeconomic factors and tax revenue needs may lead to tax rule changes that could materially and adversely affect our cash flows and financial results.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.434,
+   "latest": "",
+   "prior": "Our quarterly results are likely to fluctuate. Fluctuations have occurred due to known and unknown risks, such as the global economic impact of ongoing conflicts, including the war in Ukraine and the regional conflict in the Middle East, and uncertainty about the interest rate environment. In addition, our fiscal fourth quarter has historically been our strongest quarter for new business and renewals, and the year-over-year compounding effect of this seasonality in billing patterns and overall new business and renewal activity causes the value of invoices that we generate in the fourth quarter to continually increase in proportion to our billings in the other three quarters of our fiscal year. As a result, our fiscal first quarter has typically in the past been our largest collections and operating cash flow quarter.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.267,
+   "latest": "",
+   "prior": "Additionally, some of the important factors that may cause our revenues, operating results and cash flows to fluctuate from quarter to quarter include:",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.436,
+   "latest": "",
+   "prior": "\u2022general economic or geopolitical conditions, including the impacts of the war in Ukraine and the regional conflict in the Middle East; financial market conditions; uncertainty regarding the imposition of and changes in trade policies, including trade wars, tariffs or other trade restrictions or the threat of such actions; and increasing costs of operation;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.174,
+   "latest": "",
+   "prior": "\u2022our ability to retain and increase sales to existing customers, attract new customers and satisfy our customers\u2019 requirements, including large enterprise customers;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.207,
+   "latest": "",
+   "prior": "\u2022the size and productivity of our workforce, as well as the cost to recruit and train new employees;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.2,
+   "latest": "",
+   "prior": "\u2022the length of the sales cycle for our services;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.214,
+   "latest": "",
+   "prior": "\u2022new product and service introductions by our competitors;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.176,
+   "latest": "",
+   "prior": "\u2022changes in unearned revenue and remaining performance obligation;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.238,
+   "latest": "",
+   "prior": "\u2022our ability to realize benefits from strategic partnerships, acquisitions or investments;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.259,
+   "latest": "",
+   "prior": "\u2022our ability to execute and realize benefits from restructuring actions and other workforce reductions, or any similar actions taken in the future;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.28,
+   "latest": "",
+   "prior": "\u2022variations in the revenue mix of our services and growth rates of our subscription and support offerings;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.143,
+   "latest": "",
+   "prior": "\u2022the lack of certainty regarding customer usage and associated costs for consumption-based product offerings;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.263,
+   "latest": "",
+   "prior": "\u2022changes in and expenses associated with our pricing policies and terms of contracts;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.222,
+   "latest": "",
+   "prior": "\u2022the cost, timing and management effort required for the introduction of new features to our services;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.263,
+   "latest": "",
+   "prior": "\u2022the costs associated with acquiring and integrating new businesses and technologies;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.25,
+   "latest": "",
+   "prior": "\u2022expenses related to our real estate or changes in the nature or extent of our use of existing real estate, including our office leases and our data center capacity and expansion;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.2,
+   "latest": "",
+   "prior": "\u2022timing of additional investments in our enterprise cloud computing application and platform services and in our consulting services;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.176,
+   "latest": "",
+   "prior": "\u2022income tax effects resulting from, but not limited to, tax law changes, court decisions on tax matters, global tax developments applicable to multinational corporations, changes in operations or business structures and acquisition activity;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.2,
+   "latest": "",
+   "prior": "\u2022the timing of stock awards to employees and payroll and other withholding tax expenses;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.286,
+   "latest": "",
+   "prior": "\u2022changes in interest rates and our mix of investments, which impact the return on our investments in cash and marketable securities;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.346,
+   "latest": "",
+   "prior": "\u2022changes in the fair value of our strategic investments, including changes due to impairments, particularly in periods of significant market fluctuations;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.346,
+   "latest": "",
+   "prior": "\u2022evolving regulations of cloud computing, AI and cross-border data transfer restrictions and similar regulations; and",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.203,
+   "latest": "",
+   "prior": "Many of these factors are outside of our control, and the occurrence of one or more of them might negatively and materially impact our operating results. If we fail to meet or exceed operating results expectations or if securities analysts and investors have estimates and forecasts of our future performance that are unrealistic or that we do not meet, the market price of our common stock could decline. In addition, if one or more of the securities analysts who cover us adversely change their recommendations regarding our stock, the market price of our common stock could decline.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.294,
+   "latest": "",
+   "prior": "The trading prices of the securities of technology companies have historically been highly volatile. Accordingly, the market price of our common stock has been and is likely to continue to be subject to wide fluctuations. Factors affecting the market price of our common stock include:",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.185,
+   "latest": "",
+   "prior": "\u2022variations in, and limitations of, the various financial and other metrics and modeling used by analysts in their research and reports about our business;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.222,
+   "latest": "",
+   "prior": "\u2022forward-looking guidance to industry and financial analysts related to future operating results, the accuracy of which may be impacted by various factors, many of which are beyond our control;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.152,
+   "latest": "",
+   "prior": "\u2022our ability to meet or exceed forward-looking guidance we have given or to meet or exceed the expectations of investors, analysts or others; our ability to give forward-looking guidance consistent with past practices;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.206,
+   "latest": "",
+   "prior": "\u2022changes to previous guidance or long-range targets, in the estimates of our operating results or in recommendations by securities analysts that elect to follow our common stock;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.238,
+   "latest": "",
+   "prior": "\u2022the coverage of our common stock by the financial media;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.214,
+   "latest": "",
+   "prior": "\u2022disruptions in our service due to computer hardware, software, network or data center problems;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.148,
+   "latest": "",
+   "prior": "\u2022trading activity or positions by a limited number of stockholders who together beneficially own a significant portion of our outstanding common stock, as well as other institutional or activist investors;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.175,
+   "latest": "",
+   "prior": "\u2022our ability to execute on our Share Repurchase Program as planned, including whether we meet internal or external expectations around the timing or price of share repurchases, and any changes to the program;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.222,
+   "latest": "",
+   "prior": "\u2022any increase to or reduction, suspension or elimination of dividend payments;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.167,
+   "latest": "",
+   "prior": "\u2022the inability to conclude that our internal controls over financial reporting are effective;",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.247,
+   "latest": "",
+   "prior": "In addition, if the market for technology stocks or the greater securities market in general experience uneven investor confidence, the market price of our common stock has and could in the future decline for reasons unrelated to us, including as a reaction to events that affect other companies within, or outside, our industry. Some companies that have experienced volatility",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.38,
+   "latest": "",
+   "prior": "For example, the occurrence of regional conflicts, epidemics or a global pandemic have in the past and may in the future materially affect how we and our customers operate our businesses, as well as our operating results and cash flows. Although we maintain crisis management and disaster response plans, such events could make it difficult or impossible for us to deliver our services to our customers, and could decrease demand for our services. Our corporate headquarters, and a significant portion of our personnel, research and development activities and other critical business operations, are located near major seismic faults in the San Francisco Bay Area. Because we do not carry earthquake insurance for direct earthquake-related losses and significant recovery time could be required to resume operations, our financial condition and operating results could be materially and adversely affected in the event of a major earthquake or catastrophic event, and the adverse effects of any such catastrophic event would be exacerbated if experienced at the same time as another unexpected and adverse event.",
+   "latest_source": "",
+   "prior_source": "S5"
+  }
+ ]
+}

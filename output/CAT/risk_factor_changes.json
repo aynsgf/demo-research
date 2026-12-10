@@ -1,0 +1,40 @@
+{
+ "ticker": "CAT",
+ "latest_10k": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+ "prior_10k": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+ "unchanged": 101,
+ "items": [
+  {
+   "change": "reworded",
+   "score": 0.625,
+   "latest": "We are a significant user of steel and many other commodities required for the manufacture of our products. Increases in the prices of such commodities would increase our costs, negatively impacting our business, results of operations and financial condition if we are unable to fully offset the effect of these increased costs through price increases, productivity improvements, cost reduction programs or hedging programs.",
+   "prior": "We are a significant user of steel and many other commodities required for the manufacture of our products. Increases in the prices of such commodities would increase our costs, negatively impacting our business, results of operations and financial",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.626,
+   "latest": "We maintain a number of credit facilities to support general corporate purposes (facilities) and have issued debt securities to manage liquidity and fund operations (debt securities). The agreements relating to a number of the facilities and the debt securities contain certain restrictive covenants applicable to us and certain subsidiaries, including Cat Financial. These covenants include maintaining a minimum consolidated net worth (defined as the consolidated shareholder\u2019s equity including preferred stock but excluding the pension and other post-retirement benefits balance within accumulated other comprehensive income (loss)), limitations on the incurrence of liens and sales and leaseback transactions, restrictions on the transfer of certain property and certain restrictions on consolidation and merger. Cat Financial has also agreed under certain of these agreements not to exceed a certain leverage ratio (consolidated debt to consolidated net worth, calculated (1) on a monthly basis as the average of the leverage ratios determined on the last day of each of the six preceding calendar months and (2) at each December 31), to maintain a minimum interest coverage ratio (calculated as (1) profit excluding income taxes, interest expense and net gain (loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period) and not to terminate, amend or modify its support agreement with us.",
+   "prior": "We maintain a number of credit facilities to support general corporate purposes (facilities) and have issued debt securities to manage liquidity and fund operations (debt securities). The agreements relating to a number of the facilities and the debt securities contain certain restrictive covenants applicable to us and certain subsidiaries, including Cat Financial. These covenants include maintaining a minimum consolidated net worth (defined as the consolidated shareholder\u2019s equity including preferred stock but excluding the pension and other post-retirement benefits balance within accumulated other comprehensive income (loss)), limitations on the incurrence of liens and sales and leaseback transactions, restrictions on the transfer of certain property and certain restrictions on consolidation and merger. Cat Financial has also agreed under certain of these agreements",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.741,
+   "latest": "The following is a cautionary discussion of risks, uncertainties and assumptions that we believe are material to our business. In addition to the factors discussed elsewhere in this report, the following are some of the important factors that, individually or in the aggregate, we believe could make our actual results differ materially from those described in any forward-looking statements. It is impossible to predict or identify all such factors and, as a result, you should not consider the following factors to be a complete discussion of risks, uncertainties and assumptions.",
+   "prior": "The following is a cautionary discussion of risks, uncertainties and assumptions that we believe are material to our business. In addition to the factors discussed elsewhere in this report, the following are some of the important factors that, individually or in the aggregate, we believe could make our actual results differ materially from those described in any forward-looking",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.99,
+   "latest": "We maintain certain defined benefit pension plans for our employees, which impose on us certain funding obligations. We use many assumptions in determining our future payment obligations under the plans. Significant adverse changes in credit or capital markets could result in actual rates of return on pension investments being materially lower than projected and result in increased contribution requirements. These factors could increase our payment obligations under the plans and, as a result, adversely affect our business and overall financial condition. We may be required to make material contributions to our pension plans in the future and may fund contributions through the use of cash on hand, the proceeds of borrowings, shares of our common stock or a combination of the foregoing, as permitted by applicable law. We employ a liability-driven investment strategy, where the interest rate sensitivity of the pension investments and pension obligations are aligned to reduce funded status volatility.",
+   "prior": "We maintain certain defined benefit pension plans for our employees, which impose on us certain funding obligations. We use many assumptions in determining our future payment obligations under the plans. We employ a liability-driven investment strategy, where the interest rate sensitivity of the pension investments and pension obligations are aligned to reduce funded status volatility. Significant adverse changes in credit or capital markets could result in actual rates of return on pension investments being materially lower than projected and result in increased contribution requirements. These factors could significantly increase our payment obligations under the plans and, as a result, adversely affect our business and overall financial condition. We may be required to make material contributions to our pension plans in the future and may fund contributions through the use of cash on hand, the proceeds of borrowings, shares of our common stock or a combination of the foregoing, as permitted by applicable law.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  }
+ ]
+}

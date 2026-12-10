@@ -1,0 +1,99 @@
+{
+  "ticker": "CSCO",
+  "company": "CISCO SYSTEMS, INC.",
+  "cik": "0000858877",
+  "fetched_utc": "2026-12-10T16:20:03+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+      "cache_file": "cache/data.sec.gov/b277c4f102_CIK0000858877.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-09-02",
+      "report_date": "2026-07-25",
+      "accession": "0000858877-26-000132",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+      "cache_file": "cache/www.sec.gov/a0def52d8f_csco-20260725.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-09-03",
+      "report_date": "2025-07-26",
+      "accession": "0000858877-25-000111",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm",
+      "cache_file": "cache/www.sec.gov/55b004c5dc_csco-20250726.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-10-24",
+      "accession": "0000858877-26-000185",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm",
+      "cache_file": "cache/www.sec.gov/a10b17c932_csco-20261024.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-18",
+      "report_date": "2025-10-25",
+      "accession": "0000858877-25-000171",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000171/csco-20251025.htm",
+      "cache_file": "cache/www.sec.gov/ad2457a7f1_csco-20251025.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-11-12",
+      "report_date": "2026-11-12",
+      "accession": "0000858877-26-000170",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/0000858877-26-000170-index.htm",
+      "cache_file": "cache/www.sec.gov/21f7049f8c_0000858877-26-000170-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-11-12",
+      "report_date": "2026-11-12",
+      "accession": "0000858877-26-000170",
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm",
+      "cache_file": "cache/www.sec.gov/7d1290a9f6_exhibit991pressrelease-q1f.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+      "cache_file": "cache/data.sec.gov/13000e5ed6_CIK0000858877.json"
+    }
+  ]
+}

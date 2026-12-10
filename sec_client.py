@@ -106,10 +106,7 @@ def fetch(url, form="", filing_date="", accession="", note="", use_cache=True):
     if use_cache and os.path.exists(path):
         with open(path, "rb") as f:
             data = f.read()
-        _log(dict(retrieved_utc=now, url=url, cache_file=rel, bytes=len(data),
-                  from_cache="yes", form=form, filing_date=filing_date,
-                  accession=accession, note=note))
-        return data, rel
+        return data, rel  # cache hit: nothing retrieved, so nothing logged
     wait = MIN_INTERVAL - (time.monotonic() - _last_request)
     if wait > 0:
         time.sleep(wait)

@@ -1,0 +1,99 @@
+{
+  "ticker": "JNJ",
+  "company": "JOHNSON & JOHNSON",
+  "cik": "0000200406",
+  "fetched_utc": "2026-12-10T16:22:55+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000200406.json",
+      "cache_file": "cache/data.sec.gov/32fb4d47b7_CIK0000200406.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-11",
+      "report_date": "2025-12-28",
+      "accession": "0000200406-26-000016",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+      "cache_file": "cache/www.sec.gov/fd3343bfbd_jnj-20251228.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-13",
+      "report_date": "2024-12-29",
+      "accession": "0000200406-25-000038",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm",
+      "cache_file": "cache/www.sec.gov/742f39d5fe_jnj-20241229.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-09-27",
+      "accession": "0000200406-26-000197",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+      "cache_file": "cache/www.sec.gov/8b9adecbc9_jnj-20260927.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-22",
+      "report_date": "2025-09-28",
+      "accession": "0000200406-25-000209",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000209/jnj-20250928.htm",
+      "cache_file": "cache/www.sec.gov/d59caec47f_jnj-20250928.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000200406-26-000189",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/0000200406-26-000189-index.htm",
+      "cache_file": "cache/www.sec.gov/0bfc9a37e2_0000200406-26-000189-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-13",
+      "report_date": "2026-10-13",
+      "accession": "0000200406-26-000189",
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm",
+      "cache_file": "cache/www.sec.gov/871b040624_a2026q3exhibit991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+      "cache_file": "cache/data.sec.gov/07b5eaef93_CIK0000200406.json"
+    }
+  ]
+}

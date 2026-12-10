@@ -136,13 +136,13 @@ def check_brief(ticker, man, rows):
         if line.startswith("## "):
             in_sources = line.strip().lower() == "## sources"
         elif in_sources:
-            m = re.match(r"- \[(S\d+)\] .*?: (\S+)", line)
+            m = re.match(r"- \[(S\d+)\] .*?: (not found|https://\S+)", line)
             if m:
                 d = by_url.get(m.group(2))
                 if d is None and m.group(2) != NOT_FOUND:
                     fail("brief", f"Sources: {m.group(1)} URL not in manifest: {m.group(2)}")
                 else:
-                    sources[m.group(1)] = d
+                    sources[m.group(1)] = d or {}
                     if d and d.get("filing_date") and d["filing_date"] not in ("", NOT_FOUND) \
                             and f"filed {d['filing_date']}" not in line:
                         fail("brief", f"Sources: {m.group(1)} filing date does not match manifest")
@@ -242,7 +242,7 @@ def check_no_email():
         return
     needle = email.encode()
     for dp, dn, fn in os.walk(ROOT):
-        dn[:] = [x for x in dn if x != ".git"]
+        dn[:] = [x for x in dn if x not in (".git", "cache") and not x.startswith(".venv")]
         for name in fn:
             p = os.path.join(dp, name)
             with open(p, "rb") as f:

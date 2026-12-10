@@ -77,7 +77,8 @@ class CanaryTest(unittest.TestCase):
         net = {"urllib.request", "http.client", "socket", "requests", "httpx",
                "urllib3", "aiohttp", "ftplib", "smtplib"}
         for name in os.listdir(ROOT):
-            if not name.endswith(".py") or name == "sec_client.py":
+            # app.py is the read-only dashboard; it is checked separately below
+            if not name.endswith(".py") or name in ("sec_client.py", "app.py"):
                 continue
             with open(os.path.join(ROOT, name)) as fh:
                 tree = ast.parse(fh.read())
@@ -89,6 +90,22 @@ class CanaryTest(unittest.TestCase):
                     mods = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
                 for m in mods:
                     self.assertNotIn(m, net, f"{name} imports {m}")
+
+
+    def test_dashboard_sends_nothing(self):
+        """Streamlit telemetry must be off, and app.py must not import
+        networking libraries or reference any URL other than sec.gov."""
+        import re
+        cfg = open(os.path.join(ROOT, ".streamlit", "config.toml")).read()
+        self.assertRegex(cfg, r"gatherUsageStats\s*=\s*false")
+        path = os.path.join(ROOT, "app.py")
+        if not os.path.exists(path):
+            self.skipTest("app.py not present")
+        src = open(path).read()
+        for mod in ("requests", "httpx", "urllib.request", "http.client", "socket", "sec_client"):
+            self.assertNotRegex(src, rf"^\s*(import|from)\s+{re.escape(mod)}\b", mod)
+        for host in re.findall(r"https?://([A-Za-z0-9.-]+)", src):
+            self.assertTrue(host == "sec.gov" or host.endswith(".sec.gov"), host)
 
 
 if __name__ == "__main__":

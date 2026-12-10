@@ -1,0 +1,99 @@
+{
+  "ticker": "AMD",
+  "company": "ADVANCED MICRO DEVICES INC",
+  "cik": "0000002488",
+  "fetched_utc": "2026-12-10T16:19:56+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000002488.json",
+      "cache_file": "cache/data.sec.gov/af9e651efd_CIK0000002488.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-04",
+      "report_date": "2025-12-27",
+      "accession": "0000002488-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "cache_file": "cache/www.sec.gov/ddcff05dd8_amd-20251227.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-05",
+      "report_date": "2024-12-28",
+      "accession": "0000002488-25-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+      "cache_file": "cache/www.sec.gov/cc78a193e7_amd-20241228.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-09-26",
+      "accession": "0000002488-26-000191",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+      "cache_file": "cache/www.sec.gov/5680c296d6_amd-20260926.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-05",
+      "report_date": "2025-09-27",
+      "accession": "0000002488-25-000166",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000166/amd-20250927.htm",
+      "cache_file": "cache/www.sec.gov/3d1ea270d0_amd-20250927.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0000002488-26-000188",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/0000002488-26-000188-index.htm",
+      "cache_file": "cache/www.sec.gov/edcd2dbd8d_0000002488-26-000188-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-11-03",
+      "accession": "0000002488-26-000188",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+      "cache_file": "cache/www.sec.gov/fcb061dfe8_q32026991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+      "cache_file": "cache/data.sec.gov/906edfb246_CIK0000002488.json"
+    }
+  ]
+}

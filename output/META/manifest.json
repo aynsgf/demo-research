@@ -1,0 +1,99 @@
+{
+  "ticker": "META",
+  "company": "Meta Platforms, Inc.",
+  "cik": "0001326801",
+  "fetched_utc": "2026-12-10T16:19:14+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "cache_file": "cache/data.sec.gov/d8deed0f49_CIK0001326801.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-01-29",
+      "report_date": "2025-12-31",
+      "accession": "0001628280-26-003942",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "cache_file": "cache/www.sec.gov/97c9cd237d_meta-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-01-30",
+      "report_date": "2024-12-31",
+      "accession": "0001326801-25-000017",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "cache_file": "cache/www.sec.gov/16c28ea259_meta-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-10-22",
+      "report_date": "2026-09-30",
+      "accession": "0001628280-26-066773",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "cache_file": "cache/www.sec.gov/5ecaf3e3b6_meta-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-10-30",
+      "report_date": "2025-09-30",
+      "accession": "0001628280-25-047240",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/meta-20250930.htm",
+      "cache_file": "cache/www.sec.gov/02a646935a_meta-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-19",
+      "accession": "0001628280-26-066700",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/0001628280-26-066700-index.htm",
+      "cache_file": "cache/www.sec.gov/e5869f4ab2_0001628280-26-066700-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-21",
+      "report_date": "2026-10-19",
+      "accession": "0001628280-26-066700",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+      "cache_file": "cache/www.sec.gov/22a882bd9f_meta-09302026xexhibit991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "cache_file": "cache/data.sec.gov/a34b18f2bf_CIK0001326801.json"
+    }
+  ]
+}

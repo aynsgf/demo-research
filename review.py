@@ -67,7 +67,8 @@ def main(ticker):
     for r in rows:
         if r["evidence_type"] == "text_snippet":
             L.append(f"- {r['row_id']} {r['metric']} comes from a press release found by text "
-                     "pattern; it is unaudited and rounded. Check the snippet in the CSV.")
+                     "pattern; it is unaudited and rounded. Confirm the snippet describes TOTAL "
+                     f"company figures, not a segment: \"{r['snippet'][:160]}\"")
 
     comp = [r["row_id"] for r in rows if r["evidence_type"] == "computed"]
     if comp:
@@ -127,6 +128,12 @@ def main(ticker):
                                  f"vs {b} days a year earlier ({r['row_id']} vs {o['row_id']}); "
                                  "growth rates are distorted (e.g. a 53-week year).")
                         break
+    for r in rows:
+        if r.get("cross_check", "").startswith("DOES NOT MATCH"):
+            L.append(f"- RELEASE MISMATCH: {r['row_id']} {r['metric']} = {r['value']} {r['units']} "
+                     f"{r['cross_check']}. Treat the release figure as unverified.")
+        elif r.get("cross_check"):
+            L.append(f"- {r['row_id']} {r['metric']}: {r['cross_check']}.")
     rel = next((r for r in rows if r["metric"] == "Revenue (release headline)"), None)
     imp = next((r for r in rows if r["metric"].startswith("Revenue, implied final quarter")), None)
     if rel and imp and rel["value"] != NOT_FOUND:
@@ -177,6 +184,12 @@ def main(ticker):
     L.append("- SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, "
              "monitored contact address at fetch time. Confirm before presenting.")
     L.append("- The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.")
+    hs = man.get("edgar_history_start", "")
+    if hs and hs != NOT_FOUND and (today - date.fromisoformat(hs)).days < 730:
+        L.append(f"- WARNING: this registrant's EDGAR history (CIK {man['cik']}) starts on {hs}. "
+                 "Earlier filings (older 10-Ks, prior-year 10-Qs) may be under a predecessor "
+                 "registrant, e.g. after a reorganisation or re-domiciling. This tool does not "
+                 "link registrants automatically; those items show 'not found'.")
     latest = max((d["filing_date"] for d in man["documents"]
                   if d.get("filing_date") and d["filing_date"] != NOT_FOUND), default="")
     r = sub["filings"]["recent"]

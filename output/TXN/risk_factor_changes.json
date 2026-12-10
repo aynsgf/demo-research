@@ -1,0 +1,152 @@
+{
+ "ticker": "TXN",
+ "latest_10k": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+ "prior_10k": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000007/txn-20241231.htm",
+ "unchanged": 31,
+ "items": [
+  {
+   "change": "new",
+   "score": 0.418,
+   "latest": "We have facilities in more than 30 countries. About 60% of our revenue comes from customers with headquarter locations outside the United States. Revenue from end customers headquartered in China represented about 20% of our revenue in 2025, while revenue from products shipped into China represented about 50% of our revenue in 2025. We also continue to expand our offerings of online transactions and services worldwide.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.527,
+   "latest": "The semiconductor industry has recently been the focus of increased regulatory activity and scrutiny, which has contributed to variability in global trade conditions and supply chains. Certain countries where we operate, particularly the United States and China, have experienced, and other countries may experience, geopolitical tensions and administrative measures that affect global trade and macroeconomic conditions through the imposition of tariffs, including tariffs specific to the products that we sell, import or export restrictions, trade embargoes and sanctions, restrictions on cross-border investment and other trade barriers applicable to the semiconductor industry. Geopolitical tensions and administrative measures could limit our access to markets or impact our ability to deliver products, support customers, purchase or receive manufacturing equipment or materials, limit our suppliers\u2019 and customers\u2019 access to our products, or cause customers to seek alternate suppliers, which could adversely affect our operations and financial results.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "new",
+   "score": 0.323,
+   "latest": "As reporting and disclosure requirements evolve, the failure, or perceived failure, to meet applicable reporting standards or regulatory expectations could adversely affect our results of operations and reputation.",
+   "prior": "",
+   "latest_source": "S1",
+   "prior_source": ""
+  },
+  {
+   "change": "reworded",
+   "score": 0.64,
+   "latest": "In particular, our manufacturing processes and critical manufacturing equipment, and those of our suppliers, require that certain key materials, services and utilities be available. Geopolitical tensions are disrupting and reshaping global supply chains, and suppliers of these items have and might continue to extend lead times, limit supply or increase prices due to factors beyond our control. Further, certain key materials used in semiconductor manufacturing are primarily sourced from limited geographies. Governments have adopted or proposed measures, including export controls on certain minerals, materials and equipment, that could adversely affect equipment and material availability, cost or movement. Limited or delayed access to and high costs of key materials, services and utilities could adversely affect our results of operations.",
+   "prior": "In particular, our manufacturing processes and critical manufacturing equipment, and those of our suppliers, require that certain key materials, services and utilities be available. Suppliers of these items have and might continue to extend lead times, limit supply or increase prices due to factors beyond our control. Limited or delayed access to and high costs of key materials, services and utilities could adversely affect our results of operations.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.758,
+   "latest": "In 2025, less than 20% of our revenue was generated from sales of our products through distributors. Our distributors carry competing product lines, and our sales could be affected if semiconductor distributors promote competing products over our products. Moreover, our results of operations could be affected if our distributors are subject to administrative measures that materially affect their ability to operate or our ability to supply customers with products or if our distributors suffer financial difficulties that result in their inability to pay amounts owed to us. Disputes with current or former distributors could be disruptive or harmful to our business.",
+   "prior": "In 2024, about 20% of our revenue was generated from sales of our products through distributors. Our distributors carry competing product lines, and our sales could be affected if semiconductor distributors promote competing products over our products. Moreover, our results of operations could be affected if our distributors suffer financial difficulties that result in their inability to pay amounts owed to us. Disputes with current or former distributors could be disruptive or harmful to our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.847,
+   "latest": "We are subject to laws and regulations in various jurisdictions that determine how much profit has been earned and when it is subject to taxation in that jurisdiction. These laws and regulations can be complex and subject to interpretation. In addition, many countries have enacted or begun the process of enacting laws that align with the Organisation for Economic Cooperation and Development\u2019s Base Erosion and Profit Shifting recommendations; application of these laws to U.S.-based multinational corporations remains uncertain. Changes in laws and regulations could affect the jurisdictions in which our profits are earned and taxed, which could in turn affect our results of operations. Each quarter we forecast our tax expense based on our forecast of our performance for the year. If that performance forecast changes, our forecasted tax expense will change.",
+   "prior": "We are subject to laws and regulations in various jurisdictions that determine how much profit has been earned and when it is subject to taxation in that jurisdiction. These laws and regulations can be complex and subject to interpretation. In addition, many countries have enacted or begun the process of enacting laws that align with the Organisation for Economic Cooperation and Development\u2019s Base Erosion and Profit Shifting recommendations. Changes in these laws and regulations could affect the locations where we are deemed to earn income, which could in turn affect our results of operations. Each quarter we forecast our tax expense based on our forecast of our performance for the year. If that performance forecast changes, our forecasted tax expense will change.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.872,
+   "latest": "We are subject to complex laws, rules and regulations on an international, national and local level that affect our domestic and international operations relating to, for example, the environment and climate change; safety; health; trade, including import and export; bribery and corruption; financial reporting; tax; data privacy and protection; labor and employment; competition; facilities and code compliance; market access; pandemics, epidemics or other public health crises; intellectual property ownership and infringement; and the movement of currency. Compliance with these laws, rules and regulations may be onerous and expensive and could restrict our ability to manufacture or ship our products and operate our business. From time to time, we receive inquiries from government entities, which could result in enforcement actions or litigation leading to potential disruptions to our operations, or significant fines, penalties or other legal liability. Furthermore, should these laws, rules and regulations be amended or expanded, or new ones enacted, we could incur materially greater compliance costs or restrictions on our ability to manufacture our products and operate our business.",
+   "prior": "We are subject to complex laws, rules and regulations on an international, national and local level that affect our domestic and international operations relating to, for example, the environment and climate change; safety; health; trade, including import and export; bribery and corruption; financial reporting; tax; data privacy and protection; labor and employment; competition; facilities and code compliance; market access; pandemics, epidemics or other public health crises; intellectual property ownership and infringement; and the movement of currency. Compliance with these laws, rules and regulations may be onerous and expensive and could restrict our ability to manufacture or ship our products and operate our business. From time to time, we receive inquiries from government entities regarding our compliance with laws and regulations, and we could be subject to related litigation, investigations or enforcement activity that can be unpredictable and time-consuming, as well as disruptions to our operations, or significant fines, penalties or other legal liability. Furthermore, should these laws, rules and regulations be amended or expanded, or new ones enacted, we could incur materially greater compliance costs or restrictions on our ability to manufacture our products and operate our business.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.909,
+   "latest": "Our customers include companies in a wide range of markets and sectors within those markets. If demand in one or more sectors within our markets declines or the rate of growth slows, our results of operations may be adversely affected. The cyclical nature of the semiconductor market occasionally leads to significant and rapid increases and decreases in product demand. Additionally, the loss or significant curtailment of purchases by one or more of our large customers, including curtailments due to a change in the design or manufacturing sourcing policies or practices of these customers, the timing of customer or distributor inventory adjustments, changes in demand for customer products, tariffs, export controls or other trade measures, may adversely affect our results of operations and financial condition.",
+   "prior": "Our customers include companies in a wide range of end markets and sectors within those markets. If demand in one or more sectors within our end markets declines or the rate of growth slows, our results of operations may be adversely affected. The cyclical nature of the semiconductor market occasionally leads to significant and rapid increases and decreases in product demand. Additionally, the loss or significant curtailment of purchases by one or more of our large customers, including curtailments due to a change in the design or manufacturing sourcing policies or practices of these customers, the timing of customer or distributor inventory adjustments, changes in demand for customer products, or trade restrictions, may adversely affect our results of operations and financial condition.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.924,
+   "latest": "We face intense technological and pricing competition in the markets in which we operate. We expect this competition will continue to increase from large competitors and from small competitors serving niche markets, and also from emerging companies, particularly in Asia, that sell products into the same markets in which we operate. For example, we may face increased competition as a result of China actively promoting and reshaping its domestic semiconductor industry through policy changes and investment, which could prevent us from competing effectively. Certain competitors possess sufficient financial, technical and management resources and utilize available incentives offered by various countries and government entities to develop and market products that may compete favorably against our products, and consolidation among our competitors may allow them to compete more effectively. The price and product development pressures that result from competition may lead to reduced profit margins and lost business opportunities in the event that we are unable to match the price declines or cost efficiencies, or meet the technological, product, support, software or manufacturing advancements of our competitors.",
+   "prior": "We face intense technological and pricing competition in the markets in which we operate. We expect this competition will continue to increase from large competitors and from small competitors serving niche markets, and also from emerging companies, particularly in Asia, that sell products into the same markets in which we operate. For example, we may face increased competition as a result of China actively promoting and reshaping its domestic semiconductor industry through policy changes and investment. These actions, in conjunction with trade tensions, may restrict us from participating in the China market or may prevent us from competing effectively. Certain competitors possess sufficient financial, technical and management resources and utilize available incentives offered by various countries and government entities to develop and market products that may compete favorably against our products, and consolidation among our competitors may allow them to compete more effectively. The price and product development pressures that result from competition may lead to reduced profit margins and lost business opportunities in the event that we are unable to match the price declines or cost efficiencies, or meet the technological, product, support, software or manufacturing advancements of our competitors.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.944,
+   "latest": "Our results of operations could be adversely affected by distributors\u2019 promotion of competing product lines or our distributors\u2019 financial performance and operations.",
+   "prior": "Our results of operations could be adversely affected by distributors\u2019 promotion of competing product lines or our distributors\u2019 financial performance.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.962,
+   "latest": "Our inability to timely implement new manufacturing technologies, install manufacturing equipment or secure necessary personnel for manufacturing operations could adversely affect our results of operations. We have made and will continue to make investments in manufacturing capacity consistent with our capital management strategy, and we might not realize our expected return on those investments. We subcontract a portion of our wafer fabrication and assembly and testing of our products, and we depend on third parties (including contractors and other service providers) to support key portions of our operations (including manufacturing operations and advanced logic manufacturing process technology development) and to construct our facilities. We do not have long-term contracts with all of these suppliers, and the number of alternate suppliers is limited. Reliance on these suppliers involves risks, including possible shortages of capacity in periods of high demand, suppliers\u2019 inability to develop and deliver advanced logic manufacturing process technology or build facilities in a timely, cost-effective, and appropriate manner, the possibility of suppliers\u2019 imposition of increased costs on us and the unauthorized disclosure or use of our intellectual property. In addition, failure by these suppliers to fulfill expectations, commitments and responsibilities in accordance with agreed terms or applicable laws, rules and regulations (including health, safety, forced labor, human trafficking and supply chain standards) could adversely affect our results of operations, financial condition and reputation.",
+   "prior": "Our inability to timely implement new manufacturing technologies, install manufacturing equipment or secure necessary personnel for manufacturing operations could adversely affect our results of operations. We have made and will continue to make significant investments in manufacturing capacity, and we might not realize our expected return on those investments. We subcontract a portion of our wafer fabrication and assembly and testing of our products, and we depend on third parties (including contractors and other service providers) to support key portions of our operations (including manufacturing operations and advanced logic manufacturing process technology development) and to construct our facilities. We do not have long-term contracts with all of these suppliers, and the number of alternate suppliers is limited. Reliance on these suppliers involves risks, including possible shortages of capacity in periods of high demand, suppliers\u2019 inability to develop and deliver advanced logic manufacturing process technology or build facilities in a timely, cost-effective, and appropriate manner, the possibility of suppliers\u2019 imposition of increased costs on us and the unauthorized disclosure or use of our intellectual property. In addition, failure by these suppliers to fulfill expectations, commitments and responsibilities in accordance with agreed terms or applicable laws, rules and regulations (including health, safety, forced labor, human trafficking and supply chain standards) could adversely affect our results of operations, financial condition and reputation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.963,
+   "latest": "We have received and may in the future continue to receive government incentives, including but not limited to tax incentives, designed to encourage certain investments in our operations. We may be subject to increased scrutiny from government entities, shareholders and others on how these incentives are earned and spent. Such incentives could be subject to reduction, modification, clawback or termination, and such changes to these incentives could adversely affect our results of operations, financial condition and reputation.",
+   "prior": "We have received and may in the future continue to receive government incentives, including but not limited to tax incentives, designed to encourage certain investments in our operations. We may be subject to increased scrutiny from government entities, shareholders and others on how these incentives are used and spent. Such incentives could be subject to reduction, modification, clawback or termination, and such changes to these incentives could adversely affect our results of operations, financial condition and reputation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.975,
+   "latest": "We maintain bank accounts, a portfolio of investments, access to one or more revolving credit facilities and the ability to issue debt to support the financing needs of the company. Our ability to fund our operations, invest in our business, make strategic acquisitions, service our debt obligations and meet our cash return objectives depends upon continuous access to our bank and investment accounts, and may depend on access to our bank credit lines that support commercial paper borrowings and provide additional liquidity through short-term bank loans. If we are unable to access these accounts and credit lines (for example, due to instability in the financial markets), our results of operations and financial condition could be adversely affected and our ability to access the capital markets or redeem our investments could be restricted.",
+   "prior": "We maintain bank accounts, a portfolio of investments, access to one or more revolving credit agreements and the ability to issue debt to support the financing needs of the company. Our ability to fund our operations, invest in our business, make strategic acquisitions, service our debt obligations and meet our cash return objectives depends upon continuous access to our bank and investment accounts, and may depend on access to our bank credit lines that support commercial paper borrowings and provide additional liquidity through short-term bank loans. If we are unable to access these accounts and credit lines (for example, due to instability in the financial markets), our results of operations and financial condition could be adversely affected and our ability to access the capital markets or redeem our investments could be restricted.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.987,
+   "latest": "Our profit margins vary due to a number of factors, which may include customer demand and shipment volume; capital expenditures and resulting depreciation; our manufacturing processes; product mix; inventory levels; tariffs; freight costs; and new accounting pronouncements or changes in existing accounting practices or standards. In addition, we operate in a highly competitive market environment that might adversely affect pricing for our products. Because we own much of our manufacturing capacity, a significant portion of our operating costs is fixed. With our capacity expansions, capital expenditures and depreciation have increased. In general, these fixed costs do not decline with reductions in customer demand or factory loadings, and can adversely affect profit margins as a result.",
+   "prior": "Our profit margins vary due to a number of factors, which may include customer demand and shipment volume; capital expenditures and resulting depreciation; our manufacturing processes; product mix; inventory levels; tariffs; freight costs; and new accounting pronouncements or changes in existing accounting practices or standards. In addition, we operate in a highly competitive market environment that might adversely affect pricing for our products. Because we own much of our manufacturing capacity, a significant portion of our operating costs is fixed. With our planned capacity expansions, capital expenditures and depreciation have increased. In general, these fixed costs do not decline with reductions in customer demand or factory loadings, and can adversely affect profit margins as a result.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 0.988,
+   "latest": "We have facilities in more than 30 countries and as a result are subject to taxation and audit by a number of taxing authorities. Tax rates vary among the jurisdictions in which we operate. If our tax rate increases, our results of operations could be adversely affected. A number of factors could cause our tax rate to increase, including changes in the jurisdictions in which our profits are earned and taxed; changes in the mix of profits from those jurisdictions; changes in available tax credits or deductions, including for amounts relating to stock compensation; changes in applicable tax rates; changes in tariff regulations or surcharges; changes in accounting principles; or adverse resolution of audits by taxing authorities. We have deferred tax assets on our balance sheet. Changes in applicable tax laws and regulations or in our business performance could affect our ability to realize those deferred tax assets, which could also affect our results of operations.",
+   "prior": "We have facilities in more than 30 countries and as a result are subject to taxation and audit by a number of taxing authorities. Tax rates vary among the jurisdictions in which we operate. If our tax rate increases, our results of operations could be adversely affected. A number of factors could cause our tax rate to increase, including a change in the jurisdictions in which our profits are earned and taxed; a change in the mix of profits from those jurisdictions; changes in available tax credits or deductions, including for amounts relating to stock compensation; changes in applicable tax rates; changes in tariff regulations or surcharges; changes in accounting principles; or adverse resolution of audits by taxing authorities. We have deferred tax assets on our balance sheet. Changes in applicable tax laws and regulations or in our business performance could affect our ability to realize those deferred tax assets, which could also affect our results of operations.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "reworded",
+   "score": 1.0,
+   "latest": "Claims based on warranty, product liability, epidemic or delivery failures, or other grounds relating to our products, software, manufacturing, services, designs, communications or cybersecurity could lead to significant expenses as we defend the claims or pay damage awards or settlements. In the event of a claim, we would also incur costs if we decide to compensate the affected customer or end consumer. Any such claims may also cause us to write off the value of related inventory. We maintain product liability insurance, but there is no guarantee that such insurance will be available or adequate to protect against all such claims. In addition, it is possible for a customer to recall a product containing a TI part, for example with respect to products used in automotive applications or handheld electronics, which may cause us to incur costs and expenses relating to the recall. Improper, incorrect, illicit or unauthorized storage, handling, modification, diversion or use of our products, or use of counterfeit products, by third parties could result in reputational harm. Any of these events could adversely affect our results of operations, financial condition and reputation.",
+   "prior": "Claims based on warranty, product liability, epidemic or delivery failures, or other grounds relating to our products, software, manufacturing, services, designs, communications or cybersecurity could lead to significant expenses as we defend the claims or pay damage awards or settlements. In the event of a claim, we would also incur costs if we decide to compensate the affected customer or end consumer. Any such claims may also cause us to write off the value of related inventory. We maintain product liability insurance, but there is no guarantee that such insurance will be available or adequate to protect against all such claims. In addition, it is possible for a customer to recall a product containing a TI part, for example, with respect to products used in automotive applications or handheld electronics, which may cause us to incur costs and expenses relating to the recall. Improper, incorrect, illicit or unauthorized storage, handling, modification, diversion or use of our products, or use of counterfeit products, by third parties could result in reputational harm. Any of these events could adversely affect our results of operations, financial condition and reputation.",
+   "latest_source": "S1",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.527,
+   "latest": "",
+   "prior": "We have facilities in more than 30 countries. About 60% of our revenue comes from customers with headquarter locations outside the United States; revenue from end customers headquartered in China represents about 20% of our revenue. We also continue to expand our offerings of online transactions and services worldwide. Certain countries where we operate have experienced, and other countries may experience, geopolitical tensions that affect global trade and macroeconomic conditions through the enactment of tariffs, import or export restrictions, trade embargoes and sanctions, restrictions on cross-border investment and other trade barriers. Geopolitical tensions may impact our ability to deliver products, support customers, receive manufacturing equipment or cause customers to seek alternate suppliers, which could adversely affect our operations and financial results.",
+   "latest_source": "",
+   "prior_source": "S5"
+  },
+  {
+   "change": "removed",
+   "score": 0.323,
+   "latest": "",
+   "prior": "Increased focus from government authorities, investors, customers and other key stakeholders on environmental, social and governance (ESG) matters has led to new and more stringent reporting standards and disclosure requirements. As the nature, scope and complexity of ESG reporting, diligence and disclosure requirements expand, we might have to undertake costly efforts to control, assess and report on ESG metrics. Any failure, or perceived failure, to achieve stated goals or meet stakeholder expectations and standards could adversely affect our results of operations and reputation.",
+   "latest_source": "",
+   "prior_source": "S5"
+  }
+ ]
+}

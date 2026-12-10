@@ -1,0 +1,99 @@
+{
+  "ticker": "HD",
+  "company": "HOME DEPOT, INC.",
+  "cik": "0000354950",
+  "fetched_utc": "2026-12-10T16:25:01+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000354950.json",
+      "cache_file": "cache/data.sec.gov/2e9bac271f_CIK0000354950.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-03-18",
+      "report_date": "2026-02-01",
+      "accession": "0001628280-26-019436",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
+      "cache_file": "cache/www.sec.gov/777d10dd6b_hd-20260201.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-03-21",
+      "report_date": "2025-02-02",
+      "accession": "0000354950-25-000085",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm",
+      "cache_file": "cache/www.sec.gov/0447ac15f2_hd-20250202.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-20",
+      "report_date": "2026-11-01",
+      "accession": "0001628280-26-075287",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm",
+      "cache_file": "cache/www.sec.gov/7723c9dcd4_hd-20261101.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-25",
+      "report_date": "2025-11-02",
+      "accession": "0001628280-25-053868",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828025053868/hd-20251102.htm",
+      "cache_file": "cache/www.sec.gov/8e2ddd3c7c_hd-20251102.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0000354950-26-000184",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/0000354950-26-000184-index.htm",
+      "cache_file": "cache/www.sec.gov/0c280c75ba_0000354950-26-000184-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-11-17",
+      "report_date": "2026-11-17",
+      "accession": "0000354950-26-000184",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/hd_exhibit991x11012026.htm",
+      "cache_file": "cache/www.sec.gov/68360870b8_hd_exhibit991x11012026.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000354950.json",
+      "cache_file": "cache/data.sec.gov/024b0b0974_CIK0000354950.json"
+    }
+  ]
+}

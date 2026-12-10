@@ -1,0 +1,99 @@
+{
+  "ticker": "CAT",
+  "company": "CATERPILLAR INC",
+  "cik": "0000018230",
+  "fetched_utc": "2026-12-10T16:25:25+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0000018230.json",
+      "cache_file": "cache/data.sec.gov/13d0ca77e0_CIK0000018230.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-13",
+      "report_date": "2025-12-31",
+      "accession": "0000018230-26-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "cache_file": "cache/www.sec.gov/9376bc6e0b_cat-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-14",
+      "report_date": "2024-12-31",
+      "accession": "0000018230-25-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+      "cache_file": "cache/www.sec.gov/cb7cdb0ad1_cat-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-04",
+      "report_date": "2026-09-30",
+      "accession": "0000018230-26-000057",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "cache_file": "cache/www.sec.gov/43bab4dca8_cat-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-03",
+      "report_date": "2025-09-30",
+      "accession": "0000018230-25-000048",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000048/cat-20250930.htm",
+      "cache_file": "cache/www.sec.gov/a1def23fa7_cat-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0000018230-26-000052",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/0000018230-26-000052-index.htm",
+      "cache_file": "cache/www.sec.gov/ca98c6f7f2_0000018230-26-000052-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-29",
+      "report_date": "2026-10-29",
+      "accession": "0000018230-26-000052",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "cache_file": "cache/www.sec.gov/94acb8e745_ex991toformcat3q2026earnin.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000018230.json",
+      "cache_file": "cache/data.sec.gov/e7b0ce0a20_CIK0000018230.json"
+    }
+  ]
+}

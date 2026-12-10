@@ -1,0 +1,99 @@
+{
+  "ticker": "ABBV",
+  "company": "AbbVie Inc.",
+  "cik": "0001551152",
+  "fetched_utc": "2026-12-10T16:23:12+00:00",
+  "edgar_history_start": "",
+  "documents": [
+    {
+      "role": "ticker_map",
+      "description": "SEC ticker to CIK map",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "cache_file": "cache/www.sec.gov/ace4a0fb8e_company_tickers.json"
+    },
+    {
+      "role": "submissions",
+      "description": "EDGAR filing history",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/submissions/CIK0001551152.json",
+      "cache_file": "cache/data.sec.gov/13c98f7155_CIK0001551152.json"
+    },
+    {
+      "role": "annual_latest",
+      "description": "Latest 10-K",
+      "form": "10-K",
+      "filing_date": "2026-02-20",
+      "report_date": "2025-12-31",
+      "accession": "0001551152-26-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+      "cache_file": "cache/www.sec.gov/193a973a29_abbv-20251231.htm"
+    },
+    {
+      "role": "annual_prior",
+      "description": "Prior 10-K (for risk-factor comparison)",
+      "form": "10-K",
+      "filing_date": "2025-02-14",
+      "report_date": "2024-12-31",
+      "accession": "0001551152-25-000020",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm",
+      "cache_file": "cache/www.sec.gov/dab1b47ca9_abbv-20241231.htm"
+    },
+    {
+      "role": "quarterly_latest",
+      "description": "Latest 10-Q",
+      "form": "10-Q",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-09-30",
+      "accession": "0001551152-26-000037",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+      "cache_file": "cache/www.sec.gov/98ee3aaf55_abbv-20260930.htm"
+    },
+    {
+      "role": "quarterly_prior_year",
+      "description": "Comparable prior-year 10-Q (same quarter, one year earlier)",
+      "form": "10-Q",
+      "filing_date": "2025-11-04",
+      "report_date": "2025-09-30",
+      "accession": "0001551152-25-000049",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000049/abbv-20250930.htm",
+      "cache_file": "cache/www.sec.gov/47f2a4fc61_abbv-20250930.htm"
+    },
+    {
+      "role": "earnings_8k_index",
+      "description": "8-K filing index page",
+      "form": "8-K",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0001551152-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/0001551152-26-000033-index.htm",
+      "cache_file": "cache/www.sec.gov/2f227f2876_0001551152-26-000033-index.htm"
+    },
+    {
+      "role": "earnings_release",
+      "description": "Latest earnings release (8-K Item 2.02, Exhibit 99.1)",
+      "form": "8-K EX-99.1",
+      "filing_date": "2026-10-30",
+      "report_date": "2026-10-30",
+      "accession": "0001551152-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+      "cache_file": "cache/www.sec.gov/dfc09285b9_abbv-20260930xexhibit991.htm"
+    },
+    {
+      "role": "xbrl_companyfacts",
+      "description": "SEC XBRL company facts (all reported values)",
+      "form": "",
+      "filing_date": "",
+      "report_date": "",
+      "accession": "",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+      "cache_file": "cache/data.sec.gov/1a73550bd9_CIK0001551152.json"
+    }
+  ]
+}

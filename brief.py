@@ -7,6 +7,7 @@ No AI writing and no paraphrasing: the brief contains only
 check.py verifies all of that.
 """
 import csv
+import json
 import os
 import re
 import sys
@@ -186,12 +187,14 @@ def main(ticker):
         L.append("")
     L.append(f"### Latest earnings release headline (8-K Ex. 99.1, unaudited) [{sid('earnings_release')}]")
     L.append("")
-    L.append("| Metric | Period | Value |")
-    L.append("|---|---|---|")
+    L.append("| Metric | Period | Value | Cross-check against filings |")
+    L.append("|---|---|---|---|")
     for r in rows:
         if r["source_role"] == "earnings_release":
             p = f"quarter ended {r['period_end']}" if r["period_end"] not in ("", NOT_FOUND) else NOT_FOUND
-            L.append(f"| {r['metric']} | {p} | {cell(r)} |")
+            cc = r.get("cross_check", "")
+            cc = re.sub(r"\b(R\d+)\b", r"[\1]", cc) if cc else ("not applicable" if r["value"] == NOT_FOUND else "")
+            L.append(f"| {r['metric']} | {p} | {cell(r)} | {cc} |")
     L.append("")
 
     # 3. What changed ------------------------------------------------------
@@ -213,7 +216,7 @@ def main(ticker):
             L.append(f"| {r['metric']} | {period(r)} | {cell(r)} | {cell(old)} | {cell(ch)} |")
             n += 1
         if not n:
-            L.append(f"| {NOT_FOUND} | | | | |")
+            L.append(f"| {NOT_FOUND} [{sid(new_role)}] | | | | |")
         L.append("")
 
     change_table("quarterly_latest", "quarterly_prior_year",
@@ -226,7 +229,8 @@ def main(ticker):
     L.append("")
     if rel_rev and rel_rev["value"] != NOT_FOUND and implied and rel_rev["period_end"] == implied["period_end"]:
         a = float(rel_rev["value"]) * (1e9 if rel_rev["units"] == "USD billions" else 1e6)
-        tol = 0.05e9 if rel_rev["units"] == "USD billions" else 0.5e6
+        dec = len(rel_rev["value"].split(".")[1]) if "." in rel_rev["value"] else 0
+        tol = 0.5 * 10 ** -dec * (1e9 if rel_rev["units"] == "USD billions" else 1e6)
         verdict = ("These agree within the release's rounding."
                    if abs(a - float(implied["value"])) <= tol else
                    "These do NOT agree within the release's rounding; see review.md.")
@@ -247,7 +251,7 @@ def main(ticker):
     else:
         new_p = old_p = []
     if not new_p or not old_p:
-        L.append(f"- Risk-factor comparison: {NOT_FOUND} (Item 1A could not be located in both 10-Ks) "
+        L.append(f"- Risk-factor comparison: {NOT_FOUND} (Item 1A could not be located in both the latest and prior 10-K) "
                  f"[{sid('annual_latest')}] [{sid('annual_prior')}]")
         L.append("")
         diff = None
@@ -351,6 +355,21 @@ def main(ticker):
         R += [f"- (best overlap {s:.2f}) {p}" for s, p in diff["removed"]]
         with open(os.path.join(out_dir(ticker), "risk_factor_changes.md"), "w") as f:
             f.write("\n".join(R) + "\n")
+        # Same data, structured, for the dashboard's filterable view.
+        items = ([{"change": "new", "score": round(sc, 3), "latest": p, "prior": "",
+                   "latest_source": sid("annual_latest"), "prior_source": ""} for sc, p in diff["new"]]
+                 + [{"change": "reworded", "score": round(sc, 3), "latest": p, "prior": o,
+                     "latest_source": sid("annual_latest"), "prior_source": sid("annual_prior")}
+                    for sc, p, o in diff["reworded"]]
+                 + [{"change": "restructured", "score": round(sc, 3), "latest": p, "prior": "",
+                     "latest_source": sid("annual_latest"), "prior_source": ""}
+                    for sc, p in diff["restructured"]]
+                 + [{"change": "removed", "score": round(sc, 3), "latest": "", "prior": p,
+                     "latest_source": "", "prior_source": sid("annual_prior")} for sc, p in diff["removed"]])
+        with open(os.path.join(out_dir(ticker), "risk_factor_changes.json"), "w") as f:
+            json.dump({"ticker": ticker, "latest_10k": doc("annual_latest")["url"],
+                       "prior_10k": doc("annual_prior")["url"], "unchanged": diff["unchanged"],
+                       "items": items}, f, indent=1)
 
 
 if __name__ == "__main__":

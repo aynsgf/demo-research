@@ -140,12 +140,15 @@ def display_value(value, units):
     if value == NOT_FOUND or value == "" or value is None:
         return NOT_FOUND
     v = float(value)
+    neg = "-" if v < 0 else ""
     if units == "USD":
-        return f"${v / 1e6:,.0f} million"
+        return f"{neg}${abs(v) / 1e6:,.0f} million"
+    if units == "USD millions":
+        return f"{neg}${abs(v):,.1f} million"
     if units == "USD billions":
-        return f"${v:,.1f} billion"
+        return f"{neg}${abs(v):,.1f} billion"
     if units == "USD/shares":
-        return f"${v:,.2f}"
+        return f"{neg}${abs(v):,.2f}"
     if units == "shares":
         return f"{v / 1e6:,.1f} million shares"
     if units == "percent":

@@ -1,0 +1,5 @@
+# Dashboard only (app.py). The pipeline itself (fetch/extract/brief/review/
+# check/run_all) uses the Python standard library and needs none of these.
+streamlit>=1.40,<2
+plotly>=5.20,<7
+pandas>=2.0,<4
