@@ -2,7 +2,8 @@
   "ticker": "XOM",
   "company": "ExxonMobil Holdings Corp",
   "cik": "0002115436",
-  "fetched_utc": "2026-12-10T16:16:23+00:00",
+  "fetched_utc": "2026-12-10T16:56:46+00:00",
+  "edgar_history_start": "2026-07-01",
   "documents": [
     {
       "role": "ticker_map",

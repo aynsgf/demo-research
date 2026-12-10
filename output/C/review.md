@@ -72,7 +72,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 
 ## 5. Possibly stale assumptions
 
-- Report generated 2026-12-10; filings fetched 2026-12-10T16:21:43+00:00.
+- Report generated 2026-12-10; filings fetched 2026-12-10T16:54:46+00:00.
 - Latest 10-K: filed 2026-02-20 (293 days ago).
 - Prior 10-K (for risk-factor comparison): filed 2025-02-21 (657 days ago).
 - Latest 10-Q: filed 2026-11-05 (35 days ago).
@@ -84,6 +84,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, monitored contact address at fetch time. Confirm before presenting.
 - The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.
 - Filings made after 2026-11-05 that this tool did not read:
+  - 2026-12-10 FWP
   - 2026-12-10 424B2
   - 2026-12-09 FWP
   - 2026-12-09 424B3
@@ -98,7 +99,6 @@ This file is for the person checking brief.md. The tool collects and arranges pu
   - 2026-12-07 424B2
   - 2026-12-04 S-8
   - 2026-12-04 FWP
-  - 2026-12-04 424B2
 
 ## 6. What this tool is not allowed to do
 

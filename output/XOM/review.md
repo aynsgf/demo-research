@@ -84,7 +84,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 
 ## 5. Possibly stale assumptions
 
-- Report generated 2026-12-10; filings fetched 2026-12-10T16:16:23+00:00.
+- Report generated 2026-12-10; filings fetched 2026-12-10T16:56:46+00:00.
 - Latest 10-Q: filed 2026-11-02 (38 days ago).
 - 8-K filing index page: filed 2026-10-30 (41 days ago).
 - Latest earnings release (8-K Item 2.02, Exhibit 99.1): filed 2026-10-30 (41 days ago).
@@ -92,6 +92,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 - Risk factors are as of the latest 10-K filing date; events since then are not reflected.
 - SEC fair-access: the tool cannot verify that SEC_CONTACT_EMAIL held a real, monitored contact address at fetch time. Confirm before presenting.
 - The ticker-to-CIK mapping is the SEC's current list; tickers can be reassigned.
+- WARNING: this registrant's EDGAR history (CIK 0002115436) starts on 2026-07-01. Earlier filings (older 10-Ks, prior-year 10-Qs) may be under a predecessor registrant, e.g. after a reorganisation or re-domiciling. This tool does not link registrants automatically; those items show 'not found'.
 - Filings made after 2026-11-02 that this tool did not read:
   - 2026-11-30 4
   - 2026-11-25 4

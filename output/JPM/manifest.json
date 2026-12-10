@@ -2,7 +2,7 @@
   "ticker": "JPM",
   "company": "JPMORGAN CHASE & CO",
   "cik": "0000019617",
-  "fetched_utc": "2026-12-10T16:18:16+00:00",
+  "fetched_utc": "2026-12-10T16:53:43+00:00",
   "edgar_history_start": "",
   "documents": [
     {
@@ -54,16 +54,6 @@
       "accession": "",
       "url": "https://data.sec.gov/submissions/CIK0000019617-submissions-003.json",
       "cache_file": "cache/data.sec.gov/03962fb2d6_CIK0000019617-submissions-003.json"
-    },
-    {
-      "role": "submissions_page",
-      "description": "EDGAR filing history, 2025-04-17 to 2025-05-28",
-      "form": "",
-      "filing_date": "",
-      "report_date": "",
-      "accession": "",
-      "url": "https://data.sec.gov/submissions/CIK0000019617-submissions-007.json",
-      "cache_file": "cache/data.sec.gov/23de8152c2_CIK0000019617-submissions-007.json"
     },
     {
       "role": "submissions_page",

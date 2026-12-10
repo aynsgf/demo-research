@@ -2,7 +2,8 @@
   "ticker": "AAPL",
   "company": "Apple Inc.",
   "cik": "0000320193",
-  "fetched_utc": "2026-12-10T16:03:02+00:00",
+  "fetched_utc": "2026-12-10T16:52:01+00:00",
+  "edgar_history_start": "",
   "documents": [
     {
       "role": "ticker_map",

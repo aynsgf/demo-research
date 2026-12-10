@@ -65,7 +65,7 @@ This file is for the person checking brief.md. The tool collects and arranges pu
 
 ## 5. Possibly stale assumptions
 
-- Report generated 2026-12-10; filings fetched 2026-12-10T16:18:16+00:00.
+- Report generated 2026-12-10; filings fetched 2026-12-10T16:53:43+00:00.
 - Latest 10-K: filed 2026-02-13 (300 days ago).
 - Prior 10-K (for risk-factor comparison): filed 2025-02-14 (664 days ago).
 - Latest 10-Q: filed 2026-11-03 (37 days ago).

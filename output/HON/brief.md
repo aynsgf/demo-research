@@ -112,4 +112,4 @@ Business description: not found (Item 1 of the latest 10-K could not be located)
 - [S8] EDGAR filing history: https://data.sec.gov/submissions/CIK0000773840.json (cached: cache/data.sec.gov/6f56abbe03_CIK0000773840.json)
 - [S9] SEC ticker to CIK map: https://www.sec.gov/files/company_tickers.json (cached: cache/www.sec.gov/ace4a0fb8e_company_tickers.json)
 
-Retrieval log with timestamps: logs/retrieval_log.csv. Filings fetched 2026-12-10T16:25:43+00:00.
+Retrieval log with timestamps: logs/retrieval_log.csv. Filings fetched 2026-12-10T16:58:16+00:00.

@@ -173,4 +173,4 @@ Prior wording (first changed sentence) [S5]:
 - [S8] EDGAR filing history: https://data.sec.gov/submissions/CIK0000354950.json (cached: cache/data.sec.gov/2e9bac271f_CIK0000354950.json)
 - [S9] SEC ticker to CIK map: https://www.sec.gov/files/company_tickers.json (cached: cache/www.sec.gov/ace4a0fb8e_company_tickers.json)
 
-Retrieval log with timestamps: logs/retrieval_log.csv. Filings fetched 2026-12-10T16:25:01+00:00.
+Retrieval log with timestamps: logs/retrieval_log.csv. Filings fetched 2026-12-10T16:57:41+00:00.
