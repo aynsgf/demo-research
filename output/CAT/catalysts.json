@@ -3,7 +3,7 @@
   "company": "CATERPILLAR INC",
   "composite_score": 9,
   "composite_rule": "highest score among the signals below; 0 if there are none",
-  "eightk_signal_count": 3,
+  "eightk_signal_count": 2,
   "scanned_8ks": [
     {
       "role": "recent_8k_1",
@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On October 15, 2026, Caterpillar Inc. (the “Company”) announced that Denise C. Johnson is transitioning from her position as group president of Resource Industries, effective as of November 1, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"
@@ -153,7 +154,7 @@
     {
       "source": "8-K",
       "item": "1.01",
-      "event_type": "Material agreement",
+      "event_type": "Material agreement · New debt obligation",
       "subtype": "agreement",
       "scope": "n/a",
       "score": 9,
@@ -167,40 +168,31 @@
       "snippet": "Creation of Revolving Credit Facility On August 27, 2026, Caterpillar Inc. (“Caterpillar”) entered into a Credit Agreement (2026 364-Day Facility) (the “364-Day Credit Agreement”) among Caterpillar, Caterpillar Financial Services Corporation (“Cat Financial”), Caterpillar International Finance Designated Activity Company (“CIF”), Caterpillar International Finance Luxembourg S.à r.l.",
       "snippet_location": "Item 1.01 section",
       "playbook": {
-        "group": "M&A Advisory + Leveraged Finance",
+        "group": "M&A / Financing",
         "actions": [
-          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+          "Read the filed agreement to classify it (M&A, financing or commercial)",
+          "Note the counterparties, size and key terms",
+          "Note the new obligation's amount, rate and maturity"
         ]
       },
+      "also": [
+        {
+          "item": "2.03",
+          "event_type": "New debt obligation",
+          "subtype": "debt",
+          "scope": "n/a",
+          "score": 7,
+          "score_rule": "Item 2.03 filed (fixed score 7)",
+          "form": "8-K",
+          "filing_date": "2026-09-01",
+          "accession": "0001104659-26-104197",
+          "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm",
+          "cache_file": "cache/www.sec.gov/4ff39df82f_tm2624321d1_8k.htm",
+          "snippet": "Creation of Revolving Credit Facility On August 27, 2026, Caterpillar Inc. (“Caterpillar”) entered into a Credit Agreement (2026 364-Day Facility) (the “364-Day Credit Agreement”) among Caterpillar, Caterpillar Financial Services Corporation (“Cat Financial”), Caterpillar International Finance Designated Activity Company (“CIF”), Caterpillar International Finance Luxembourg S.à r.l.",
+          "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)"
+        }
+      ],
       "id": "C2"
-    },
-    {
-      "source": "8-K",
-      "item": "2.03",
-      "event_type": "New debt obligation",
-      "subtype": "debt",
-      "scope": "n/a",
-      "score": 7,
-      "score_rule": "Item 2.03 filed (fixed score 7)",
-      "form": "8-K",
-      "filing_date": "2026-09-01",
-      "accession": "0001104659-26-104197",
-      "items_listed": "1.01,2.03,9.01",
-      "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm",
-      "cache_file": "cache/www.sec.gov/4ff39df82f_tm2624321d1_8k.htm",
-      "snippet": "Creation of Revolving Credit Facility On August 27, 2026, Caterpillar Inc. (“Caterpillar”) entered into a Credit Agreement (2026 364-Day Facility) (the “364-Day Credit Agreement”) among Caterpillar, Caterpillar Financial Services Corporation (“Cat Financial”), Caterpillar International Finance Designated Activity Company (“CIF”), Caterpillar International Finance Luxembourg S.à r.l.",
-      "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)",
-      "playbook": {
-        "group": "DCM",
-        "actions": [
-          "Run a DCM refinancing review of the new obligation's terms and maturity",
-          "Map the debt maturity profile from the latest 10-K debt note",
-          "Open a rates / FX hedging discussion with the treasury team"
-        ]
-      },
-      "id": "C3"
     }
   ]
 }

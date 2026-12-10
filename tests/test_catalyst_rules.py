@@ -80,6 +80,67 @@ class CatalystRules(unittest.TestCase):
                          (check.SURGE_MIN, check.SURGE_OVERLAP, check.SURGE_WORDS))
         self.assertEqual(catalysts.RISK_SURGE_MIN_NEW, 5)
 
+    def test_duplicate_merge(self):
+        q = "The Company entered into a Separation Agreement with SpinCo dated June 29, 2026."
+        mk = lambda item, sub, score, snip, date="2026-06-29": {
+            "item": item, "event_type": catalysts.LABELS[sub], "subtype": sub, "scope": "n/a", "score": score,
+            "score_rule": "r", "form": "8-K", "filing_date": date, "accession": "a", "url": "u", "cache_file": "c",
+            "snippet": snip, "snippet_location": "Item", "playbook": dict(zip(("group", "actions"), catalysts.PLAYBOOK[sub]))}
+        merged = catalysts.merge_duplicates([mk("2.03", "debt", 7, q), mk("1.01", "agreement", 9, q + " ")])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual((merged[0]["item"], merged[0]["score"]), ("1.01", 9))  # highest score is kept on top
+        self.assertEqual([a["item"] for a in merged[0]["also"]], ["2.03"])
+        # a different filing date, or a different quote, stays a separate card
+        self.assertEqual(len(catalysts.merge_duplicates([mk("1.01", "agreement", 9, q),
+                                                         mk("2.03", "debt", 7, q, "2026-07-01")])), 2)
+        self.assertEqual(len(catalysts.merge_duplicates([mk("1.01", "agreement", 9, q),
+                                                         mk("2.03", "debt", 7, "Unrelated notes were issued.")])), 2)
+        for a, b in [(q, q.upper()), (q, q[:-1] + " today."), (q, "Unrelated notes were issued.")]:
+            self.assertEqual(catalysts.near_same(a, b), check.near_same(a, b), "check.py disagrees with catalysts.py")
+
+    def test_playbook_is_neutral(self):
+        for group, actions in list(catalysts.PLAYBOOK.values()) + [catalysts.PLAYBOOK_SUBSIDIARY]:
+            for text in [group] + actions:
+                self.assertIsNone(check.BANNED.search(text), text)
+                self.assertNotRegex(text.lower(), r"\b(pitch|mandate|escalate|investment advice)\b")
+
+    def test_check_catches_duplicate_and_bad_composite(self):
+        import copy, json, os, tempfile
+        tk = "HON"
+        path = os.path.join(check.out_dir(tk), "catalysts.json")
+        if not os.path.exists(path):
+            self.skipTest("HON output not built")
+        good = json.load(open(path))
+        man = json.load(open(os.path.join(check.out_dir(tk), "manifest.json")))
+        merged = next((x for x in good["signals"] if x.get("also")), None)
+        cases = {"composite off the 0-10 scale": lambda c: c.update(composite_score=18)}
+        if merged:
+            def split(c):
+                x = next(x for x in c["signals"] if x.get("also"))
+                extra = dict(x["also"].pop(0), source="8-K", playbook=x["playbook"], id="C99")
+                c["signals"].append(extra)
+                for n, y in enumerate(c["signals"], 1):
+                    y["id"] = f"C{n}"
+            cases["un-merged same-date duplicate"] = split
+        real_out = check.out_dir
+        for name, mutate in cases.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                bad = copy.deepcopy(good)
+                mutate(bad)
+                with open(os.path.join(tmp, "catalysts.json"), "w") as f:
+                    json.dump(bad, f)
+                risk = os.path.join(real_out(tk), "risk_factor_changes.json")
+                if os.path.exists(risk):
+                    with open(risk) as src, open(os.path.join(tmp, "risk_factor_changes.json"), "w") as dst:
+                        dst.write(src.read())
+                check.out_dir = lambda _t: tmp  # the real output folder is never touched
+                check.failures.clear()
+                try:
+                    check.check_catalysts(tk, man)
+                    self.assertTrue(any(f.startswith("[catalysts]") for f in check.failures), name)
+                finally:
+                    check.out_dir = real_out
+                    check.failures.clear()
 
 if __name__ == "__main__":
     unittest.main()

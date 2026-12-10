@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "Non-employee directors may instead elect to receive the annual cash retainer, committee cash retainer fees or other cash fees in fully vested shares of Cisco common stock, fully vested deferred stock units that would be settled in shares after the non-employee director leaves the Board, or a deferred cash payment under the Cisco Systems, Inc. Deferred Compensation Plan.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C1"
@@ -167,10 +168,10 @@
       "snippet": "On April 27, 2026, the Board of Directors of Cisco appointed Nichlas A. Fink to succeed Ms. Wong as Senior Vice President and Chief Accounting Officer of Cisco effective May 20, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C2"

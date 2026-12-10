@@ -3,7 +3,7 @@
   "company": "HONEYWELL INTERNATIONAL INC",
   "composite_score": 9,
   "composite_rule": "highest score among the signals below; 0 if there are none",
-  "eightk_signal_count": 5,
+  "eightk_signal_count": 4,
   "scanned_8ks": [
     {
       "role": "recent_8k_1",
@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On November 30, 2026, Honeywell International Inc. (the “Company”) announced that Dr. Udit Batra, 55, President and Chief Executive Officer of Waters Corporation, has been appointed to serve as an Independent Director on the Company’s Board of Directors, effective December 1, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C1"
@@ -153,7 +154,7 @@
     {
       "source": "8-K",
       "item": "5.02",
-      "event_type": "CEO / CFO / COO departure",
+      "event_type": "CEO / CFO / COO departure (subsidiary / spin-off)",
       "subtype": "csuite_departure",
       "scope": "subsidiary_or_spinoff",
       "score": 5,
@@ -167,10 +168,10 @@
       "snippet": "The current President and CEO of PT, Mr. Ken West, age 49, will depart from the Company on August 31, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Record the leadership change at the subsidiary or spin-off in the coverage plan",
-          "Check whether the unit is a separation or sale candidate (M&A read-across)"
+          "Note the leadership change at the subsidiary or spin-off and its effective date",
+          "Check whether the unit is part of a planned separation or sale"
         ]
       },
       "id": "C2"
@@ -178,7 +179,7 @@
     {
       "source": "8-K",
       "item": "1.01",
-      "event_type": "Material agreement",
+      "event_type": "Material agreement · Acquisition / disposition completed",
       "subtype": "agreement",
       "scope": "n/a",
       "score": 9,
@@ -192,45 +193,36 @@
       "snippet": "In connection with Honeywell International Inc.’s (the “Company”) previously announced plan to spin off its Aerospace Technologies business into an independent, publicly traded company (the “Spin-Off”), the Company entered into certain agreements, more fully described below, that set forth certain terms and conditions of the Spin-Off and provide a framework for the Company’s relationship with Honeywell Aerospace Inc. (“Honeywell Aerospace”) following the Spin-Off, including the allocation between the Company and Honeywell Aerospace of the Company’s and Honeywell Aerospace’s assets, liabilities and obligations.",
       "snippet_location": "Item 1.01 section",
       "playbook": {
-        "group": "M&A Advisory + Leveraged Finance",
+        "group": "M&A / Financing",
         "actions": [
-          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+          "Read the filed agreement to classify it (M&A, financing or commercial)",
+          "Note the counterparties, size and key terms",
+          "Check the 8-K exhibits for how the deal was financed"
         ]
       },
+      "also": [
+        {
+          "item": "2.01",
+          "event_type": "Acquisition / disposition completed",
+          "subtype": "acquisition",
+          "scope": "n/a",
+          "score": 9,
+          "score_rule": "Item 2.01 filed (fixed score 9)",
+          "form": "8-K",
+          "filing_date": "2026-06-29",
+          "accession": "0000773840-26-000084",
+          "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000084/hon-20260625.htm",
+          "cache_file": "cache/www.sec.gov/4ec3f6b67d_hon-20260625.htm",
+          "snippet": "In connection with Honeywell International Inc.’s (the “Company”) previously announced plan to spin off its Aerospace Technologies business into an independent, publicly traded company (the “Spin-Off”), the Company entered into certain agreements, more fully described below, that set forth certain terms and conditions of the Spin-Off and provide a framework for the Company’s relationship with Honeywell Aerospace Inc. (“Honeywell Aerospace”) following the Spin-Off, including the allocation between the Company and Honeywell Aerospace of the Company’s and Honeywell Aerospace’s assets, liabilities and obligations.",
+          "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.01)"
+        }
+      ],
       "id": "C3"
     },
     {
       "source": "8-K",
-      "item": "2.01",
-      "event_type": "Acquisition / disposition completed",
-      "subtype": "acquisition",
-      "scope": "n/a",
-      "score": 9,
-      "score_rule": "Item 2.01 filed (fixed score 9)",
-      "form": "8-K",
-      "filing_date": "2026-06-29",
-      "accession": "0000773840-26-000084",
-      "items_listed": "1.01,2.01,2.02,3.03,5.02,5.03,7.01,9.01",
-      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000084/hon-20260625.htm",
-      "cache_file": "cache/www.sec.gov/4ec3f6b67d_hon-20260625.htm",
-      "snippet": "In connection with Honeywell International Inc.’s (the “Company”) previously announced plan to spin off its Aerospace Technologies business into an independent, publicly traded company (the “Spin-Off”), the Company entered into certain agreements, more fully described below, that set forth certain terms and conditions of the Spin-Off and provide a framework for the Company’s relationship with Honeywell Aerospace Inc. (“Honeywell Aerospace”) following the Spin-Off, including the allocation between the Company and Honeywell Aerospace of the Company’s and Honeywell Aerospace’s assets, liabilities and obligations.",
-      "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.01)",
-      "playbook": {
-        "group": "M&A Advisory",
-        "actions": [
-          "Prepare a competitor read-across M&A pitch for sector peers",
-          "Offer a post-close integration and portfolio review discussion",
-          "Check whether acquisition financing can be refinanced (DCM / Leveraged Finance)"
-        ]
-      },
-      "id": "C4"
-    },
-    {
-      "source": "8-K",
       "item": "5.02",
-      "event_type": "CEO / CFO / COO departure",
+      "event_type": "CEO / CFO / COO departure (subsidiary / spin-off)",
       "subtype": "csuite_departure",
       "scope": "subsidiary_or_spinoff",
       "score": 5,
@@ -244,13 +236,13 @@
       "snippet": "Mr. Currier’s decision to resign as an executive officer of the Company follows the earlier announcement that he will serve as the President and Chief Executive Officer of Honeywell Aerospace.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Record the leadership change at the subsidiary or spin-off in the coverage plan",
-          "Check whether the unit is a separation or sale candidate (M&A read-across)"
+          "Note the leadership change at the subsidiary or spin-off and its effective date",
+          "Check whether the unit is part of a planned separation or sale"
         ]
       },
-      "id": "C5"
+      "id": "C4"
     }
   ]
 }

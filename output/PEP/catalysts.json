@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On September 17, 2026, the Board of Directors (the “Board”) of PepsiCo, Inc. (“PepsiCo”) elected Joaquin Duato as an independent member of the Board, effective December 1, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C1"

@@ -3,7 +3,7 @@
   "company": "BOEING CO",
   "composite_score": 9,
   "composite_rule": "highest score among the signals below; 0 if there are none",
-  "eightk_signal_count": 3,
+  "eightk_signal_count": 2,
   "scanned_8ks": [
     {
       "role": "recent_8k_1",
@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,12 +124,12 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
       "item": "1.01",
-      "event_type": "Material agreement",
+      "event_type": "Material agreement · New debt obligation",
       "subtype": "agreement",
       "scope": "n/a",
       "score": 9,
@@ -142,40 +143,31 @@
       "snippet": "On August 24, 2026, The Boeing Company (“Boeing”) entered into a $3.0 billion, 364-day revolving credit agreement (the “364-Day Credit Agreement”) with Citibank, N.A. (“Citibank”) and JPMorgan Chase Bank, N.A. (“JPMorgan”) as joint lead arrangers and joint book managers, Citibank as administrative agent, JPMorgan as syndication agent, and a syndicate of lenders as defined in the 364-Day Credit Agreement.",
       "snippet_location": "Item 1.01 section",
       "playbook": {
-        "group": "M&A Advisory + Leveraged Finance",
+        "group": "M&A / Financing",
         "actions": [
-          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+          "Read the filed agreement to classify it (M&A, financing or commercial)",
+          "Note the counterparties, size and key terms",
+          "Note the new obligation's amount, rate and maturity"
         ]
       },
+      "also": [
+        {
+          "item": "2.03",
+          "event_type": "New debt obligation",
+          "subtype": "debt",
+          "scope": "n/a",
+          "score": 7,
+          "score_rule": "Item 2.03 filed (fixed score 7)",
+          "form": "8-K",
+          "filing_date": "2026-08-28",
+          "accession": "0001628280-26-059427",
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
+          "cache_file": "cache/www.sec.gov/8ec1c79f61_ba-20260824.htm",
+          "snippet": "On August 24, 2026, The Boeing Company (“Boeing”) entered into a $3.0 billion, 364-day revolving credit agreement (the “364-Day Credit Agreement”) with Citibank, N.A. (“Citibank”) and JPMorgan Chase Bank, N.A. (“JPMorgan”) as joint lead arrangers and joint book managers, Citibank as administrative agent, JPMorgan as syndication agent, and a syndicate of lenders as defined in the 364-Day Credit Agreement.",
+          "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)"
+        }
+      ],
       "id": "C1"
-    },
-    {
-      "source": "8-K",
-      "item": "2.03",
-      "event_type": "New debt obligation",
-      "subtype": "debt",
-      "scope": "n/a",
-      "score": 7,
-      "score_rule": "Item 2.03 filed (fixed score 7)",
-      "form": "8-K",
-      "filing_date": "2026-08-28",
-      "accession": "0001628280-26-059427",
-      "items_listed": "1.01,2.03,9.01",
-      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
-      "cache_file": "cache/www.sec.gov/8ec1c79f61_ba-20260824.htm",
-      "snippet": "On August 24, 2026, The Boeing Company (“Boeing”) entered into a $3.0 billion, 364-day revolving credit agreement (the “364-Day Credit Agreement”) with Citibank, N.A. (“Citibank”) and JPMorgan Chase Bank, N.A. (“JPMorgan”) as joint lead arrangers and joint book managers, Citibank as administrative agent, JPMorgan as syndication agent, and a syndicate of lenders as defined in the 364-Day Credit Agreement.",
-      "snippet_location": "Item 1.01 section (incorporated by reference into Item 2.03)",
-      "playbook": {
-        "group": "DCM",
-        "actions": [
-          "Run a DCM refinancing review of the new obligation's terms and maturity",
-          "Map the debt maturity profile from the latest 10-K debt note",
-          "Open a rates / FX hedging discussion with the treasury team"
-        ]
-      },
-      "id": "C2"
     },
     {
       "source": "8-K",
@@ -194,13 +186,13 @@
       "snippet": "On August 19, 2026, the Board of Directors of The Boeing Company (the “Company”) appointed Ryan L. Shedd as the Company’s Senior Vice President and Controller, to be effective as of the first business day following the Company’s filing of its Annual Report on Form 10-K for the year ended December 31, 2026 (the “Effective Date”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
-      "id": "C3"
+      "id": "C2"
     }
   ]
 }

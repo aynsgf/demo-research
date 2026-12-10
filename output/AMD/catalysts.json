@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "There are no family relationships between Mr. Papermaster and any director or executive officer of AMD, nor does Mr. Papermaster have a direct or indirect material interest in any transaction required to be disclosed pursuant to Item 404(a) of Regulation S-K. Retirement of Forrest Norrod, Executive Vice President and General Manager of the Data Center Solutions Business Group On December 2, 2026, Mr. Forrest Norrod, Executive Vice President and General Manager of the Data Center Solutions Business Group notified AMD of his intention to retire from AMD, effective September 16, 2027 (“Retirement Date”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Update the coverage contact map with the planned succession",
-          "Schedule a relationship meeting with the successor before the effective date"
+          "Note the planned succession and the effective date",
+          "Watch for the successor announcement in a follow-up 8-K"
         ]
       },
       "id": "C1"
@@ -168,11 +169,10 @@
       "snippet": "In addition, strategic partnerships, acquisitions and business collaborations by and between our competitors may increase competition and adversely affect our business.",
       "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
-        "group": "Coverage + Strategic Advisory",
+        "group": "Risk review",
         "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
+          "Read the new Item 1A paragraphs",
+          "Check whether sector peers added similar risk language"
         ]
       },
       "id": "C2"

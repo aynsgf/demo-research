@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,11 +143,10 @@
       "snippet": "Chief Executive Officer Compensation Jen-Hsun Huang, the Company’s President and Chief Executive Officer, resigned on November 11, 2026 due to his violations of the Company’s Code of Conduct and Conflict of Interest Policy.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage + Activism Defense",
+        "group": "Leadership",
         "actions": [
-          "Request an introduction to the interim or incoming executive within two weeks",
-          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-          "Monitor for activist interest during the leadership transition"
+          "Note the interim or incoming executive and the effective date",
+          "Watch follow-up 8-Ks for strategy or board changes during the transition"
         ]
       },
       "id": "C1"
@@ -168,10 +168,10 @@
       "snippet": "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C2"
@@ -193,11 +193,10 @@
       "snippet": "On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang, as NVIDIA’s President, Chief Executive Officer and member of the Board, effective immediately.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage + Activism Defense",
+        "group": "Leadership",
         "actions": [
-          "Request an introduction to the interim or incoming executive within two weeks",
-          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-          "Monitor for activist interest during the leadership transition"
+          "Note the interim or incoming executive and the effective date",
+          "Watch follow-up 8-Ks for strategy or board changes during the transition"
         ]
       },
       "id": "C3"
@@ -220,11 +219,10 @@
       "snippet": "We have entered into an intellectual property license arrangement with Groq, Inc., or Groq, that required significant, nonrefundable payments.",
       "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
-        "group": "Coverage + Strategic Advisory",
+        "group": "Risk review",
         "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
+          "Read the new Item 1A paragraphs",
+          "Check whether sector peers added similar risk language"
         ]
       },
       "id": "C4"

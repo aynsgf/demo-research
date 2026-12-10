@@ -71,17 +71,23 @@ Pay-condition wording ("upon termination of employment", "severance",
 "change in control") does not count as a departure. A bare title, or one
 "of the Company" or of the registrant's own name, counts as the parent's;
 each 5.02 signal records its `scope` (`parent_c_suite`,
-`subsidiary_or_spinoff`, `board`). The composite score is the highest signal
-score (0 if none). Each signal carries a fixed coverage playbook (banking
-group and 2-3 actions) chosen by event type: template text, not derived from
-the filing. Scores are a triage ordering, not a rating, an investment view
+`subsidiary_or_spinoff`, `board`). The composite score is the highest single
+signal score on the 0-10 scale (0 if none), shown as "X / 10". Signals from the
+same filing date whose quotes are the same or nearly the same (one inside the
+other, or similarity of 0.9 or more) are merged into the highest-scoring one,
+with the others listed under `also`. Each signal carries fixed research
+follow-ups (a topic and 2-3 neutral steps such as "Note the appointee, role and
+effective date") chosen by event type: template text, not derived from the
+filing. Scores are a triage ordering, not a rating, an investment view
 or a prediction; they can misread context, so each signal shows its quote
 and link.
 
 `check.py` verifies every catalyst quote word-for-word against the cached
 filing, every item number against the cached EDGAR history, that every
-tracked item in the recent 8-Ks produced a signal, and re-derives every
-score with its own copy of the rules. `tests/test_catalyst_rules.py`
+tracked item in the recent 8-Ks produced a signal, re-derives every
+score with its own copy of the rules, checks that no same-date near-duplicate
+quotes were left unmerged, and that the composite is the highest score on the
+0-10 scale. `tests/test_catalyst_rules.py`
 checks both copies against the same sample sentences.
 
 ## How traceability works

@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "The Walt Disney Company (the “Company”) previously announced its principal accounting officer transition plan in its Current Report on Form 8-K filed on November 23, 2026 (the “Original Form 8-K”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"
@@ -167,10 +168,10 @@
       "snippet": "(d) On December 3, 2026, The Walt Disney Company (the “Company”) elected Carl Douglas McMillon, effective as of February 2, 2027, as a director on the Company’s Board of Directors (the “Board”) with a term expiring at the Company’s 2027 annual meeting of shareholders (the “2027 Annual Meeting”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C2"
@@ -192,10 +193,10 @@
       "snippet": "On November 23, 2026, Brent A. Woodford, Executive Vice President-Controllership, Financial Planning and Tax and principal accounting officer of The Walt Disney Company (the “Company”), notified the Company of his decision to retire from the Company.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C3"

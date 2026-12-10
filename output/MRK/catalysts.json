@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "(b) On December 1, 2026, Risa J. Lavizzo-Mourey gave notice to Merck & Co., Inc. (the “Company”) of her intention to retire from the Board of Directors of the Company (the “Board”) as of December 31, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Update the coverage contact map with the planned succession",
-          "Schedule a relationship meeting with the successor before the effective date"
+          "Note the planned succession and the effective date",
+          "Watch for the successor announcement in a follow-up 8-K"
         ]
       },
       "id": "C1"
@@ -167,10 +168,10 @@
       "snippet": "(b) On November 16, 2026, Thomas H. Glocer gave notice to Merck & Co., Inc. (the “Company”) of his intention to retire from the Board of Directors of the Company (the “Board”) as of the Company’s 2027 Annual Meeting of Shareholders.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Update the coverage contact map with the planned succession",
-          "Schedule a relationship meeting with the successor before the effective date"
+          "Note the planned succession and the effective date",
+          "Watch for the successor announcement in a follow-up 8-K"
         ]
       },
       "id": "C2"
@@ -192,10 +193,10 @@
       "snippet": "Mr. Diaz has no arrangements or understandings with any other person pursuant to which he was elected to the Board, nor does he have a relationship or related transaction with the Company that would require disclosure pursuant to Item 404(a) of Regulation S-K of the Securities and Exchange Commission in connection with his appointment as a director of the Company.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C3"

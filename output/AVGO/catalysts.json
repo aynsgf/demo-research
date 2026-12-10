@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,11 +143,10 @@
       "snippet": "On October 26, 2026, Broadcom Inc. (the “Company”) arranged for financial partners to take on a portion of certain agreements to purchase AI racks based on custom AI accelerators designed by the Company and the related lease agreements with the Company’s customer that enable the deployment of compute capacity.",
       "snippet_location": "Item 2.03 section (first sentence)",
       "playbook": {
-        "group": "DCM",
+        "group": "Financing",
         "actions": [
-          "Run a DCM refinancing review of the new obligation's terms and maturity",
-          "Map the debt maturity profile from the latest 10-K debt note",
-          "Open a rates / FX hedging discussion with the treasury team"
+          "Note the new obligation's amount, rate and maturity",
+          "Compare it with the debt maturity table in the latest 10-K"
         ]
       },
       "id": "C1"

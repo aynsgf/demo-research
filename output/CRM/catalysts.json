@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "(e) On September 2, 2026, the Compensation Committee (the “Committee”) of the Board of Directors (the “Board”) of Salesforce, Inc. (the “Company”) approved the Salesforce, Inc. Executive Deferred Compensation Plan (the “Plan”), pursuant to which executive officers and other eligible employees may elect to defer a portion of their compensation.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C1"
@@ -168,11 +169,10 @@
       "snippet": "•AI-native companies and emerging startups that leverage generative AI and large language models as the core foundation of their architecture, offering highly specialized, autonomous, or automated solutions that may bypass traditional business process workflows or displace established user interfaces;",
       "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
-        "group": "Coverage + Strategic Advisory",
+        "group": "Risk review",
         "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
+          "Read the new Item 1A paragraphs",
+          "Check whether sector peers added similar risk language"
         ]
       },
       "id": "C2"

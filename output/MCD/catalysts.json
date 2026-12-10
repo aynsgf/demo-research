@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On August 3, 2026, Joseph M. Erlinger, Executive Vice President of McDonald’s Corporation (the “Company”) and President of McDonald’s USA, provided notice to the Company of his intention to leave his current role, effective August 4, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"

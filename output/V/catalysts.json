@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "(e) On November 18, 2026, the Compensation Committee (the “Committee”) of the Board of Directors of Visa Inc. (the “Company”) approved a performance stock option grant to the Company’s Chief Executive Officer, Ryan McInerney, covering 378,940 shares of the Company’s Class A common stock (the “Performance Option”), with a grant date value of approximately $50 million.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"
@@ -168,11 +169,10 @@
       "snippet": "In addition to the other information contained in this report, you should carefully consider the following material risk factors that could affect the Company’s business, financial condition, results of operations and/or stock price.",
       "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
-        "group": "Coverage + Strategic Advisory",
+        "group": "Risk review",
         "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
+          "Read the new Item 1A paragraphs",
+          "Check whether sector peers added similar risk language"
         ]
       },
       "id": "C2"

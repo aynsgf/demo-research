@@ -1,6 +1,6 @@
 # Check report: HON
 
-Result: PASS (0 failures, 0 warnings, 77 CSV rows, 5 catalyst signals)
+Result: PASS (0 failures, 0 warnings, 77 CSV rows, 4 catalyst signals)
 
 ## Failures
 

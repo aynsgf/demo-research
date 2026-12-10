@@ -17,6 +17,7 @@ snippet word-for-word against the cached SEC file.
 Scores are a triage ordering for a coverage team, not a credit rating,
 an investment view or a prediction.
 """
+import difflib
 import json
 import os
 import re
@@ -110,55 +111,97 @@ OTHER_502 = ("other_502", 3, "Item 5.02 filed; no CEO/CFO/COO or director depart
 # Fixed playbooks: which banking group acts and what it does. Template text,
 # not derived from the filing.
 # Leadership changes at a subsidiary / spin-off / other entity use this instead.
-PLAYBOOK_SUBSIDIARY = ("Coverage", [
-    "Record the leadership change at the subsidiary or spin-off in the coverage plan",
-    "Check whether the unit is a separation or sale candidate (M&A read-across)"])
+PLAYBOOK_SUBSIDIARY = ("Leadership", [
+    "Note the leadership change at the subsidiary or spin-off and its effective date",
+    "Check whether the unit is part of a planned separation or sale"])
 
+# Neutral research follow-ups, not advice: what to read or note next.
 PLAYBOOK = {
-    "csuite_departure": ("Coverage + Activism Defense", [
-        "Request an introduction to the interim or incoming executive within two weeks",
-        "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-        "Monitor for activist interest during the leadership transition"]),
-    "retirement": ("Coverage", [
-        "Update the coverage contact map with the planned succession",
-        "Schedule a relationship meeting with the successor before the effective date"]),
-    "appointment": ("Coverage", [
-        "Pitch a 100-day strategic portfolio review to the incoming executive",
-        "Update the coverage contact map and the board relationship plan"]),
-    "board_departure": ("Coverage + Activism Defense", [
+    "csuite_departure": ("Leadership", [
+        "Note the interim or incoming executive and the effective date",
+        "Watch follow-up 8-Ks for strategy or board changes during the transition"]),
+    "retirement": ("Leadership", [
+        "Note the planned succession and the effective date",
+        "Watch for the successor announcement in a follow-up 8-K"]),
+    "appointment": ("Leadership", [
+        "Note the appointee, role and effective date",
+        "Update the management and board contact list"]),
+    "board_departure": ("Governance", [
         "Check the 8-K for any stated disagreement with the board",
-        "Update the board relationship plan; watch for activist nominations"]),
-    "other_502": ("Coverage", [
-        "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-        "Note any change to executive incentives in the relationship file"]),
-    "agreement": ("M&A Advisory + Leveraged Finance", [
-        "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-        "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-        "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"]),
-    "acquisition": ("M&A Advisory", [
-        "Prepare a competitor read-across M&A pitch for sector peers",
-        "Offer a post-close integration and portfolio review discussion",
-        "Check whether acquisition financing can be refinanced (DCM / Leveraged Finance)"]),
-    "debt": ("DCM", [
-        "Run a DCM refinancing review of the new obligation's terms and maturity",
-        "Map the debt maturity profile from the latest 10-K debt note",
-        "Open a rates / FX hedging discussion with the treasury team"]),
-    "auditor_rotation": ("Coverage", [
-        "Note the new audit firm in the relationship file",
+        "Watch for further board changes or shareholder nominations"]),
+    "other_502": ("Leadership", [
+        "Read the full Item 5.02 text to confirm what changed",
+        "Note any change to executive pay terms"]),
+    "agreement": ("M&A / Financing", [
+        "Read the filed agreement to classify it (M&A, financing or commercial)",
+        "Note the counterparties, size and key terms"]),
+    "acquisition": ("M&A", [
+        "Note the deal terms, counterparties and closing date",
+        "Check the 8-K exhibits for how the deal was financed"]),
+    "debt": ("Financing", [
+        "Note the new obligation's amount, rate and maturity",
+        "Compare it with the debt maturity table in the latest 10-K"]),
+    "auditor_rotation": ("Governance", [
+        "Note the new audit firm",
         "Confirm the former auditor's letter (Exhibit 16) reports no disagreements"]),
-    "auditor_dismissal": ("Coverage MD + Compliance (governance alert)", [
-        "Escalate to the coverage MD and compliance before any new mandate",
+    "auditor_dismissal": ("Governance alert", [
         "Read the former auditor's letter (Exhibit 16) for any disagreements",
-        "Confirm audited financials are reliable before capital-markets execution"]),
-    "restatement": ("Coverage MD + Compliance (governance alert)", [
-        "Escalate to the coverage MD and compliance before any new mandate",
-        "Identify which periods are affected and pause use of them in any materials",
-        "Confirm restated financials before capital-markets execution"]),
-    "risk_surge": ("Coverage + Strategic Advisory", [
-        "Review the new Item 1A paragraphs with the coverage team",
-        "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-        "Check whether sector peers added similar risk language (read-across)"]),
+        "Flag the affected financial statements for review until this is resolved"]),
+    "restatement": ("Governance alert", [
+        "Identify which periods are affected",
+        "Do not use the affected figures until restated statements are filed"]),
+    "risk_surge": ("Risk review", [
+        "Read the new Item 1A paragraphs",
+        "Check whether sector peers added similar risk language"]),
 }
+
+# Two signals from the same filing date whose quotes are the same or nearly the
+# same are shown once: the highest-scoring one, with the others under "also".
+NEAR_SAME_RATIO = 0.9
+
+
+def near_same(a, b):
+    a, b = " ".join(a.lower().split()), " ".join(b.lower().split())
+    return a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= NEAR_SAME_RATIO
+
+
+def merged_actions(group, limit=3):
+    """Actions of the top signal, then others only if they do not repeat an earlier one (word overlap < 0.4)."""
+    words = lambda a: set(re.findall(r"[a-z&']+", a.lower()))
+    kept = []
+    for a in (a for x in group for a in x["playbook"]["actions"]):
+        w = words(a)
+        if all(len(w & words(k)) / len(w | words(k)) < 0.4 for k in kept):
+            kept.append(a)
+    return kept[:limit]
+
+
+def merge_duplicates(signals):
+    groups = []
+    for x in signals:
+        g = next((g for g in groups if x["snippet"] != NOT_FOUND and g[0]["snippet"] != NOT_FOUND
+                  and g[0]["filing_date"] == x["filing_date"] and near_same(g[0]["snippet"], x["snippet"])), None)
+        if g is None:
+            groups.append([x])
+        else:
+            g.append(x)
+    out = []
+    for g in groups:
+        top = max(g, key=lambda x: x["score"] if x["score"] is not None else -1)
+        rest = [x for x in g if x is not top]
+        if rest:
+            top["also"] = [{k: x[k] for k in ALSO_KEYS} for x in rest]
+            top["event_type"] = " · ".join(dict.fromkeys(x["event_type"] for x in [top] + rest))
+            top["playbook"] = {
+                "group": " / ".join(dict.fromkeys(p.strip() for x in [top] + rest for p in x["playbook"]["group"].split("/"))),
+                "actions": merged_actions([top] + rest)}
+        out.append(top)
+    return out
+
+
+ALSO_KEYS = ("item", "event_type", "subtype", "scope", "score", "score_rule", "form", "filing_date",
+             "accession", "url", "cache_file", "snippet", "snippet_location")
+
 
 _ABBR = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Co|Ltd|No|Nos|St|Jr|Sr|vs|Jan|Feb|Mar|Apr|Jun|Jul|Aug|"
                    r"Sep|Sept|Oct|Nov|Dec|U\.S|U\.K|N\.A|L\.P|S\.A)|\b[A-Z])\.$")
@@ -345,12 +388,16 @@ def build(ticker):
             group, actions = PLAYBOOK_SUBSIDIARY if scope == "subsidiary_or_spinoff" else \
                 PLAYBOOK.get(sub, ("Coverage", ["Read the 8-K; no rule matched"]))
             signals.append({
-                "source": "8-K", "item": item, "event_type": LABELS.get(sub, ITEMS[item][1]), "subtype": sub,
+                "source": "8-K", "item": item,
+                "event_type": LABELS.get(sub, ITEMS[item][1]) + (" (subsidiary / spin-off)" if scope == "subsidiary_or_spinoff" else ""),
+                "subtype": sub,
                 "scope": scope, "score": score, "score_rule": rule,
                 "form": d["form"], "filing_date": d["filing_date"], "accession": d["accession"],
                 "items_listed": d["items"], "url": d["url"], "cache_file": d.get("cache_file", ""),
                 "snippet": snippet, "snippet_location": where or NOT_FOUND,
                 "playbook": {"group": group, "actions": actions}})
+
+    signals = merge_duplicates(signals)
 
     # Item 1A new-risk surge, from brief.py's comparison of the two 10-Ks
     risk_path = os.path.join(out_dir(ticker), "risk_factor_changes.json")
@@ -393,10 +440,13 @@ def build(ticker):
                   + [{"subtype": OTHER_502[0], "score": OTHER_502[1], "rule": OTHER_502[2]}],
                   "item_4_01": {"severe": AUDITOR_SEVERE_SCORE, "routine": AUDITOR_ROUTINE_SCORE},
                   "item_5_02_scope": {"subsidiary_or_spinoff_step_down": {str(k): v for k, v in STEP_DOWN.items()}},
+                  "duplicates": "signals from the same filing date with the same or nearly the same quote "
+                                f"(word-for-word containment or similarity >= {NEAR_SAME_RATIO}) are merged into the "
+                                "highest-scoring one; the others are listed under 'also'",
                   "risk_surge": {"min_new_paragraphs": RISK_SURGE_MIN_NEW, "max_overlap": RISK_SURGE_MAX_OVERLAP,
                                  "min_words": RISK_SURGE_MIN_WORDS, "score": RISK_SURGE_SCORE}},
-        "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, "
-                      "investment view or prediction. Read the cited filing before acting.",
+        "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a "
+                      "rating, investment view or prediction. Read the cited filing.",
         "signals": signals,
     }
     return out

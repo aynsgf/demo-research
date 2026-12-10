@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On November 3, 2026, Pfizer Inc. (the “Company”) announced that the Board of Directors of the Company unanimously elected Cecile Guegan to serve as Chief Financial Officer, Executive Vice President of the Company, effective November 1, 2026 (the “Effective Date”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C1"
@@ -167,11 +168,10 @@
       "snippet": "On June 16, 2026, Dave Denton notified Pfizer Inc. (the “Company”) that he will step down from his current position as Chief Financial Officer effective August 15, 2026 for a professional opportunity outside of the pharmaceutical industry in consumer goods, and that his departure is not related to the Company’s financial or operating results or to any disagreements with the Company regarding the Company’s financial, operational, accounting or reporting policies or practices.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage + Activism Defense",
+        "group": "Leadership",
         "actions": [
-          "Request an introduction to the interim or incoming executive within two weeks",
-          "Prepare a 100-day strategic portfolio review discussion for the incoming leadership",
-          "Monitor for activist interest during the leadership transition"
+          "Note the interim or incoming executive and the effective date",
+          "Watch follow-up 8-Ks for strategy or board changes during the transition"
         ]
       },
       "id": "C2"
@@ -194,11 +194,10 @@
       "snippet": "Some payers are directing beneficiaries to third-party patient assistance programs, rather than covering certain treatments.",
       "snippet_location": "first genuinely new paragraph in Item 1A",
       "playbook": {
-        "group": "Coverage + Strategic Advisory",
+        "group": "Risk review",
         "actions": [
-          "Review the new Item 1A paragraphs with the coverage team",
-          "Prepare a strategic-vulnerability and defense-preparedness discussion for the next meeting",
-          "Check whether sector peers added similar risk language (read-across)"
+          "Read the new Item 1A paragraphs",
+          "Check whether sector peers added similar risk language"
         ]
       },
       "id": "C3"

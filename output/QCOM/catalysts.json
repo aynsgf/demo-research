@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "(e) Value Creation Awards On November 20, 2026 (the “Grant Date”), the Board of Directors (the “Board”) of QUALCOMM Incorporated (the “Company”) approved the grant of special long-term equity incentive awards (the “Value Creation Awards” or the “Awards”) to Cristiano Amon, the Company’s President and Chief Executive Officer, and Akash Palkhiwala, the Company’s Executive Vice President, Chief Financial Officer and Chief Operating Officer.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"
@@ -167,11 +168,10 @@
       "snippet": "On November 12, 2026, QUALCOMM Incorporated (the Company) executed an Officers’ Certificate (the Officers’ Certificate), in accordance with Sections 2.02, 2.03, 10.04 and 10.05 of the Indenture dated May 20, 2015 (the Base Indenture and, together with the Officers’ Certificate, the Indenture) between the Company and U.S. Bank Trust Company, National Association (as successor in interest to U.S. Bank National Association), as trustee (the Trustee), in connection with the sale of $750,000,000 in aggregate principal amount of the Company’s 5.000% Notes due 2028 (the 2028 Notes), $750,000,000 in aggregate principal amount of the Company’s 5.150% Notes due 2029 (the 2029 Notes), $1,000,000,000 in aggregate principal amount of the Company’s 5.350% Notes due 2031 (the 2031 Notes), $750,000,000 in aggregate principal amount of the Company’s 5.600% Notes due 2033 (the 2033 Notes) and $750,000,000 in aggregate principal amount of the Company’s 5.800% Notes due 2036 (the 2036 Notes and, together with the 2028 Notes, the 2029 Notes, the 2031 Notes and the 2033 Notes, the Notes).",
       "snippet_location": "Item 1.01 section (first sentence)",
       "playbook": {
-        "group": "M&A Advisory + Leveraged Finance",
+        "group": "M&A / Financing",
         "actions": [
-          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+          "Read the filed agreement to classify it (M&A, financing or commercial)",
+          "Note the counterparties, size and key terms"
         ]
       },
       "id": "C2"

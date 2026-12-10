@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "Explanatory Note On September 8, 2026, Adobe Inc. (the “Company”) filed a Current Report on Form 8-K (the “Original Filing”) announcing (i) the appointment of Anil Chakravarthy as the Company’s President and Chief Executive Officer and a member of the Board of Directors of the Company (the “Board”) and (ii) the retirement of Shantanu Narayen as the Company’s Chief Executive Officer and his assumption of the position of Executive Chair of the Board, in each case effective as of December 1, 2026.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Update the coverage contact map with the planned succession",
-          "Schedule a relationship meeting with the successor before the effective date"
+          "Note the planned succession and the effective date",
+          "Watch for the successor announcement in a follow-up 8-K"
         ]
       },
       "id": "C1"
@@ -167,10 +168,10 @@
       "snippet": "On September 2, 2026, the Board of Directors (the “Board”) of Adobe Inc. (the “Company”) appointed Anil Chakravarthy, the Company’s current President, Customer Experience Orchestration Business, as the Company’s President and Chief Executive Officer and a member of the Board, effective December 1, 2026 (the “Effective Date”).",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Pitch a 100-day strategic portfolio review to the incoming executive",
-          "Update the coverage contact map and the board relationship plan"
+          "Note the appointee, role and effective date",
+          "Update the management and board contact list"
         ]
       },
       "id": "C2"
@@ -192,10 +193,10 @@
       "snippet": "On July 14, 2026, the Executive Compensation Committee (the “Committee”) of the Board of Directors (the “Board”) of Adobe Inc. (the “Company” or “Adobe”) approved entering into a form of retention letter (the “Retention Letter”) with Louise Pentland pursuant to which Ms. Pentland will receive the following severance benefits in the event of a termination of her employment by the Company without Cause (other than as a result of death or disability) or by her for Good Reason (each as defined in the Retention Letter): (i) a lump-sum cash payment equal to the sum of (A) 12 months of Ms. Pentland’s base salary in effect as of the termination date and (B) 100% of Ms. Pentland’s target annual bonus for the fiscal year in which the termination occurs; (ii) payment of COBRA premiums for up to 12 months following termination; (iii) if the termination occurs prior to July 15, 2027, accelerated vesting of 50% of certain restricted stock unit awards granted to Ms. Pentland (as described and defined in the Retention Letter, the Retention RSUs); and (iv) if the termination occurs prior to January 31, 2027, accelerated vesting of each outstanding time-based equity award (other than the Retention RSUs) as to the portion that would have vested had Ms. Pentland remained employed through January 31, 2027.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C3"

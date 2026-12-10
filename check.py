@@ -22,6 +22,7 @@ not use their number formatting or scoring code, so it checks their output
 independently.
 """
 import csv
+import difflib
 import json
 import os
 import re
@@ -308,6 +309,12 @@ def edgar_items(man):
     return out
 
 
+def near_same(a, b):
+    """Independent copy of the duplicate rule: same text, one inside the other, or similarity >= 0.9."""
+    a, b = " ".join(a.lower().split()), " ".join(b.lower().split())
+    return a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
+
+
 def check_catalysts(ticker, man):
     path = os.path.join(out_dir(ticker), "catalysts.json")
     if not os.path.exists(path):
@@ -323,6 +330,40 @@ def check_catalysts(ticker, man):
     if ids != [f"C{n}" for n in range(1, len(sigs) + 1)]:
         fail("catalysts", f"signal ids are not C1..C{len(sigs)} in order: {ids}")
     seen = set()
+
+    def verify_8k(cid, x):
+        d = by_url.get(x["url"])
+        if not d:
+            fail("catalysts", f"{cid}: URL is not one of the 5 recent 8-Ks in the manifest")
+            return
+        for k in ("accession", "filing_date", "form", "cache_file"):
+            if x.get(k) != d.get(k):
+                fail("catalysts", f"{cid}: {k} {x.get(k)!r} does not match manifest {d.get(k)!r}")
+        if x["item"] not in listed.get(x["accession"], set()):
+            fail("catalysts", f"{cid}: Item {x['item']} is not listed for {x['accession']} in the cached EDGAR history")
+        seen.add((x["accession"], x["item"]))
+        if x["item"] == "5.02":
+            want = score_502(x["snippet"], man["company"]) if x["snippet"] != NOT_FOUND \
+                else (x["subtype"], None, "n/a")
+        elif x["item"] == "4.01":
+            sev = x["snippet"] != NOT_FOUND and auditor_severe(x["snippet"])
+            want = ("auditor_dismissal", 10, "n/a") if sev else ("auditor_rotation", 4, "n/a")
+            if not sev and any(auditor_severe(t) for t in re.split(r"(?<=[.!?])\s+", flat(x["cache_file"]))):
+                warnings.append(f"{cid}: routine auditor change, but dismissal/resignation/disagreement wording "
+                                "appears elsewhere in the 8-K: read it")
+        else:
+            want = (x["subtype"], CAT_FIXED.get(x["item"]), "n/a")
+        if (x["subtype"], x["score"], x.get("scope")) != want:
+            fail("catalysts", f"{cid}: {x['subtype']}/{x['score']}/{x.get('scope')} but the rules give "
+                              f"{want[0]}/{want[1]}/{want[2]}")
+        verify_quote(cid, x)
+
+    def verify_quote(cid, x):
+        if x["snippet"] == NOT_FOUND:
+            warnings.append(f"{cid}: no evidence sentence found in the filing (score from the item number only)")
+        elif not x.get("cache_file") or normalize_ws(x["snippet"]) not in flat(x["cache_file"]):
+            fail("catalysts", f"{cid}: snippet not found verbatim in {x.get('cache_file')}")
+
     for x in sigs:
         cid = x.get("id", "?")
         if BANNED.search(" ".join([x.get("event_type", ""), x["playbook"].get("group", "")] + x["playbook"].get("actions", []))):
@@ -330,43 +371,29 @@ def check_catalysts(ticker, man):
         if not x["playbook"].get("group") or not x["playbook"].get("actions"):
             fail("catalysts", f"{cid}: playbook missing")
         if x["source"] == "8-K":
-            d = by_url.get(x["url"])
-            if not d:
-                fail("catalysts", f"{cid}: URL is not one of the 5 recent 8-Ks in the manifest")
-                continue
-            for k in ("accession", "filing_date", "form", "cache_file"):
-                if x.get(k) != d.get(k):
-                    fail("catalysts", f"{cid}: {k} {x.get(k)!r} does not match manifest {d.get(k)!r}")
-            if x["item"] not in listed.get(x["accession"], set()):
-                fail("catalysts", f"{cid}: Item {x['item']} is not listed for {x['accession']} in the cached EDGAR history")
-            seen.add((x["accession"], x["item"]))
-            if x["item"] == "5.02":
-                want = score_502(x["snippet"], man["company"]) if x["snippet"] != NOT_FOUND \
-                    else (x["subtype"], None, "n/a")
-            elif x["item"] == "4.01":
-                sev = x["snippet"] != NOT_FOUND and auditor_severe(x["snippet"])
-                want = ("auditor_dismissal", 10, "n/a") if sev else ("auditor_rotation", 4, "n/a")
-                if not sev and any(auditor_severe(t) for t in re.split(r"(?<=[.!?])\s+", flat(x["cache_file"]))):
-                    warnings.append(f"{cid}: routine auditor change, but dismissal/resignation/disagreement wording "
-                                    "appears elsewhere in the 8-K: read it")
-            else:
-                want = (x["subtype"], CAT_FIXED.get(x["item"]), "n/a")
-            if (x["subtype"], x["score"], x.get("scope")) != want:
-                fail("catalysts", f"{cid}: {x['subtype']}/{x['score']}/{x.get('scope')} but the rules give "
-                                  f"{want[0]}/{want[1]}/{want[2]}")
+            verify_8k(cid, x)
+            for a in x.get("also", []):  # merged duplicates: same date, same or nearly the same quote
+                verify_8k(f"{cid} (also Item {a.get('item')})", a)
+                if a.get("filing_date") != x["filing_date"] or a["snippet"] == NOT_FOUND \
+                        or x["snippet"] == NOT_FOUND or not near_same(a["snippet"], x["snippet"]):
+                    fail("catalysts", f"{cid}: merged Item {a.get('item')} is not a same-date near-identical quote")
+                if (a["score"] or 0) > (x["score"] or 0):
+                    fail("catalysts", f"{cid}: merged Item {a.get('item')} scores higher than the card it is merged into")
         elif x["source"] == "10-K Item 1A":
             k10 = docs.get("annual_latest", {})
             if x["url"] != k10.get("url") or x.get("cache_file") != k10.get("cache_file"):
                 fail("catalysts", f"{cid}: Item 1A signal does not point at the latest 10-K in the manifest")
             if x["score"] != 6 or x["subtype"] != "risk_surge":
                 fail("catalysts", f"{cid}: Item 1A surge must be risk_surge/6")
+            verify_quote(cid, x)
         else:
             fail("catalysts", f"{cid}: unknown source {x['source']!r}")
-            continue
-        if x["snippet"] == NOT_FOUND:
-            warnings.append(f"{cid}: no evidence sentence found in the filing (score from the item number only)")
-        elif not x.get("cache_file") or normalize_ws(x["snippet"]) not in flat(x["cache_file"]):
-            fail("catalysts", f"{cid}: snippet not found verbatim in {x.get('cache_file')}")
+    # no two remaining 8-K cards repeat the same quote on the same filing date
+    eight = [x for x in sigs if x["source"] == "8-K" and x["snippet"] != NOT_FOUND]
+    for i, x in enumerate(eight):
+        for y in eight[i + 1:]:
+            if x["filing_date"] == y["filing_date"] and near_same(x["snippet"], y["snippet"]):
+                fail("catalysts", f"{x['id']} and {y['id']}: same-date near-identical quotes were not merged")
     # completeness: every tracked item in the recent 8-Ks has a signal
     for d in recent:
         if d["url"] == NOT_FOUND:
@@ -388,9 +415,13 @@ def check_catalysts(ticker, man):
                               f"the comparison has {n_new}")
     elif surge:
         fail("catalysts", "Item 1A surge signal without a risk-factor comparison")
-    scores = [x["score"] for x in sigs if x["score"] is not None]
-    if cat.get("composite_score") != (max(scores) if scores else 0):
-        fail("catalysts", f"composite {cat.get('composite_score')} is not the max signal score")
+    # composite = highest single score on the 0-10 scale (0 if none), over every signal incl. merged ones
+    scores = [y["score"] for x in sigs for y in [x] + x.get("also", []) if y["score"] is not None]
+    if any(not (isinstance(v, int) and 0 <= v <= 10) for v in scores):
+        fail("catalysts", f"a signal score is outside the 0-10 scale: {scores}")
+    comp = cat.get("composite_score")
+    if comp != (max(scores) if scores else 0) or not (isinstance(comp, int) and 0 <= comp <= 10):
+        fail("catalysts", f"composite {comp} is not the highest signal score on the 0-10 scale")
     return len(sigs)
 
 

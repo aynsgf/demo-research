@@ -116,6 +116,7 @@
         "5": 3
       }
     },
+    "duplicates": "signals from the same filing date with the same or nearly the same quote (word-for-word containment or similarity >= 0.9) are merged into the highest-scoring one; the others are listed under 'also'",
     "risk_surge": {
       "min_new_paragraphs": 5,
       "max_overlap": 0.25,
@@ -123,7 +124,7 @@
       "score": 6
     }
   },
-  "disclaimer": "Rule-based triage scores and template coverage actions. Not a credit rating, investment view or prediction. Read the cited filing before acting.",
+  "disclaimer": "Rule-based research triage from SEC filings, with template follow-up steps. Not a rating, investment view or prediction. Read the cited filing.",
   "signals": [
     {
       "source": "8-K",
@@ -142,10 +143,10 @@
       "snippet": "On December 3, 2026, the Board determined that Andrew Bosworth, the Company’s Chief Technology Officer, is no longer required to be designated an “officer” in accordance with the Applicable Rules, effective immediately.",
       "snippet_location": "Item 5.02 section",
       "playbook": {
-        "group": "Coverage",
+        "group": "Leadership",
         "actions": [
-          "Read the full Item 5.02 text to confirm what changed (often compensation terms)",
-          "Note any change to executive incentives in the relationship file"
+          "Read the full Item 5.02 text to confirm what changed",
+          "Note any change to executive pay terms"
         ]
       },
       "id": "C1"
@@ -167,11 +168,10 @@
       "snippet": "Mandatory Convertible Preferred Stock Offering On October 26, 2026, Meta Platforms, Inc. (the “Company”) entered into an underwriting agreement (the “Underwriting Agreement (Depositary Shares)”) with Morgan Stanley & Co. LLC and Goldman Sachs & Co. LLC as the representatives of the several underwriters named therein (the “Depositary Shares Underwriters”), pursuant to which the Company agreed to issue and sell 250,000,000 Series A depositary shares (the “Depositary Shares”), each representing a 1/20th interest in a share of 6.50% Series A Mandatory Convertible Preferred Stock, liquidation preference $1,000.00 per share, par value $0.000006 per share (the “Preferred Stock” and such offering, the “Depositary Shares Offering”).",
       "snippet_location": "Item 1.01 section",
       "playbook": {
-        "group": "M&A Advisory + Leveraged Finance",
+        "group": "M&A / Financing",
         "actions": [
-          "Read the agreement summary and filed exhibit to classify it (M&A, financing or commercial)",
-          "If M&A: prepare a competitor read-across M&A pitch for sector peers",
-          "If financing: brief DCM / Leveraged Finance on refinancing and hedging needs"
+          "Read the filed agreement to classify it (M&A, financing or commercial)",
+          "Note the counterparties, size and key terms"
         ]
       },
       "id": "C2"
