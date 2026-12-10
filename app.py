@@ -56,7 +56,16 @@ st.markdown("<style>" + _font_faces() + f"""
       background:{BG}; color:{TEXT}; font-family:{SANS}; }}
   [data-testid="stAppViewContainer"] {{ background:{GLOW}, {BG}; background-attachment:fixed; }}
   [data-testid="stHeader"] {{ background:transparent; }}
-  [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {{ display:none !important; }}
+  /* hide Streamlit's own menu and deploy buttons, but keep the toolbar itself: on a phone it holds
+     the button that opens the sidebar (sector and company pickers) */
+  [data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"],
+  [data-testid="stDecoration"], #MainMenu, footer {{ display:none !important; }}
+  [data-testid="stToolbar"] {{ background:transparent; }}
+  [data-testid="stExpandSidebarButton"] {{ display:inline-flex !important; align-items:center; gap:6px; height:auto;
+      padding:7px 14px 7px 10px; border-radius:999px; background:rgba(244,114,182,.16) !important;
+      border:1px solid rgba(244,114,182,.55); color:#FFFFFF !important; box-shadow:0 0 18px rgba(244,114,182,.35); }}
+  [data-testid="stExpandSidebarButton"]::after {{ content:"Companies"; font-family:{SANS}; font-size:.85rem;
+      font-weight:600; color:#FFFFFF; }}
   .block-container {{ padding-top:1.1rem; padding-bottom:4rem; max-width:1480px; }}
   p, li, label, span, div {{ font-family:{SANS}; }}
   h1, h2, h3, h4, h5 {{ font-family:{DISPLAY} !important; color:#FFFFFF; letter-spacing:-0.02em; }}
@@ -144,7 +153,7 @@ st.markdown("<style>" + _font_faces() + f"""
   @media (max-width: 900px) {{
     .comp {{ grid-template-columns:1fr; }}
     .cat {{ padding:12px 14px 12px 16px; }}
-    .nav {{ border-radius:22px; padding:12px; }}
+    .nav {{ border-radius:22px; padding:12px; margin-top:44px; }}
     .nav .mid {{ justify-content:flex-start; }}
     .pill-badge {{ width:100%; text-align:center; }}
     .co-head .tk {{ font-size:2.1rem; }} .co-head .nm {{ font-size:1.05rem; }}
