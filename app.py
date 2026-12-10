@@ -99,7 +99,7 @@ st.markdown("<style>" + _font_faces() + f"""
   .pill-badge.none {{ color:{MUTED}; background:rgba(255,255,255,.04); border:1px solid {BORDER}; }}
 
   /* ---------- editorial hero ---------- */
-  .hero {{ position:relative; height:470px; margin:6px 0 26px; border-radius:28px; overflow:hidden;
+  .hero {{ position:relative; height:420px; margin:6px 0 26px; border-radius:28px; overflow:hidden;
       border:1px solid rgba(255,255,255,.05);
       background:radial-gradient(ellipse at 50% 42%, rgba(244,114,182,.13), rgba(168,85,247,.06) 38%, transparent 68%); }}
   .hero svg.lines {{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }}
@@ -118,19 +118,6 @@ st.markdown("<style>" + _font_faces() + f"""
   .hero .sub {{ position:absolute; left:0; right:0; top:352px; z-index:4; text-align:center; color:#E4E4E7;
       font-size:.95rem; letter-spacing:.04em; }}
   .hero .sub b {{ font-family:{MONO}; color:#FFFFFF; font-weight:500; }}
-  .float {{ position:absolute; z-index:5; display:flex; align-items:center; gap:10px; padding:10px 16px 10px 10px;
-      border-radius:999px; background:rgba(255,255,255,.04); backdrop-filter:blur(16px);
-      -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.09);
-      box-shadow:0 12px 36px rgba(0,0,0,.45); transition:box-shadow .25s, border-color .25s, transform .25s; }}
-  .float:hover {{ border-color:rgba(244,114,182,.45); box-shadow:0 0 28px rgba(244,114,182,.28); transform:translateY(-2px); }}
-  .float .dot {{ width:30px; height:30px; border-radius:999px; flex:none; display:grid; place-items:center;
-      font-size:13px; color:#1A0B14; background:{GRAD}; }}
-  .float .dot.warm {{ background:linear-gradient(135deg, #FDE68A 0%, #FDBA74 40%, #F472B6 100%); }}
-  .float b {{ display:block; font-size:.86rem; color:#FFFFFF; font-weight:600; line-height:1.15; }}
-  .float span {{ display:block; font-size:.72rem; color:{MUTED}; line-height:1.25; }}
-  .float.warm {{ box-shadow:0 0 34px rgba(251,191,36,.12), 0 12px 36px rgba(0,0,0,.45); }}
-  .f-left {{ left:4%; top:86px; }}  .f-right {{ right:4%; top:96px; }}
-  .f-bl {{ left:12%; bottom:30px; }} .f-br {{ right:12%; bottom:30px; }}
   @media (max-width: 900px) {{
     .nav {{ border-radius:22px; padding:12px; }}
     .nav .mid {{ justify-content:flex-start; }}
@@ -143,8 +130,6 @@ st.markdown("<style>" + _font_faces() + f"""
     .hero .title, .hero .sub {{ position:relative; top:auto; grid-column:1 / -1; }}
     .hero .title {{ margin-top:70px; font-size:2.5rem; word-break:keep-all; overflow-wrap:normal; }}
     .hero .sub {{ margin:12px 0 10px; font-size:.82rem; }}
-    .float {{ position:relative; inset:auto; padding:8px 10px 8px 8px; }}
-    .float b {{ font-size:.76rem; }} .float span {{ font-size:.66rem; }}
   }}
 
   /* ---------- section label ---------- */
@@ -481,7 +466,6 @@ with st.sidebar:
                 "not investment advice</div>", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- navbar
-n_pass = sum(1 for t, _ in tickers if companies.get(t, {}).get("check") == "PASS")
 if check_result == "PASS":
     badge = "<span class='pill-badge pass' title='Every number, date, quote and snippet traced to its SEC source'>Source-traced · check.py PASS ↗</span>"
 elif check_result == "FAIL":
@@ -498,25 +482,17 @@ st.markdown(f"""
 # ----------------------------------------------------------------- hero
 st.markdown(f"""
 <div class="hero">
-  <svg class="lines" viewBox="0 0 1200 470" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="lines" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="hl" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#F9A8D4" stop-opacity=".05"/><stop offset=".5" stop-color="#F472B6" stop-opacity=".55"/>
       <stop offset="1" stop-color="#C084FC" stop-opacity=".05"/></linearGradient></defs>
     <g fill="none" stroke="url(#hl)" stroke-width="1" vector-effect="non-scaling-stroke">
-      <path d="M600 200 C 470 140, 330 104, 190 110" vector-effect="non-scaling-stroke"/>
-      <path d="M600 200 C 730 150, 880 118, 1020 122" vector-effect="non-scaling-stroke"/>
-      <path d="M600 300 C 520 360, 400 410, 290 420" vector-effect="non-scaling-stroke"/>
-      <path d="M600 300 C 680 360, 800 410, 910 420" vector-effect="non-scaling-stroke"/>
       <ellipse cx="600" cy="230" rx="430" ry="170" stroke-opacity=".35" vector-effect="non-scaling-stroke"/>
     </g>
   </svg>
   <div class="beam"></div><div class="spark">✦</div>
   <div class="title" role="heading" aria-level="1">SEC EDGAR<br><em>Intelligence</em></div>
   <div class="sub">Tracking <b>{len(tickers)}</b> Enterprise Leaders · Automated Weekday Research</div>
-  <div class="float f-left warm"><div class="dot warm">◆</div><div><b>{len(tickers)} S&amp;P Leaders</b><span>Cross-sector coverage · {n_pass}/{len(tickers)} pass check.py</span></div></div>
-  <div class="float f-right"><div class="dot">↻</div><div><b>SEC Daily Stream</b><span>Weekdays 6:00 AM EST · 11:00 UTC</span></div></div>
-  <div class="float f-bl"><div class="dot">Δ</div><div><b>Filing Risk Diffs</b><span>Item 1A Delta · latest vs prior 10-K</span></div></div>
-  <div class="float f-br"><div class="dot">§</div><div><b>10-K &amp; 10-Q Deep Citations</b><span>Every figure → exact SEC snippet</span></div></div>
 </div>
 """, unsafe_allow_html=True)
 
