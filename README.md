@@ -1,1 +1,92 @@
-# demo-research
+# demo-research: traceable company brief from SEC EDGAR
+
+Give it a US ticker. It downloads the company's recent filings from the
+SEC's free public EDGAR system, pulls out key numbers, and writes a short
+research brief in which **every number and quote can be traced back to the
+exact filing it came from**. A checker script proves that.
+
+This is a demo for review, not a research product: it gives no investment
+views and does not guess. Anything it cannot find is written as `not found`.
+
+## What it uses
+
+- **Data:** only `sec.gov` (EDGAR). No other websites, no firm, client or
+  personal data. This is enforced in code (`sec_client.py`) and tested
+  (`tests/test_canary.py`).
+- **Software:** Python 3.10+ standard library only. Nothing to install.
+- **SEC fair-access rules:** every request sends a User-Agent containing a
+  contact email read from the `SEC_CONTACT_EMAIL` environment variable
+  (never stored in code or output), and requests are spaced at least 0.5 s
+  apart (max 2/second; the SEC limit is 10/second).
+
+## How to run
+
+```bash
+export SEC_CONTACT_EMAIL="you@example.com"   # your own contact email
+python3 run_all.py AAPL                      # fetch -> extract -> brief -> review -> check
+python3 -m unittest discover -s tests -v     # canary test (no network needed)
+```
+
+Only `fetch.py` uses the network. Everything after it works from the cache,
+so you can re-run `extract.py`, `brief.py`, `review.py` and `check.py`
+without the email and without internet.
+
+## The steps and their files
+
+| Step | Script | Writes |
+|---|---|---|
+| 1. Download filings | `fetch.py` | `cache/` (raw files), `logs/retrieval_log.csv` (URL, form, filing date, retrieval time), `output/<T>/manifest.json` |
+| 2. Extract numbers | `extract.py` | `output/<T>/financials.csv` |
+| 3. Write brief | `brief.py` | `output/<T>/brief.md`, `output/<T>/risk_factor_changes.md` |
+| 4. Review checklist | `review.py` | `output/<T>/review.md` |
+| 5. Traceability check | `check.py` | `output/<T>/check_report.md`; exit code 1 on any failure |
+
+Documents fetched: latest 10-K, prior 10-K (for the risk-factor comparison),
+latest 10-Q, the 10-Q for the same quarter a year earlier, the latest 8-K
+with Item 2.02 and its Exhibit 99.1 (earnings release), and the SEC's XBRL
+"company facts" file.
+
+## How traceability works
+
+- **CSV rows** (`financials.csv`): every row has value, units, period,
+  form, accession number, source URL and evidence:
+  - `xbrl`: the number comes from the SEC's XBRL data (`xbrl_tag`), and
+    `snippet` holds the exact tagged element copied from the filing
+    document itself, so the number is confirmed in two places.
+  - `text_snippet`: the number comes from a sentence in the earnings
+    release; `snippet` is that sentence, word for word.
+  - `computed`: arithmetic on other rows (e.g. `pct_change(R5,R16)`).
+  - `not_found`: nothing reliable was found.
+- **Brief** (`brief.md`): contains only verbatim quotes (lines starting
+  `>`), numbers from the CSV, and fixed template text. Each line cites
+  `[R#]` (a CSV row) and/or `[S#]` (a source document listed at the end).
+  No AI wrote or paraphrased it.
+- **`check.py` fails if:**
+  - a number in the brief does not match a CSV row cited on the same line;
+  - a date in the brief does not match a cited row or source;
+  - a quote is not found word for word in its cited source file;
+  - a CSV snippet is not in its source file, an XBRL value is not in the
+    SEC data file, or a computed row does not recompute;
+  - a factual line has no citation, or a citation points nowhere;
+  - the brief uses investment-view words (buy, sell, price target, ...)
+    outside verbatim quotes;
+  - a source is missing from the retrieval log or cache;
+  - the contact email appears in any file (when the variable is set).
+
+## Limits (also listed in each review.md)
+
+- Only a fixed list of standard XBRL tags is read; segment data is not.
+- Risk-factor "new/reworded" detection is a word-overlap heuristic.
+- The earnings release is unaudited; its numbers are found by text pattern.
+- Prior-year numbers are as originally filed; restatements are flagged in
+  review.md but not substituted.
+- Nothing has been verified by a human until someone works through review.md.
+
+## About the committed AAPL run
+
+`output/AAPL/`, `cache/` and `logs/` are committed so a reviewer can re-run
+`check.py` offline and see exactly what was downloaded and when. That fetch
+was run with a **placeholder** contact (`@example.com`) in
+`SEC_CONTACT_EMAIL`, because a real address could not be passed in that
+session. The SEC asks for a real contact; re-run `fetch.py` with your own
+address (delete `cache/` first) before relying on or presenting results.
