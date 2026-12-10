@@ -135,8 +135,9 @@ Read-only view of `output/`: sector filter and searchable company picker,
 filing metadata, KPI cards with year-on-year change, Plotly charts, the brief
 with expandable `[R#]`/`[S#]` citation badges (exact source URL and snippet),
 the searchable financials table with XBRL tags and inline snippets, Item 1A
-risk-factor diffs (new / reworded with word-level highlighting / removed),
-and review.md as a session-only checklist. It makes no network requests;
+risk-factor diffs (new / reworded with word-level highlighting / removed).
+review.md is still written to `output/` but is not shown in the dashboard;
+if check.py fails for a company, its failures appear above the tabs. It makes no network requests;
 Streamlit usage statistics are switched off in `.streamlit/config.toml`, and
 the canary test enforces both.
 

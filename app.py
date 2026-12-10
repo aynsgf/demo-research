@@ -450,7 +450,6 @@ manifest = read_json(os.path.join(tdir, "manifest.json"))
 rows = read_rows(ticker)
 rows_by_id = {r["row_id"]: r for r in rows}
 brief_md = read(os.path.join(tdir, "brief.md"))
-review_md = read(os.path.join(tdir, "review.md"))
 check_md = read(os.path.join(tdir, "check_report.md"))
 risk = read_json(os.path.join(tdir, "risk_factor_changes.json"))
 entry = companies.get(ticker, {})
@@ -465,14 +464,11 @@ with st.sidebar:
         return f"<div class='row'><span class='k'>{esc(k)}</span><span class='v'>{esc(v)}</span></div>"
     k10, q10, er = docs.get("annual_latest", {}), docs.get("quarterly_latest", {}), docs.get("earnings_release", {})
     st.markdown("<div class='meta-card'>"
-                + mrow("CIK", (manifest or {}).get("cik", NOT_FOUND))
                 + mrow("Latest 10-K filed", k10.get("filing_date", NOT_FOUND))
                 + mrow("10-K period end", k10.get("report_date", NOT_FOUND))
                 + mrow("Latest 10-Q filed", q10.get("filing_date", NOT_FOUND))
                 + mrow("10-Q period end", q10.get("report_date", NOT_FOUND))
                 + mrow("Earnings release", er.get("filing_date", NOT_FOUND))
-                + mrow("Last checked (UTC)", (entry.get("last_checked_utc") or NOT_FOUND)[:16].replace("T", " "))
-                + mrow("Last changed (UTC)", (entry.get("last_changed_utc") or NOT_FOUND)[:16].replace("T", " "))
                 + "</div>", unsafe_allow_html=True)
     st.write("")
     if rows:
@@ -481,28 +477,21 @@ with st.sidebar:
     if brief_md:
         st.download_button("⬇ brief.md", data=brief_md, file_name=f"{ticker}_brief.md",
                            mime="text/markdown", width="stretch")
-    if review_md:
-        st.download_button("⬇ review.md", data=review_md, file_name=f"{ticker}_review.md",
-                           mime="text/markdown", width="stretch")
-    n_pass = sum(1 for t, _ in tickers if companies.get(t, {}).get("check") == "PASS")
-    st.markdown(f"<div style='color:{MUTED};font-size:0.74rem;margin-top:14px'>Coverage: {n_pass}/{len(tickers)} "
-                "companies pass check.py.<br>Data: SEC EDGAR only. No investment recommendation. "
-                "Not reviewed by a human until the checklist is worked through.</div>", unsafe_allow_html=True)
+    st.markdown(f"<div style='color:{MUTED};font-size:0.74rem;margin-top:14px'>SEC EDGAR data only · "
+                "not investment advice</div>", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- navbar
-sync = (status.get("last_sync_utc") or "never")[:16].replace("T", " ")
 n_pass = sum(1 for t, _ in tickers if companies.get(t, {}).get("check") == "PASS")
 if check_result == "PASS":
     badge = "<span class='pill-badge pass' title='Every number, date, quote and snippet traced to its SEC source'>Source-traced · check.py PASS ↗</span>"
 elif check_result == "FAIL":
-    badge = "<span class='pill-badge fail'>check.py FAIL · see checklist ↗</span>"
+    badge = "<span class='pill-badge fail'>check.py FAIL</span>"
 else:
     badge = "<span class='pill-badge none'>Not yet generated</span>"
 st.markdown(f"""
 <div class="nav">
   <div class="brand">{MONOGRAM}<b>LUMEN</b></div>
-  <div class="mid"><span>SEC EDGAR Intelligence</span><span><b>{esc(ticker)}</b> · {esc(entry.get('sector', ''))}</span>
-       <span>Last sync <b>{esc(sync)}</b> UTC</span></div>
+  <div class="mid"><span><b>{esc(ticker)}</b> · {esc(entry.get('sector', ''))}</span></div>
   {badge}
 </div>""", unsafe_allow_html=True)
 
@@ -529,7 +518,6 @@ st.markdown(f"""
   <div class="float f-bl"><div class="dot">Δ</div><div><b>Filing Risk Diffs</b><span>Item 1A Delta · latest vs prior 10-K</span></div></div>
   <div class="float f-br"><div class="dot">§</div><div><b>10-K &amp; 10-Q Deep Citations</b><span>Every figure → exact SEC snippet</span></div></div>
 </div>
-<div class="eyebrow">Company Research Terminal</div>
 """, unsafe_allow_html=True)
 
 if not manifest or not rows:
@@ -540,9 +528,8 @@ if not manifest or not rows:
 
 st.markdown(f"<div class='co-head'><span class='tk'>{esc(ticker)}</span><span class='nm'>{esc(manifest['company'])}</span>"
             f"<span class='chip'>{esc(entry.get('sector', ''))}</span><span class='chip mono'>CIK {esc(manifest.get('cik', ''))}</span></div>", unsafe_allow_html=True)
-st.markdown("<div class='note'>Automated summary of SEC filings. 10-Q and earnings-release figures are unaudited; "
-            "10-K figures are as filed. Nothing here is an investment recommendation or has been reviewed by a person. "
-            "Click any <b>R#</b> / <b>S#</b> badge to see the exact source and snippet.</div>", unsafe_allow_html=True)
+st.markdown("<div class='note'>Automated from SEC filings · 10-Q and release figures unaudited · not investment advice · "
+            "tap any <b>R#</b> / <b>S#</b> badge for its source</div>", unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------- KPI cards
@@ -658,8 +645,11 @@ with c2:
         st.markdown("<div class='card'>Balance sheet: not found in XBRL facts.</div>", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- tabs
-t1, t2, t3, t4 = st.tabs(["Executive Brief", "Financials & Audit Trail", "Item 1A Risk Diffs",
-                          "Analyst Review Checklist"])
+if check_result == "FAIL":
+    fails = re.findall(r"^- (\[.*)$", (check_md or "").split("## Warnings")[0], re.M)
+    st.error("check.py found untraceable items for this company:\n\n" + "\n".join(f"- {f}" for f in fails))
+
+t1, t2, t3 = st.tabs(["Executive Brief", "Financials & Audit Trail", "Item 1A Risk Diffs"])
 B = sections(brief_md)
 
 with t1:
@@ -766,7 +756,7 @@ with t2:
 with t3:
     if not risk:
         st.info("Risk-factor comparison not available: Item 1A could not be located in both the latest and "
-                "the prior 10-K (see review.md).")
+                "the prior 10-K.")
     else:
         items = risk["items"]
         cnt = {k: sum(1 for i in items if i["change"] == k) for k in ("new", "reworded", "restructured", "removed")}
@@ -825,38 +815,3 @@ with t3:
                 st.markdown(f"<div class='risk'><div class='hd'><span class='tag res'>SPLIT / MERGED</span>latest 10-K "
                             f"{esc(i['latest_source'])} · containment {i['score']:.2f}</div>{mark(esc(i['latest']))}</div>",
                             unsafe_allow_html=True)
-
-with t4:
-    st.markdown("#### Automated verification (check.py)")
-    if check_md:
-        fails = re.findall(r"^- (\[.*)$", check_md.split("## Warnings")[0], re.M)
-        warns = [w for w in re.findall(r"^- (.*)$", check_md.split("## Warnings")[-1], re.M) if w != "none"]
-        cls = "pass" if check_result == "PASS" else "fail"
-        st.markdown(f"<div class='card'><span class='badge {cls}'>check.py {esc(check_result)}</span> "
-                    f"<span style='color:{MUTED};margin-left:8px'>{len(fails)} failures · {len(warns)} warnings · "
-                    f"{len(rows)} CSV rows</span><br><br>"
-                    + ("".join(f"<div style='color:{NEG}'>✕ {esc(f)}</div>" for f in fails))
-                    + ("".join(f"<div style='color:{AMBER}'>! {esc(w)}</div>" for w in warns))
-                    + ("" if fails or warns else f"<div style='color:{POS}'>✓ Every number, date, quote and snippet traced to "
-                       "its source; no investment-view wording.</div>")
-                    + "</div>", unsafe_allow_html=True)
-    st.markdown("#### Analyst due-diligence checklist")
-    st.caption("Ticks are kept only in this browser session; they are not saved or sent anywhere.")
-    boxes = [l for l in (review_md or "").splitlines() if l.startswith("- [ ] ")]
-    done = sum(1 for i in range(len(boxes)) if st.session_state.get(f"chk-{ticker}-{i}"))
-    st.progress(done / len(boxes) if boxes else 0.0, text=f"{done} of {len(boxes)} verification steps done")
-    i_box, buf = 0, []
-
-    def flush():
-        if buf:
-            st.markdown(md_safe("\n".join(re.sub(r"^## ", "##### ", x) for x in buf)))
-            buf.clear()
-
-    for line in (review_md or "").splitlines()[1:]:
-        if line.startswith("- [ ] "):
-            flush()
-            st.checkbox(md_safe(line[6:]), key=f"chk-{ticker}-{i_box}")
-            i_box += 1
-        else:
-            buf.append(line)
-    flush()
