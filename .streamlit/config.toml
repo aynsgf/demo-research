@@ -1,11 +1,11 @@
-# LUMEN dashboard configuration.
+# LUMEN dashboard configuration (terminal theme).
 # No telemetry: the dashboard must not send data anywhere.
 [browser]
 gatherUsageStats = false
 
 [server]
 headless = true
-# Serves ./static (self-hosted fonts, SIL OFL) at app/static/. No font CDN.
+# Serves ./static (self-hosted JetBrains Mono, SIL OFL) at app/static/. No font CDN.
 enableStaticServing = true
 
 [client]
@@ -13,33 +13,25 @@ toolbarMode = "minimal"
 
 [theme]
 base = "dark"
-primaryColor = "#F472B6"
-backgroundColor = "#07070B"
-secondaryBackgroundColor = "#13101A"
-textColor = "#F9FAFB"
-font = "Plus Jakarta Sans, sans-serif"
-headingFont = "Playfair Display, serif"
+primaryColor = "#FFB000"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0A0A0A"
+textColor = "#E5E5E5"
+font = "JetBrains Mono, monospace"
+headingFont = "JetBrains Mono, monospace"
 codeFont = "JetBrains Mono, monospace"
-borderColor = "#24202C"
-baseRadius = "large"
+borderColor = "#262626"
+baseRadius = "none"
 
-[[theme.fontFaces]]
-family = "Plus Jakarta Sans"
-url = "app/static/fonts/plus-jakarta-sans-latin-400-normal.woff2"
-weight = 400
-[[theme.fontFaces]]
-family = "Plus Jakarta Sans"
-url = "app/static/fonts/plus-jakarta-sans-latin-600-normal.woff2"
-weight = 600
-[[theme.fontFaces]]
-family = "Playfair Display"
-url = "app/static/fonts/playfair-display-latin-600-normal.woff2"
-weight = 600
 [[theme.fontFaces]]
 family = "JetBrains Mono"
 url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
 weight = 400
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-600-normal.woff2"
+weight = 600
 
 [theme.sidebar]
-backgroundColor = "#0A0A0F"
-secondaryBackgroundColor = "#13101A"
+backgroundColor = "#050505"
+secondaryBackgroundColor = "#0A0A0A"
