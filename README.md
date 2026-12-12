@@ -205,6 +205,24 @@ served through Streamlit static serving, so the browser does not contact a
 font CDN. The "Item 1A Delta" label describes a word-overlap comparison
 (see `brief.py`), not an AI model.
 
+## Static one-page site (`site/index.html`)
+
+`site/index.html` is a single self-contained page for showing the work without
+running Streamlit: open the file in a browser, no server and no Python needed.
+It carries a snapshot of all fifty companies (the index, the KPI cards and
+audit table, the catalyst cards with their exact quotes, and the Item 1A diff
+counts) embedded in the file itself, so it also works offline. Every figure
+keeps its `R#` / `C#` badge, and each badge links to the filing it was read
+from on sec.gov; where the pipeline wrote "not found", the page says so rather
+than filling the gap. The hero is a WebGL water surface that ripples under the
+cursor, drawn in code with no image files.
+
+It is a snapshot, not a live view: it is only as current as the day it was
+built, and `app.py` remains the view that reads `output/` directly. Unlike the
+dashboard it loads its two display fonts from cdn.jsdelivr.net, so a browser
+opening it does contact that CDN; it sends nothing, and the only other
+addresses in the page are sec.gov links.
+
 ## About the committed outputs
 
 The outputs committed on this branch were fetched with a **placeholder**
