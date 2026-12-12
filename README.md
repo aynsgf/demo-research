@@ -42,6 +42,7 @@ without the email and without internet.
 | 3b. Event catalysts | `catalysts.py` | `output/<T>/catalysts.json` |
 | 4. Review checklist | `review.py` | `output/<T>/review.md` |
 | 5. Traceability check | `check.py` | `output/<T>/check_report.md`; exit code 1 on any failure |
+| 6. Static one-page site | `build_site.py` | `site/index.html`, a snapshot of every company's output in one file (runs once, after all companies) |
 
 Documents fetched: latest 10-K, prior 10-K (for the risk-factor comparison),
 latest 10-Q, the 10-Q for the same quarter a year earlier, the latest 8-K
@@ -205,7 +206,7 @@ served through Streamlit static serving, so the browser does not contact a
 font CDN. The "Item 1A Delta" label describes a word-overlap comparison
 (see `brief.py`), not an AI model.
 
-## Static one-page site (`site/index.html`)
+## Static one-page site (`site/index.html`, built by `build_site.py`)
 
 `site/index.html` is a single self-contained page for showing the work without
 running Streamlit: open the file in a browser, no server and no Python needed.
@@ -217,8 +218,21 @@ from on sec.gov; where the pipeline wrote "not found", the page says so rather
 than filling the gap. The hero is a WebGL water surface that ripples under the
 cursor, drawn in code with no image files.
 
-It is a snapshot, not a live view: it is only as current as the day it was
-built, and `app.py` remains the view that reads `output/` directly. Unlike the
+    python3 build_site.py            rebuild site/index.html from output/
+    python3 build_site.py --check    exit 1 if the page is out of date
+
+`build_site.py` reads only files the pipeline already wrote plus
+`site/template.html`, which holds the page with a `__LUMEN_DATA__`
+placeholder; it makes no network request and never reads the contact email.
+The daily GitHub Actions run rebuilds the page after `run_all.py` and commits
+it alongside `output/` and `logs/`, so the committed page always matches the
+committed data. `tests/test_build_site.py` checks that the generated page
+covers every company with output, keeps scores on the 0-10 scale, says
+"not found" where a risk comparison could not be made, and links to no host
+other than sec.gov and the font CDN.
+
+It is a snapshot, not a live view: it is only as current as the last daily
+run, and `app.py` remains the view that reads `output/` directly. Unlike the
 dashboard it loads its two display fonts from cdn.jsdelivr.net, so a browser
 opening it does contact that CDN; it sends nothing, and the only other
 addresses in the page are sec.gov links.
