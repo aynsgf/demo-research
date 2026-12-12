@@ -42,7 +42,7 @@ without the email and without internet.
 | 3b. Event catalysts | `catalysts.py` | `output/<T>/catalysts.json` |
 | 4. Review checklist | `review.py` | `output/<T>/review.md` |
 | 5. Traceability check | `check.py` | `output/<T>/check_report.md`; exit code 1 on any failure |
-| 6. Static one-page site | `build_site.py` | `site/index.html`, a snapshot of every company's output in one file (runs once, after all companies) |
+| 6. Static one-page site | `build_site.py` | `docs/index.html`, a snapshot of every company's output in one file (runs once, after all companies) |
 
 Documents fetched: latest 10-K, prior 10-K (for the risk-factor comparison),
 latest 10-Q, the 10-Q for the same quarter a year earlier, the latest 8-K
@@ -206,9 +206,9 @@ served through Streamlit static serving, so the browser does not contact a
 font CDN. The "Item 1A Delta" label describes a word-overlap comparison
 (see `brief.py`), not an AI model.
 
-## Static one-page site (`site/index.html`, built by `build_site.py`)
+## Static one-page site (`docs/index.html`, built by `build_site.py`)
 
-`site/index.html` is a single self-contained page for showing the work without
+`docs/index.html` is a single self-contained page for showing the work without
 running Streamlit: open the file in a browser, no server and no Python needed.
 It carries a snapshot of all fifty companies (the index, the KPI cards and
 audit table, the catalyst cards with their exact quotes, and the Item 1A diff
@@ -218,12 +218,16 @@ from on sec.gov; where the pipeline wrote "not found", the page says so rather
 than filling the gap. The hero is a WebGL water surface that ripples under the
 cursor, drawn in code with no image files.
 
-    python3 build_site.py            rebuild site/index.html from output/
+    python3 build_site.py            rebuild docs/index.html from output/
     python3 build_site.py --check    exit 1 if the page is out of date
 
 `build_site.py` reads only files the pipeline already wrote plus
 `site/template.html`, which holds the page with a `__LUMEN_DATA__`
 placeholder; it makes no network request and never reads the contact email.
+The page is written to `docs/`, the folder GitHub Pages can serve from. That
+is a path, not a switch: the page is only reachable on the web once Pages is
+turned on under Settings -> Pages, and doing that makes it public to anyone
+with the link.
 The daily GitHub Actions run rebuilds the page after `run_all.py` and commits
 it alongside `output/` and `logs/`, so the committed page always matches the
 committed data. `tests/test_build_site.py` checks that the generated page

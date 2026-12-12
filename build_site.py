@@ -1,7 +1,7 @@
 """Step 6: build the static one-page site from what is already in output/.
 
-Usage:  python3 build_site.py              write site/index.html
-        python3 build_site.py --check      exit 1 if site/index.html is stale
+Usage:  python3 build_site.py              write docs/index.html
+        python3 build_site.py --check      exit 1 if docs/index.html is stale
 
 Reads only files this repository already wrote (output/<TICKER>/*.json,
 financials.csv, check_report.md, brief.md) plus tickers.txt, and fills the
@@ -23,7 +23,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT, "output")
 TEMPLATE = os.path.join(ROOT, "site", "template.html")
-TARGET = os.path.join(ROOT, "site", "index.html")
+# docs/ is the folder GitHub Pages can serve from, if that is ever switched on
+# in the repository settings. Nothing here publishes the page by itself.
+TARGET = os.path.join(ROOT, "docs", "index.html")
 PLACEHOLDER = "__LUMEN_DATA__"
 NOT_FOUND = "not found"
 
@@ -228,15 +230,15 @@ def main(argv):
     if "--check" in argv:
         current = open(TARGET, encoding="utf-8").read() if os.path.exists(TARGET) else ""
         if current == page:
-            print("site/index.html is up to date (%d companies)" % payload["n"])
+            print("docs/index.html is up to date (%d companies)" % payload["n"])
             return 0
-        print("site/index.html is stale - run: python3 build_site.py")
+        print("docs/index.html is stale - run: python3 build_site.py")
         return 1
 
     os.makedirs(os.path.dirname(TARGET), exist_ok=True)
     with open(TARGET, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print("site/index.html: %d companies, %d traced figures, %d catalyst signals, "
+    print("docs/index.html: %d companies, %d traced figures, %d catalyst signals, "
           "%d/%d pass, snapshot of %s (%.0f KB)"
           % (payload["n"], payload["rows"], payload["sigs"], payload["pass"],
              payload["n"], payload["generated"] or NOT_FOUND, len(page.encode()) / 1024))

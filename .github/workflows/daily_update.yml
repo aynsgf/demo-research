@@ -64,6 +64,8 @@ jobs:
 
       # The one-page site is a snapshot of output/, so it is rebuilt from the
       # files the step above just wrote and committed in the same commit.
+      # It is written to docs/, the folder GitHub Pages can serve from; the
+      # page is not public unless Pages is switched on in the settings.
       - name: Rebuild the static one-page site
         run: python build_site.py
 
@@ -78,7 +80,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output logs site/index.html
+          git add output logs docs/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit"; exit 0
           fi
