@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompsCluster — algorithmic peer group &amp; valuation visualizer</title>
+<meta name="description" content="K-Means clustering written from scratch, applied to a comparable companies analysis. Step through the algorithm, change the distance metric and watch peer groups form.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+<style>
+:root{
+  --bg:#0B0D12;
+  --panel:#131722;
+  --panel-2:#171C2A;
+  --line:#242B3D;
+  --line-soft:#1B2130;
+  --text:#E8ECF5;
+  --muted:#8A93A8;
+  --dim:#5E677C;
+  --c0:#F43F5E; --c1:#8B5CF6; --c2:#06B6D4; --c3:#10B981; --c4:#F59E0B; --c5:#3B82F6;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;
+  height:100svh;min-height:600px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:-999px;top:0;z-index:99;background:var(--panel);padding:12px 18px;border:1px solid var(--line)}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- header ---------- */
+header{
+  display:flex;align-items:center;gap:18px;padding:0 20px;height:58px;
+  background:linear-gradient(180deg,#141927,#0E121B);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:11px;min-width:0}
+.brand h1{margin:0;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand span{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
+.tagwarn{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#FBBF24;border:1px solid rgba(251,191,36,.34);background:rgba(251,191,36,.07);
+  padding:5px 9px;border-radius:3px;white-space:nowrap;
+}
+.hstats{margin-left:auto;display:flex;gap:0;align-items:stretch;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.hstat{padding:6px 14px;background:var(--panel);border-right:1px solid var(--line)}
+.hstat:last-child{border-right:0}
+.hstat i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.hstat b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;margin-top:3px;letter-spacing:.02em}
+.home{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:0 8px;display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:4px}
+.home:hover{color:var(--text)}
+
+/* ---------- three columns ---------- */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 384px;gap:1px;background:var(--line-soft);min-height:0}
+.rail,.stage,.panel{background:var(--bg);min-height:0;min-width:0}
+.rail,.panel{overflow:auto;overscroll-behavior:contain}
+.stage{position:relative;display:flex;flex-direction:column}
+
+/* ---------- controls ---------- */
+.grp{border-bottom:1px solid var(--line-soft);padding:16px 18px}
+.grp h2{
+  margin:0 0 12px;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:8px;
+}
+.grp h2 em{font-style:normal;font-family:var(--mono);color:var(--muted);letter-spacing:.04em;font-size:10px;margin-left:auto;text-transform:none}
+.step{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:10px 12px;margin-bottom:7px;
+  transition:border-color .16s,background .16s,transform .1s;
+}
+.step:hover:not(:disabled){border-color:#3A4660;background:var(--panel-2)}
+.step:active:not(:disabled){transform:translateY(1px)}
+.step:disabled{opacity:.34;cursor:not-allowed}
+.step u{
+  text-decoration:none;font-family:var(--mono);font-size:10px;color:var(--dim);
+  border:1px solid var(--line);border-radius:3px;width:19px;height:19px;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.step.on u{color:var(--bg);background:#7DD3FC;border-color:#7DD3FC}
+.step span{font-size:12px;letter-spacing:.01em}
+.step small{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+.step.go{background:rgba(125,211,252,.1);border-color:rgba(125,211,252,.4)}
+.step.go span{color:#BAE6FD}
+.step.stop{background:rgba(244,63,94,.11);border-color:rgba(244,63,94,.42)}
+.step.stop span{color:#FDA4AF}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel)}
+.seg button{
+  flex:1;background:transparent;border:0;padding:8px 4px;cursor:pointer;
+  font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);transition:.16s;min-height:34px;
+}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--text);background:var(--panel-2)}
+.seg button[aria-pressed="true"]{background:#293349;color:#fff}
+.seg.sm button{font-size:9.5px;padding:7px 3px}
+label.fld{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+select{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:5px;
+  padding:9px 10px;font-size:11.5px;min-height:38px;cursor:pointer;
+}
+.krow{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:#7DD3FC;height:40px;cursor:pointer}
+.kval{font-family:var(--mono);font-size:17px;font-weight:500;width:18px;text-align:right}
+.hint{font-size:10.5px;line-height:1.55;color:var(--dim);margin:9px 0 0}
+.hint b{color:var(--muted);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:4px}
+.legend div{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.dotc{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+
+/* ---------- plot ---------- */
+.stagebar{
+  display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:10.5px;color:var(--dim);flex-wrap:wrap;
+}
+.stagebar b{color:var(--muted);font-weight:400}
+.phase{
+  margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+}
+.phase i{width:6px;height:6px;border-radius:50%;background:var(--dim);font-style:normal}
+.phase.run i{background:#7DD3FC;animation:bl 1.1s infinite}
+.phase.done i{background:#10B981}
+@keyframes bl{50%{opacity:.25}}
+.canvasbox{position:relative;flex:1;min-height:0}
+#plot{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#plot.pick{cursor:crosshair}
+.pickbar{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:2;
+  background:rgba(19,23,34,.94);border:1px solid rgba(125,211,252,.45);border-radius:999px;
+  padding:9px 16px;font-size:11px;color:#BAE6FD;display:none;align-items:center;gap:10px;
+  backdrop-filter:blur(6px);
+}
+.pickbar.on{display:flex}
+.pickbar button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:11px;text-decoration:underline;padding:4px}
+
+/* ---------- right panel ---------- */
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs button{
+  flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px;cursor:pointer;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);transition:.18s;min-height:44px;
+}
+.tabs button:hover{color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:#7DD3FC}
+.pane{padding:16px 16px 28px}
+.pane[hidden]{display:none}
+.cl{
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:9px;overflow:hidden;
+  border-left-width:3px;
+}
+.cl header{display:flex;align-items:center;gap:9px;padding:11px 13px;height:auto;background:none;border:0}
+.cl header b{font-size:12px;font-weight:500}
+.cl header small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--dim)}
+.clm{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line-soft)}
+.clm div{padding:9px 13px;border-right:1px solid var(--line-soft)}
+.clm div:last-child{border-right:0}
+.clm i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.clm b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;margin-top:4px}
+.sect{margin:20px 0 10px;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{
+  text-align:left;font-weight:500;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  padding:0 6px 7px;border-bottom:1px solid var(--line);
+}
+th.r,td.r{text-align:right}
+td{padding:7px 6px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px}
+tbody tr:hover{background:var(--panel)}
+tbody tr.hi{background:rgba(125,211,252,.09)}
+td.tk{font-weight:500;letter-spacing:.03em}
+.cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.disc{color:#34D399}.prem{color:#FB7185}
+.flag{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;border:1px solid rgba(52,211,153,.4);
+  color:#34D399;border-radius:3px;padding:1px 5px;margin-left:6px;
+}
+.tgtrow{background:rgba(125,211,252,.08)}
+.note{font-size:10.5px;line-height:1.6;color:var(--dim);margin:14px 0 0;border-top:1px solid var(--line-soft);padding-top:12px}
+.note b{color:var(--muted);font-weight:500}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.dg div{background:var(--panel);padding:11px 13px}
+.dg i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.dg b{display:block;font-family:var(--mono);font-weight:500;font-size:14px;margin-top:4px}
+.chartbox{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:12px;margin-bottom:14px}
+.chartbox h3{margin:0 0 2px;font-size:11px;font-weight:500}
+.chartbox p{margin:0 0 10px;font-size:10px;color:var(--dim);line-height:1.5}
+.chartbox canvas{display:block;width:100%;height:118px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.kv span:first-child{color:var(--dim)}
+
+/* ---------- narrow screens ---------- */
+@media(max-width:1180px){
+  body{height:auto;min-height:0;overflow:auto;grid-template-rows:auto auto}
+  header{position:sticky;top:0;z-index:20;flex-wrap:wrap;height:auto;padding:10px 14px;gap:10px}
+  .hstats{margin-left:0;order:3;width:100%}
+  .hstat{flex:1}
+  .app{grid-template-columns:1fr}
+  .stage{order:-1;height:66vh;min-height:430px}
+  .rail,.panel{overflow:visible}
+  .panel{border-top:1px solid var(--line)}
+  .tabs{position:static}
+}
+@media(max-width:640px){
+  .brand span{display:none}
+  .stage{height:58vh;min-height:360px}
+  .clm{grid-template-columns:1fr 1fr}
+  .clm div:nth-child(2){border-right:0}
+  .grp{padding:14px}
+  .pane{padding:14px 12px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .step,.seg button,.tabs button{transition:none}
+  .phase.run i{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rail">Skip to the controls</a>
+
+<header>
+  <div class="brand">
+    <h1>CompsCluster</h1>
+    <span>K-Means from scratch · comparable companies analysis</span>
+  </div>
+  <span class="tagwarn" title="The financial metrics in this app are invented for the demonstration.">Illustrative data</span>
+  <a class="home" href="../">← LUMEN</a>
+  <div class="hstats">
+    <div class="hstat"><i>k</i><b id="s-k">4</b></div>
+    <div class="hstat"><i>Iteration</i><b id="s-it">0</b></div>
+    <div class="hstat"><i>WCSS</i><b id="s-wcss">—</b></div>
+    <div class="hstat"><i>Moved</i><b id="s-moved">—</b></div>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ============ left rail: the algorithm's controls ============ -->
+  <section class="rail" id="rail" aria-label="Algorithm controls">
+
+    <div class="grp">
+      <h2>Run the algorithm <em id="ph-mini">idle</em></h2>
+      <button class="step" id="b1"><u>1</u><span>Initialize centroids</span><small id="b1s"></small></button>
+      <button class="step" id="b2" disabled><u>2</u><span>Assign companies</span><small id="b2s"></small></button>
+      <button class="step" id="b3" disabled><u>3</u><span>Update centroids</span><small id="b3s"></small></button>
+      <div class="row2" style="margin-top:11px">
+        <button class="step go" id="bauto" style="margin:0;justify-content:center"><span id="bautot">Auto-converge</span></button>
+        <button class="step" id="breset" style="margin:0;justify-content:center"><span>Reset</span></button>
+      </div>
+      <div style="margin-top:12px">
+        <label class="fld" for="speed">Auto speed</label>
+        <div class="seg sm" role="group" id="speedg">
+          <button data-sp="1100" aria-pressed="false">Slow</button>
+          <button data-sp="620" aria-pressed="true">Normal</button>
+          <button data-sp="260" aria-pressed="false">Fast</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h2>Seeding</h2>
+      <div class="seg" role="group" aria-label="Centroid seeding method">
+        <button id="seed-kpp" aria-pressed="true">K-Means++</button>
+        <button id="seed-rnd" aria-pressed="false">Random</button>
+      </div>
+      <p class="hint" id="seedhint"></p>
+      <button class="step" id="breseed" style="margin:9px 0 0;justify-content:center"><span>New seed</span><small id="seedno">#1</small></button>
+    </div>
+
+    <div class="grp">
+      <h2>Feature space</h2>
+      <label class="fld" for="axes">Axes</label>
+      <select id="axes">
+        <option value="0">Revenue growth (%) × EV / EBITDA (x)</option>
+        <option value="1">EBITDA margin (%) × EV / EBITDA (x)</option>
+        <option value="2">Revenue growth (%) × EBITDA margin (%)</option>
+        <option value="3">Market cap ($B) × EV / EBITDA (x) — scale demo</option>
+      </select>
+
+      <div style="margin-top:14px">
+        <label class="fld" for="zg">Z-score standardization</label>
+        <div class="seg" role="group" id="zg" aria-label="Standardization">
+          <button id="z-on" aria-pressed="true">On</button>
+          <button id="z-off" aria-pressed="false">Off</button>
+        </div>
+        <p class="hint" id="zhint"></p>
+      </div>
+
+      <div style="margin-top:14px">
+        <label class="fld" for="dg">Distance metric</label>
+        <div class="seg" role="group" id="dg" aria-label="Distance metric">
+          <button id="d-euc" aria-pressed="true">Euclidean L2</button>
+          <button id="d-man" aria-pressed="false">Manhattan L1</button>
+        </div>
+        <p class="hint" id="dhint"></p>
+      </div>
+
+      <div style="margin-top:14px">
+        <label class="fld" for="krange">Cluster count k</label>
+        <div class="krow">
+          <input type="range" id="krange" min="2" max="6" step="1" value="4" aria-describedby="khint">
+          <span class="kval" id="kval">4</span>
+        </div>
+        <p class="hint" id="khint">Peer groups the 40 companies are split into.</p>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h2>M&amp;A target</h2>
+      <button class="step" id="btgt" style="margin:0;justify-content:center"><span id="btgtt">Add custom target</span></button>
+      <p class="hint" id="tgthint">Drop a hypothetical acquisition target anywhere on the plot and see which peer group it falls into.</p>
+    </div>
+
+    <div class="grp" style="border-bottom:0">
+      <h2>Peer groups</h2>
+      <div class="legend" id="legend"></div>
+      <p class="hint" style="margin-top:12px">Dot size is market cap. Shaded regions are the decision boundary: every point inside one is closer to that centroid than to any other.</p>
+    </div>
+  </section>
+
+  <!-- ============ centre: the plot ============ -->
+  <section class="stage" aria-label="Cluster plot">
+    <div class="stagebar">
+      <span><b>X</b> <span id="ax-x">Revenue growth YoY (%)</span></span>
+      <span><b>Y</b> <span id="ax-y">EV / EBITDA (x)</span></span>
+      <span><b>n</b> 40 companies</span>
+      <span class="phase" id="phase"><i></i><span id="phaset">Not started</span></span>
+    </div>
+    <div class="canvasbox">
+      <canvas id="plot" role="img" aria-label="Scatter plot of 40 companies coloured by peer group, with cluster centroids and decision regions"></canvas>
+      <div class="pickbar" id="pickbar">
+        <span>Click anywhere on the plot to place TARGET CO</span>
+        <button id="pickcancel">cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ right: the analytical panel ============ -->
+  <section class="panel" aria-label="Analysis">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-comps" aria-controls="pane-comps" aria-selected="true">IB valuation output</button>
+      <button role="tab" id="tab-diag" aria-controls="pane-diag" aria-selected="false">Algorithm diagnostics</button>
+    </div>
+
+    <div class="pane" id="pane-comps" role="tabpanel" aria-labelledby="tab-comps">
+      <div id="clusters"></div>
+      <h3 class="sect">Valuation spread vs peer-group median</h3>
+      <table>
+        <caption class="sr">Each company's EV/EBITDA against the median of the peer group the algorithm put it in</caption>
+        <thead><tr><th>Company</th><th class="r">EV/EBITDA</th><th class="r">Peer median</th><th class="r">Spread</th></tr></thead>
+        <tbody id="spreads"></tbody>
+      </table>
+      <p class="note" id="comps-note"></p>
+    </div>
+
+    <div class="pane" id="pane-diag" role="tabpanel" aria-labelledby="tab-diag" hidden>
+      <div class="dg">
+        <div><i>Iteration</i><b id="d-it">0</b></div>
+        <div><i>Status</i><b id="d-st">Not started</b></div>
+        <div><i>WCSS (inertia)</i><b id="d-wcss">—</b></div>
+        <div><i>Elbow suggests</i><b id="d-bk">—</b></div>
+      </div>
+      <div class="chartbox">
+        <h3>WCSS by iteration</h3>
+        <p>Within-cluster sum of squares. Every full assign-then-update pass can only lower it or leave it unchanged — that is why the algorithm terminates.</p>
+        <canvas id="spark" role="img" aria-label="Line chart of within-cluster sum of squares against iteration"></canvas>
+      </div>
+      <div class="chartbox">
+        <h3>Elbow method, k = 1 to 6</h3>
+        <p>Best WCSS from six restarts at each k, under the settings on the left. The bend is where extra clusters stop buying much.</p>
+        <canvas id="elbow" role="img" aria-label="Elbow chart of within-cluster sum of squares against the number of clusters"></canvas>
+      </div>
+      <h3 class="sect">This run against the best start found</h3>
+      <div id="local"></div>
+      <h3 class="sect">Current configuration</h3>
+      <div id="cfg"></div>
+      <p class="note" id="diag-note"></p>
+    </div>
+  </section>
+</div>
+
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+<p class="sr" id="summary"></p>
+
+<script>
+(function(){
+'use strict';
+
+/* ==========================================================================
+   1. THE DATASET
+   Forty companies across four sectors. The tickers and names are real;
+   every number below is invented for the demonstration. Nothing here was
+   read from a filing, a data vendor or a price feed, which is why the
+   header carries an "illustrative data" marker.
+   g = revenue growth YoY %, m = EBITDA margin %, v = EV/EBITDA x, c = market cap $B
+   ========================================================================== */
+var DATA = [
+  /* ---- Enterprise SaaS ---- */
+  {t:'CRM',  n:'Salesforce',      s:0, g: 9.3, m:33.1, v:21.4, c:255},
+  {t:'NOW',  n:'ServiceNow',      s:0, g:21.5, m:31.8, v:48.6, c:198},
+  {t:'WDAY', n:'Workday',         s:0, g:16.4, m:25.2, v:34.2, c: 68},
+  {t:'SNOW', n:'Snowflake',       s:0, g:29.8, m: 9.1, v:58.4, c: 52},
+  {t:'DDOG', n:'Datadog',         s:0, g:25.6, m:24.3, v:52.1, c: 44},
+  {t:'MDB',  n:'MongoDB',         s:0, g:22.1, m:10.4, v:56.7, c: 21},
+  {t:'ZS',   n:'Zscaler',         s:0, g:28.4, m:21.6, v:49.3, c: 29},
+  {t:'CRWD', n:'CrowdStrike',     s:0, g:32.7, m:23.8, v:61.2, c: 86},
+  {t:'HUBS', n:'HubSpot',         s:0, g:19.8, m:16.2, v:42.5, c: 27},
+  {t:'TEAM', n:'Atlassian',       s:0, g:23.4, m:22.9, v:45.8, c: 51},
+  /* ---- Semiconductors ---- */
+  {t:'NVDA', n:'NVIDIA',          s:1, g:48.2, m:61.3, v:34.7, c:2980},
+  {t:'AMD',  n:'Advanced Micro',  s:1, g:21.7, m:24.6, v:38.4, c:243},
+  {t:'AVGO', n:'Broadcom',        s:1, g:27.3, m:58.4, v:26.8, c:812},
+  {t:'QCOM', n:'Qualcomm',        s:1, g: 9.4, m:35.2, v:13.1, c:186},
+  {t:'TXN',  n:'Texas Instr.',    s:1, g: 4.8, m:46.7, v:19.6, c:172},
+  {t:'ADI',  n:'Analog Devices',  s:1, g: 6.2, m:44.1, v:21.3, c:108},
+  {t:'LRCX', n:'Lam Research',    s:1, g:14.8, m:36.4, v:18.7, c: 98},
+  {t:'AMAT', n:'Applied Mat.',    s:1, g:11.2, m:33.8, v:16.4, c:142},
+  {t:'KLAC', n:'KLA Corp.',       s:1, g:13.6, m:41.2, v:20.8, c: 96},
+  {t:'MU',   n:'Micron',          s:1, g:34.5, m:38.9, v:11.2, c:118},
+  /* ---- Consumer Retail ---- */
+  {t:'WMT',  n:'Walmart',         s:2, g: 5.4, m: 6.8, v:14.2, c:648},
+  {t:'COST', n:'Costco',          s:2, g: 7.1, m: 5.4, v:26.3, c:412},
+  {t:'TGT',  n:'Target',          s:2, g: 1.8, m: 8.1, v: 8.4, c: 67},
+  {t:'HD',   n:'Home Depot',      s:2, g: 3.2, m:15.4, v:13.8, c:382},
+  {t:'LOW',  n:"Lowe's",          s:2, g: 2.1, m:14.2, v:12.1, c:148},
+  {t:'TJX',  n:'TJX Companies',   s:2, g: 6.8, m:12.6, v:15.3, c:134},
+  {t:'ROST', n:'Ross Stores',     s:2, g: 5.2, m:13.1, v:13.6, c: 51},
+  {t:'DG',   n:'Dollar General',  s:2, g: 2.4, m: 7.2, v: 9.8, c: 18},
+  {t:'KR',   n:'Kroger',          s:2, g: 1.4, m: 5.1, v: 7.2, c: 41},
+  {t:'BBY',  n:'Best Buy',        s:2, g:-1.2, m: 5.8, v: 6.4, c: 19},
+  /* ---- Industrials / Healthcare ---- */
+  {t:'CAT',  n:'Caterpillar',     s:3, g: 4.2, m:22.4, v:12.6, c:178},
+  {t:'HON',  n:'Honeywell',       s:3, g: 5.6, m:24.1, v:15.2, c:138},
+  {t:'GE',   n:'GE Aerospace',    s:3, g: 9.8, m:19.6, v:18.4, c:196},
+  {t:'RTX',  n:'RTX Corp.',       s:3, g: 7.4, m:17.2, v:14.8, c:162},
+  {t:'UNH',  n:'UnitedHealth',    s:3, g: 8.2, m: 9.4, v:13.2, c:486},
+  {t:'JNJ',  n:'Johnson & J.',        s:3, g: 4.6, m:34.2, v:12.8, c:374},
+  {t:'ABT',  n:'Abbott Labs',     s:3, g: 6.1, m:26.4, v:16.7, c:198},
+  {t:'MDT',  n:'Medtronic',       s:3, g: 3.8, m:27.1, v:13.4, c:112},
+  {t:'TMO',  n:'Thermo Fisher',   s:3, g: 5.2, m:28.6, v:17.9, c:214},
+  {t:'DHR',  n:'Danaher',         s:3, g: 4.4, m:29.8, v:19.2, c:186}
+];
+var SECTORS = ['Enterprise SaaS','Semiconductors','Consumer Retail','Industrials / Healthcare'];
+var PAL = ['#F43F5E','#8B5CF6','#06B6D4','#10B981','#F59E0B','#3B82F6'];
+
+var AXES = [
+  {x:'g', y:'v', xl:'Revenue growth YoY (%)', yl:'EV / EBITDA (x)',    xu:'%', yu:'x'},
+  {x:'m', y:'v', xl:'EBITDA margin (%)',      yl:'EV / EBITDA (x)',    xu:'%', yu:'x'},
+  {x:'g', y:'m', xl:'Revenue growth YoY (%)', yl:'EBITDA margin (%)',  xu:'%', yu:'%'},
+  {x:'c', y:'v', xl:'Market cap ($B)',        yl:'EV / EBITDA (x)',    xu:'B', yu:'x'}
+];
+
+/* ==========================================================================
+   2. THE MATHS — written out in full, no libraries
+   ========================================================================== */
+
+/* A small deterministic generator, so "random" seeding is reproducible
+   and pressing "New seed" gives a different but repeatable start. */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* Z-score standardization: (value - mean) / standard deviation, per column.
+   Without it, a column measured in hundreds of billions swamps a column
+   measured in single-digit percentages, because distance just adds them up. */
+function columnStats(rows, j){
+  var n = rows.length, sum = 0, i;
+  for(i = 0; i < n; i++) sum += rows[i][j];
+  var mean = sum / n, acc = 0;
+  for(i = 0; i < n; i++){ var d = rows[i][j] - mean; acc += d * d; }
+  var sd = Math.sqrt(acc / n);
+  return { mean: mean, sd: sd || 1 };        /* sd 0 would divide by zero */
+}
+function standardize(rows, st){
+  return rows.map(function(r){
+    return [(r[0] - st[0].mean) / st[0].sd, (r[1] - st[1].mean) / st[1].sd];
+  });
+}
+function destandardize(p, st, on){
+  if(!on) return [p[0], p[1]];
+  return [p[0] * st[0].sd + st[0].mean, p[1] * st[1].sd + st[1].mean];
+}
+function standardizeOne(p, st, on){
+  if(!on) return [p[0], p[1]];
+  return [(p[0] - st[0].mean) / st[0].sd, (p[1] - st[1].mean) / st[1].sd];
+}
+
+/* The two distance metrics. L2 is straight-line; L1 walks along the axes,
+   so a company that is far off on one single metric is penalised less. */
+function distance(a, b, metric){
+  var dx = a[0] - b[0], dy = a[1] - b[1];
+  if(metric === 'manhattan') return Math.abs(dx) + Math.abs(dy);
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+/* K-Means++ seeding: first centroid at random, then each further centroid
+   drawn with probability proportional to its squared distance from the
+   nearest centroid already chosen. It spreads the starts out, which is why
+   it usually lands on a better local optimum than picking k rows at random. */
+function seedPlusPlus(points, k, rnd, metric){
+  var chosen = [points[Math.floor(rnd() * points.length)].slice()];
+  while(chosen.length < k){
+    var weights = [], total = 0, i, j;
+    for(i = 0; i < points.length; i++){
+      var best = Infinity;
+      for(j = 0; j < chosen.length; j++){
+        var d = distance(points[i], chosen[j], metric);
+        if(d < best) best = d;
+      }
+      var w = best * best;
+      weights.push(w); total += w;
+    }
+    var r = rnd() * total, acc = 0, pick = points.length - 1;
+    for(i = 0; i < weights.length; i++){
+      acc += weights[i];
+      if(acc >= r){ pick = i; break; }
+    }
+    chosen.push(points[pick].slice());
+  }
+  return chosen;
+}
+
+/* Plain random seeding: k distinct rows of the data. */
+function seedRandom(points, k, rnd){
+  var idx = points.map(function(_, i){ return i; }), i, j, t;
+  for(i = idx.length - 1; i > 0; i--){        /* Fisher-Yates */
+    j = Math.floor(rnd() * (i + 1));
+    t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  }
+  return idx.slice(0, k).map(function(i){ return points[i].slice(); });
+}
+
+/* Assignment step: every company joins the nearest centroid. */
+function assignAll(points, centroids, metric){
+  var labels = new Array(points.length), i, j;
+  for(i = 0; i < points.length; i++){
+    var best = Infinity, bi = 0;
+    for(j = 0; j < centroids.length; j++){
+      var d = distance(points[i], centroids[j], metric);
+      if(d < best){ best = d; bi = j; }
+    }
+    labels[i] = bi;
+  }
+  return labels;
+}
+
+/* Update step. Under L2 the centre that minimises the cost is the MEAN;
+   under L1 it is the component-wise MEDIAN. Using the right one for each
+   metric is what keeps the cost falling on every pass. */
+function updateCentroids(points, labels, k, metric, old){
+  var out = [], j, i;
+  for(j = 0; j < k; j++){
+    var xs = [], ys = [];
+    for(i = 0; i < points.length; i++){
+      if(labels[i] === j){ xs.push(points[i][0]); ys.push(points[i][1]); }
+    }
+    if(!xs.length){ out.push(old[j].slice()); continue; }   /* empty: hold still */
+    if(metric === 'manhattan') out.push([median(xs), median(ys)]);
+    else out.push([mean(xs), mean(ys)]);
+  }
+  return out;
+}
+function mean(a){ var s = 0, i; for(i = 0; i < a.length; i++) s += a[i]; return s / a.length; }
+function median(a){
+  var b = a.slice().sort(function(x, y){ return x - y; }), n = b.length, h = n >> 1;
+  return n % 2 ? b[h] : (b[h - 1] + b[h]) / 2;
+}
+
+/* WCSS / inertia: the cost the algorithm is driving down. Squared distance
+   under L2 (the textbook definition), plain distance under L1, so that in
+   both cases it is exactly the quantity the update step minimises. */
+function wcss(points, centroids, labels, metric){
+  var total = 0, i;
+  for(i = 0; i < points.length; i++){
+    var d = distance(points[i], centroids[labels[i]], metric);
+    total += (metric === 'manhattan') ? d : d * d;
+  }
+  return total;
+}
+
+/* A full run to convergence, used by the elbow chart. */
+function runToConvergence(points, k, metric, seed, maxIter){
+  var rnd = mulberry32(seed);
+  var cs = seedPlusPlus(points, k, rnd, metric);
+  var labels = assignAll(points, cs, metric), i;
+  for(i = 0; i < (maxIter || 60); i++){
+    var next = updateCentroids(points, labels, k, metric, cs);
+    var nl = assignAll(points, next, metric);
+    var same = true, j;
+    for(j = 0; j < nl.length; j++) if(nl[j] !== labels[j]){ same = false; break; }
+    cs = next; labels = nl;
+    if(same) break;
+  }
+  return { centroids: cs, labels: labels, wcss: wcss(points, cs, labels, metric), iters: i + 1 };
+}
+
+/* ==========================================================================
+   3. STATE
+   ========================================================================== */
+var S = {
+  k: 4, axes: 0, zscore: true, metric: 'euclidean', seedMode: 'kpp', seed: 1,
+  phase: 'idle',                 /* idle → seeded → assigned → updated → converged */
+  centroids: null, labels: null, prevLabels: null,
+  iter: 0, history: [], moved: null,
+  auto: false, speed: 620, lastStep: 0,
+  target: null,                  /* {x, y} in raw axis units */
+  pick: false,
+  hover: -1,
+  anim: { t: 1, from: null, to: null, start: 0, dur: 520 },
+  lines: 0,                      /* 0 → 1 as assignment lines draw in */
+  tab: 'comps',
+  elbow: null, elbowKey: ''
+};
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The working space: the two chosen columns, standardized or not. */
+var RAW = [], ST = [{mean:0,sd:1},{mean:0,sd:1}], WORK = [];
+function rebuildSpace(){
+  var ax = AXES[S.axes];
+  RAW = DATA.map(function(d){ return [d[ax.x], d[ax.y]]; });
+  ST = [columnStats(RAW, 0), columnStats(RAW, 1)];
+  WORK = S.zscore ? standardize(RAW, ST) : RAW.map(function(r){ return r.slice(); });
+}
+
+/* ==========================================================================
+   4. THE ALGORITHM, DRIVEN ONE STEP AT A TIME
+   ========================================================================== */
+function doInit(){
+  var rnd = mulberry32(S.seed * 7919 + S.k * 31 + S.axes);
+  S.centroids = (S.seedMode === 'kpp')
+    ? seedPlusPlus(WORK, S.k, rnd, S.metric)
+    : seedRandom(WORK, S.k, rnd);
+  S.labels = null; S.prevLabels = null; S.iter = 0; S.history = []; S.moved = null;
+  S.phase = 'seeded'; S.lines = 0;
+  say('Centroids placed with ' + (S.seedMode === 'kpp' ? 'K-Means++' : 'random seeding') + '.');
+  refresh();
+}
+function doAssign(){
+  if(!S.centroids) return;
+  S.prevLabels = S.labels;
+  S.labels = assignAll(WORK, S.centroids, S.metric);
+  S.moved = S.prevLabels ? countMoved(S.prevLabels, S.labels) : null;
+  S.history.push(wcss(WORK, S.centroids, S.labels, S.metric));
+  S.phase = 'assigned';
+  S.lines = reduce ? 1 : 0;
+  refresh();
+}
+function doUpdate(){
+  if(!S.labels) return;
+  var next = updateCentroids(WORK, S.labels, S.k, S.metric, S.centroids);
+  var shift = 0, j;
+  for(j = 0; j < next.length; j++) shift += distance(next[j], S.centroids[j], S.metric);
+  if(!reduce){
+    S.anim = { t: 0, from: S.centroids.map(function(c){ return c.slice(); }), to: next, start: performance.now(), dur: 520 };
+  }
+  S.centroids = next;
+  S.iter++;
+  S.history.push(wcss(WORK, S.centroids, S.labels, S.metric));
+  /* Converged when the last assignment did not move anybody and the
+     centroids have stopped drifting. */
+  if(S.moved === 0 && shift < 1e-9){
+    S.phase = 'converged';
+    S.auto = false;
+    say('Converged after ' + S.iter + ' iterations. WCSS ' + fmt(S.history[S.history.length - 1]) + '.');
+  }else{
+    S.phase = 'updated';
+  }
+  refresh();
+}
+function countMoved(a, b){
+  var n = 0, i;
+  for(i = 0; i < a.length; i++) if(a[i] !== b[i]) n++;
+  return n;
+}
+function doReset(){
+  S.centroids = null; S.labels = null; S.prevLabels = null;
+  S.iter = 0; S.history = []; S.moved = null; S.phase = 'idle'; S.auto = false; S.lines = 0;
+  refresh();
+}
+/* Auto-converge drives the same two steps on a timer. */
+function tickAuto(now){
+  if(!S.auto) return;
+  if(now - S.lastStep < S.speed) return;
+  S.lastStep = now;
+  if(S.phase === 'idle') doInit();
+  else if(S.phase === 'seeded' || S.phase === 'updated') doAssign();
+  else if(S.phase === 'assigned') doUpdate();
+  if(S.iter > 80){ S.auto = false; refresh(); }
+}
+
+/* ==========================================================================
+   5. DERIVED FIGURES FOR THE PANEL
+   ========================================================================== */
+function clusterInfo(){
+  if(!S.labels) return [];
+  var out = [], j, i;
+  for(j = 0; j < S.k; j++){
+    var members = [];
+    for(i = 0; i < DATA.length; i++) if(S.labels[i] === j) members.push(DATA[i]);
+    var tally = [0, 0, 0, 0];
+    members.forEach(function(d){ tally[d.s]++; });
+    var dom = tally.indexOf(Math.max.apply(null, tally));
+    out.push({
+      j: j, members: members, n: members.length,
+      medV: members.length ? median(members.map(function(d){ return d.v; })) : null,
+      medG: members.length ? median(members.map(function(d){ return d.g; })) : null,
+      medM: members.length ? median(members.map(function(d){ return d.m; })) : null,
+      name: '',                      /* filled in below, once every median is known */
+      pure: members.length ? Math.round(100 * tally[dom] / members.length) : 0,
+      dom: dom
+    });
+  }
+  nameGroups(out);
+  return out;
+}
+
+/* Peer-group labels. The tier comes from where the cluster's median multiple
+   ranks against the other clusters, so with k groups you get k distinct
+   names; the second half says what actually landed in it. */
+var TIERS = {
+  2: ['Premium', 'Value'],
+  3: ['Premium', 'Mid', 'Value'],
+  4: ['Premium', 'Upper-mid', 'Lower-mid', 'Value'],
+  5: ['Premium', 'Upper-mid', 'Mid', 'Lower-mid', 'Value'],
+  6: ['Premium', 'High', 'Upper-mid', 'Lower-mid', 'Low', 'Value']
+};
+var SHORT = ['software', 'semis', 'retail', 'industrial / health'];
+function nameGroups(list){
+  var filled = list.filter(function(c){ return c.n > 0; });
+  var order = filled.slice().sort(function(a, b){ return b.medV - a.medV; });
+  var tiers = TIERS[filled.length] || TIERS[6];
+  order.forEach(function(c, i){
+    var pure = c.pure >= 60;
+    c.name = (tiers[i] || 'Mid') + '-multiple ' + (pure ? SHORT[c.dom] : 'mixed');
+  });
+  list.forEach(function(c){ if(!c.n) c.name = 'Empty cluster'; });
+}
+function targetCluster(){
+  if(!S.target || !S.centroids) return null;
+  var p = standardizeOne([S.target.x, S.target.y], ST, S.zscore);
+  var best = Infinity, bi = 0, j;
+  for(j = 0; j < S.centroids.length; j++){
+    var d = distance(p, S.centroids[j], S.metric);
+    if(d < best){ best = d; bi = j; }
+  }
+  return bi;
+}
+
+/* ==========================================================================
+   6. CANVAS: the scatter plot, the decision regions and the centroids
+   ========================================================================== */
+var plot = document.getElementById('plot');
+var ctx = plot.getContext('2d');
+var vor = document.createElement('canvas');          /* offscreen decision regions */
+var vctx = vor.getContext('2d');
+var W = 0, H = 0, DPR = 1, vorKey = '';
+var M = { l: 64, r: 26, t: 22, b: 48 };              /* plot margins */
+
+function resize(){
+  var box = plot.parentNode.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(260, Math.round(box.width));
+  H = Math.max(220, Math.round(box.height));
+  plot.width = Math.round(W * DPR); plot.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  vorKey = '';
+}
+if(window.ResizeObserver) new ResizeObserver(resize).observe(plot.parentNode);
+window.addEventListener('resize', resize);
+
+function domain(){
+  var ax = AXES[S.axes], xs = [], ys = [];
+  DATA.forEach(function(d){ xs.push(d[ax.x]); ys.push(d[ax.y]); });
+  if(S.target){ xs.push(S.target.x); ys.push(S.target.y); }
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+  var px = (x1 - x0) * 0.09 || 1, py = (y1 - y0) * 0.09 || 1;
+  return { x0: x0 - px, x1: x1 + px, y0: y0 - py, y1: y1 + py };
+}
+var D = domain();
+function px(v){ return M.l + (v - D.x0) / (D.x1 - D.x0) * (W - M.l - M.r); }
+function py(v){ return H - M.b - (v - D.y0) / (D.y1 - D.y0) * (H - M.t - M.b); }
+function ux(p){ return D.x0 + (p - M.l) / (W - M.l - M.r) * (D.x1 - D.x0); }
+function uy(p){ return D.y0 + (H - M.b - p) / (H - M.t - M.b) * (D.y1 - D.y0); }
+function radius(c){ return 4.2 + Math.sqrt(c) * 0.46; }
+
+/* The decision regions. For every pixel of a quarter-size offscreen canvas
+   we work out which centroid is nearest — in the SAME space the algorithm
+   uses — and tint it. That is the Voronoi diagram, and because it is done
+   by direct evaluation it stays correct under Manhattan distance too,
+   where the cells are not simple polygons. */
+function drawRegions(){
+  if(!S.centroids) return;
+  var key = [W, H, S.k, S.metric, S.zscore, S.axes, S.centroids.map(function(c){
+    return c[0].toFixed(4) + ',' + c[1].toFixed(4);
+  }).join('|')].join('~');
+  var pw = Math.max(1, Math.ceil((W - M.l - M.r) / 3));
+  var ph = Math.max(1, Math.ceil((H - M.t - M.b) / 3));
+  if(key !== vorKey){
+    vorKey = key;
+    if(vor.width !== pw || vor.height !== ph){ vor.width = pw; vor.height = ph; }
+    var img = vctx.createImageData(pw, ph), data = img.data;
+    var rgb = PAL.slice(0, S.k).map(hexToRgb);
+    var xi, yi, j;
+    for(yi = 0; yi < ph; yi++){
+      var uyv = uy(M.t + (yi + 0.5) / ph * (H - M.t - M.b));
+      for(xi = 0; xi < pw; xi++){
+        var uxv = ux(M.l + (xi + 0.5) / pw * (W - M.l - M.r));
+        var p = standardizeOne([uxv, uyv], ST, S.zscore);
+        var best = Infinity, bi = 0;
+        for(j = 0; j < S.centroids.length; j++){
+          var d = distance(p, S.centroids[j], S.metric);
+          if(d < best){ best = d; bi = j; }
+        }
+        var o = (yi * pw + xi) * 4, col = rgb[bi];
+        data[o] = col[0]; data[o + 1] = col[1]; data[o + 2] = col[2]; data[o + 3] = 30;
+      }
+    }
+    vctx.putImageData(img, 0, 0);
+  }
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(vor, M.l, M.t, W - M.l - M.r, H - M.t - M.b);
+  ctx.restore();
+}
+function hexToRgb(h){
+  return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+}
+
+function drawAxes(){
+  var ax = AXES[S.axes], i;
+  ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+  ctx.fillStyle = '#5E677C';
+  ctx.font = '10px ' + mono();
+  ctx.lineWidth = 1;
+  for(i = 0; i <= 5; i++){
+    var v = D.x0 + (D.x1 - D.x0) * i / 5, x = Math.round(px(v)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(x, M.t); ctx.lineTo(x, H - M.b); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText(tick(v, ax.xu), x, H - M.b + 16);
+  }
+  for(i = 0; i <= 4; i++){
+    var w = D.y0 + (D.y1 - D.y0) * i / 4, y = Math.round(py(w)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(M.l, y); ctx.lineTo(W - M.r, y); ctx.stroke();
+    ctx.textAlign = 'right';
+    ctx.fillText(tick(w, ax.yu), M.l - 10, y + 3.5);
+  }
+  ctx.fillStyle = '#8A93A8';
+  ctx.font = '500 10px ' + sans();
+  ctx.textAlign = 'center';
+  ctx.fillText(ax.xl.toUpperCase(), M.l + (W - M.l - M.r) / 2, H - 12);
+  ctx.save();
+  ctx.translate(14, M.t + (H - M.t - M.b) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText(ax.yl.toUpperCase(), 0, 0);
+  ctx.restore();
+}
+function tick(v, unit){
+  if(unit === 'B') return v >= 1000 ? (v / 1000).toFixed(1) + 'T' : Math.round(v) + 'B';
+  return (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)) + (unit === 'x' ? 'x' : '%');
+}
+function mono(){ return "'JetBrains Mono',monospace"; }
+function sans(){ return "'Inter',sans-serif"; }
+
+function drawLines(){
+  if(!S.labels || S.phase === 'idle' || S.lines <= 0) return;
+  var ax = AXES[S.axes], i;
+  ctx.save();
+  ctx.setLineDash([3, 4]);
+  ctx.lineWidth = 1;
+  for(i = 0; i < DATA.length; i++){
+    var d = DATA[i], c = destandardize(centroidNow(S.labels[i]), ST, S.zscore);
+    var x0 = px(d[ax.x]), y0 = py(d[ax.y]), x1 = px(c[0]), y1 = py(c[1]);
+    var t = Math.max(0, Math.min(1, S.lines * 1.6 - i / DATA.length * 0.6));
+    if(t <= 0) continue;
+    ctx.strokeStyle = PAL[S.labels[i]] + '4d';
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/* During the update animation the drawn centroid lags behind the real one. */
+function centroidNow(j){
+  var a = S.anim;
+  if(a.t >= 1 || !a.from) return S.centroids[j];
+  var e = a.t < 0.5 ? 4 * a.t * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 3) / 2;   /* ease in-out */
+  return [a.from[j][0] + (a.to[j][0] - a.from[j][0]) * e,
+          a.from[j][1] + (a.to[j][1] - a.from[j][1]) * e];
+}
+
+function drawPoints(){
+  var ax = AXES[S.axes], placed = [], i;
+  for(i = 0; i < DATA.length; i++){
+    var d = DATA[i], x = px(d[ax.x]), y = py(d[ax.y]), r = radius(d.c);
+    var lab = S.labels ? S.labels[i] : -1;
+    var col = lab >= 0 ? PAL[lab] : '#5E677C';
+    var on = S.hover === i;
+    ctx.beginPath();
+    ctx.arc(x, y, r + (on ? 2.5 : 0), 0, 6.2832);
+    ctx.fillStyle = col + (lab >= 0 ? 'd9' : '66');
+    ctx.fill();
+    ctx.lineWidth = on ? 2 : 1;
+    ctx.strokeStyle = on ? '#fff' : col;
+    ctx.stroke();
+    /* ticker labels, skipped where they would collide */
+    var tx = x + r + 4, ty = y + 3.2;
+    ctx.font = '9.5px ' + mono();
+    var w = ctx.measureText(d.t).width;
+    var box = [tx - 1, ty - 8, w + 2, 11], clash = false, j;
+    for(j = 0; j < placed.length; j++){
+      var q = placed[j];
+      if(box[0] < q[0] + q[2] && box[0] + box[2] > q[0] && box[1] < q[1] + q[3] && box[1] + box[3] > q[1]){ clash = true; break; }
+    }
+    if(!clash || on){
+      placed.push(box);
+      ctx.fillStyle = on ? '#fff' : 'rgba(232,236,245,0.5)';
+      ctx.fillText(d.t, tx, ty);
+    }
+  }
+}
+function drawCentroids(){
+  if(!S.centroids) return;
+  var j;
+  for(j = 0; j < S.centroids.length; j++){
+    var c = destandardize(centroidNow(j), ST, S.zscore);
+    var x = px(c[0]), y = py(c[1]);
+    ctx.save();
+    ctx.strokeStyle = PAL[j];
+    ctx.fillStyle = PAL[j];
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.2832); ctx.stroke();
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.2832); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x - 14, y); ctx.lineTo(x - 11, y);
+    ctx.moveTo(x + 11, y); ctx.lineTo(x + 14, y);
+    ctx.moveTo(x, y - 14); ctx.lineTo(x, y - 11);
+    ctx.moveTo(x, y + 11); ctx.lineTo(x, y + 14);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawTarget(){
+  if(!S.target) return;
+  var x = px(S.target.x), y = py(S.target.y), cl = targetCluster();
+  var col = cl === null ? '#E8ECF5' : PAL[cl];
+  ctx.save();
+  if(cl !== null && S.centroids){
+    var c = destandardize(centroidNow(cl), ST, S.zscore);
+    ctx.setLineDash([2, 3]);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px(c[0]), py(c[1])); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.translate(x, y);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = col;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 1.6;
+  ctx.fillRect(-7, -7, 14, 14);
+  ctx.strokeRect(-7, -7, 14, 14);
+  ctx.rotate(-Math.PI / 4);
+  ctx.fillStyle = '#fff';
+  ctx.font = '500 10px ' + mono();
+  ctx.textAlign = 'center';
+  ctx.fillText('TARGET CO', 0, -15);
+  ctx.restore();
+}
+function drawTip(){
+  if(S.hover < 0) return;
+  var ax = AXES[S.axes], d = DATA[S.hover];
+  var x = px(d[ax.x]), y = py(d[ax.y]);
+  var lines = [
+    d.t + '  ' + d.n,
+    SECTORS[d.s],
+    'Growth   ' + d.g.toFixed(1) + '%',
+    'Margin   ' + d.m.toFixed(1) + '%',
+    'EV/EBITDA ' + d.v.toFixed(1) + 'x',
+    'Mkt cap  $' + (d.c >= 1000 ? (d.c / 1000).toFixed(2) + 'T' : d.c + 'B')
+  ];
+  if(S.labels) lines.push('Peer group ' + (S.labels[S.hover] + 1));
+  ctx.font = '10.5px ' + mono();
+  var w = 0, i;
+  for(i = 0; i < lines.length; i++) w = Math.max(w, ctx.measureText(lines[i]).width);
+  w += 20;
+  var h = lines.length * 14 + 14;
+  var bx = Math.min(W - M.r - w, Math.max(M.l, x + 16)), by = Math.min(H - M.b - h, Math.max(M.t, y - h / 2));
+  ctx.save();
+  ctx.fillStyle = 'rgba(11,13,18,0.95)';
+  ctx.strokeStyle = S.labels ? PAL[S.labels[S.hover]] : '#242B3D';
+  ctx.lineWidth = 1;
+  roundRect(bx, by, w, h, 5);
+  ctx.fill(); ctx.stroke();
+  for(i = 0; i < lines.length; i++){
+    ctx.fillStyle = i === 0 ? '#fff' : (i === 1 ? '#8A93A8' : 'rgba(232,236,245,0.82)');
+    ctx.font = (i === 0 ? '500 11px ' : '10.5px ') + mono();
+    ctx.fillText(lines[i], bx + 10, by + 18 + i * 14);
+  }
+  ctx.restore();
+}
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  drawRegions();
+  drawAxes();
+  drawLines();
+  drawPoints();
+  drawCentroids();
+  drawTarget();
+  drawTip();
+}
+
+/* One animation loop for the whole app. */
+function frame(now){
+  if(S.anim.t < 1){
+    S.anim.t = Math.min(1, (now - S.anim.start) / S.anim.dur);
+    vorKey = '';                                  /* regions follow the centroids */
+  }
+  if(S.phase === 'assigned' && S.lines < 1) S.lines = Math.min(1, S.lines + 0.055);
+  tickAuto(now);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+/* ==========================================================================
+   7. THE TWO SMALL CHARTS IN THE DIAGNOSTICS TAB
+   ========================================================================== */
+function smallChart(cv){
+  var r = cv.getBoundingClientRect();
+  var dp = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.max(1, Math.round(r.width * dp));
+  cv.height = Math.max(1, Math.round(r.height * dp));
+  var c = cv.getContext('2d');
+  c.setTransform(dp, 0, 0, dp, 0, 0);
+  c.clearRect(0, 0, r.width, r.height);
+  return { c: c, w: r.width, h: r.height };
+}
+function drawSpark(){
+  var cv = document.getElementById('spark'), g = smallChart(cv), c = g.c;
+  var h = S.history, pad = { l: 42, r: 8, t: 10, b: 20 };
+  if(h.length < 2){
+    c.fillStyle = '#5E677C'; c.font = '10px ' + mono(); c.textAlign = 'center';
+    c.fillText('Run a step to start the series', g.w / 2, g.h / 2);
+    return;
+  }
+  var max = Math.max.apply(null, h), min = Math.min.apply(null, h);
+  var span = (max - min) || 1;
+  var X = function(i){ return pad.l + i / (h.length - 1) * (g.w - pad.l - pad.r); };
+  var Y = function(v){ return pad.t + (1 - (v - min) / span) * (g.h - pad.t - pad.b); };
+  c.strokeStyle = 'rgba(255,255,255,0.07)';
+  c.lineWidth = 1;
+  [0, 0.5, 1].forEach(function(f){
+    var y = Math.round(pad.t + f * (g.h - pad.t - pad.b)) + 0.5;
+    c.beginPath(); c.moveTo(pad.l, y); c.lineTo(g.w - pad.r, y); c.stroke();
+  });
+  c.fillStyle = '#5E677C'; c.font = '9px ' + mono(); c.textAlign = 'right';
+  c.fillText(fmt(max), pad.l - 6, pad.t + 4);
+  c.fillText(fmt(min), pad.l - 6, g.h - pad.b + 4);
+  var grd = c.createLinearGradient(0, pad.t, 0, g.h - pad.b);
+  grd.addColorStop(0, 'rgba(125,211,252,0.26)');
+  grd.addColorStop(1, 'rgba(125,211,252,0)');
+  c.beginPath();
+  c.moveTo(X(0), Y(h[0]));
+  h.forEach(function(v, i){ c.lineTo(X(i), Y(v)); });
+  c.lineTo(X(h.length - 1), g.h - pad.b); c.lineTo(X(0), g.h - pad.b);
+  c.closePath(); c.fillStyle = grd; c.fill();
+  c.beginPath();
+  h.forEach(function(v, i){ i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v)); });
+  c.strokeStyle = '#7DD3FC'; c.lineWidth = 1.6; c.stroke();
+  h.forEach(function(v, i){
+    c.beginPath(); c.arc(X(i), Y(v), i === h.length - 1 ? 3 : 1.8, 0, 6.2832);
+    c.fillStyle = i === h.length - 1 ? '#fff' : '#7DD3FC'; c.fill();
+  });
+  c.fillStyle = '#5E677C'; c.font = '9px ' + mono();
+  c.textAlign = 'left';  c.fillText('step 1', X(0) - 4, g.h - 6);
+  c.textAlign = 'right'; c.fillText('step ' + h.length, X(h.length - 1) + 4, g.h - 6);
+}
+function drawElbow(){
+  var cv = document.getElementById('elbow'), g = smallChart(cv), c = g.c;
+  var key = [S.axes, S.zscore, S.metric].join('~');
+  if(S.elbowKey !== key){
+    S.elbowKey = key;
+    S.elbow = [];
+    for(var k = 1; k <= 6; k++){
+      var best = Infinity;
+      for(var r = 0; r < 6; r++){
+        var res = runToConvergence(WORK, k, S.metric, 1000 + r * 97 + k * 13, 60);
+        if(res.wcss < best) best = res.wcss;
+      }
+      S.elbow.push(best);
+    }
+  }
+  var e = S.elbow, pad = { l: 42, r: 18, t: 10, b: 20 };
+  var max = Math.max.apply(null, e), min = 0, span = max - min || 1;
+  var X = function(i){ return pad.l + i / 5 * (g.w - pad.l - pad.r); };
+  var Y = function(v){ return pad.t + (1 - (v - min) / span) * (g.h - pad.t - pad.b); };
+  c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
+  [0, 0.5, 1].forEach(function(f){
+    var y = Math.round(pad.t + f * (g.h - pad.t - pad.b)) + 0.5;
+    c.beginPath(); c.moveTo(pad.l, y); c.lineTo(g.w - pad.r, y); c.stroke();
+  });
+  c.beginPath();
+  e.forEach(function(v, i){ i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v)); });
+  c.strokeStyle = '#8B5CF6'; c.lineWidth = 1.8; c.stroke();
+  e.forEach(function(v, i){
+    var cur = (i + 1) === S.k;
+    c.beginPath(); c.arc(X(i), Y(v), cur ? 4.5 : 2.6, 0, 6.2832);
+    c.fillStyle = cur ? '#fff' : '#8B5CF6'; c.fill();
+    if(cur){ c.strokeStyle = '#8B5CF6'; c.lineWidth = 2; c.stroke(); }
+    c.fillStyle = cur ? '#fff' : '#5E677C';
+    c.font = (cur ? '500 9px ' : '9px ') + mono();
+    c.textAlign = i === 0 ? 'left' : (i === 5 ? 'right' : 'center');
+    c.fillText('k=' + (i + 1), X(i) + (i === 0 ? -4 : (i === 5 ? 6 : 0)), g.h - 6);
+  });
+  c.fillStyle = '#5E677C'; c.font = '9px ' + mono(); c.textAlign = 'right';
+  c.fillText(fmt(max), pad.l - 6, pad.t + 4);
+  c.fillText('0', pad.l - 6, g.h - pad.b + 4);
+}
+
+/* ==========================================================================
+   8. PANEL RENDERING
+   ========================================================================== */
+function fmt(v){
+  if(v === null || v === undefined || !isFinite(v)) return '—';
+  if(Math.abs(v) >= 1000) return v.toFixed(0);
+  if(Math.abs(v) >= 100) return v.toFixed(1);
+  return v.toFixed(2);
+}
+function esc(s){ return String(s).replace(/[<>&]/g, function(m){ return ({'<':'&lt;','>':'&gt;','&':'&amp;'})[m]; }); }
+
+function renderComps(){
+  var info = clusterInfo(), host = document.getElementById('clusters'), body = document.getElementById('spreads');
+  if(!info.length){
+    host.innerHTML = '<p class="hint" style="margin:0">Run <b>Initialize</b> then <b>Assign</b> to form the peer groups. '
+      + 'Until the algorithm has assigned the companies there are no clusters to take medians of.</p>';
+    body.innerHTML = '<tr><td colspan="4" style="color:#5E677C">No assignment yet</td></tr>';
+    document.getElementById('comps-note').innerHTML = '';
+    return;
+  }
+  host.innerHTML = info.map(function(cl){
+    return '<div class="cl" style="border-left-color:' + PAL[cl.j] + '">'
+      + '<header><span class="cdot" style="background:' + PAL[cl.j] + '"></span>'
+      + '<b>Group ' + (cl.j + 1) + ' · ' + esc(cl.name) + '</b>'
+      + '<small>' + cl.n + (cl.n === 1 ? ' co' : ' cos') + '</small></header>'
+      + '<div class="clm">'
+      + '<div><i>Median EV/EBITDA</i><b>' + (cl.medV === null ? '—' : cl.medV.toFixed(1) + 'x') + '</b></div>'
+      + '<div><i>Median growth</i><b>' + (cl.medG === null ? '—' : cl.medG.toFixed(1) + '%') + '</b></div>'
+      + '<div><i>Median margin</i><b>' + (cl.medM === null ? '—' : cl.medM.toFixed(1) + '%') + '</b></div>'
+      + '</div></div>';
+  }).join('');
+
+  var rows = [];
+  DATA.forEach(function(d, i){
+    var cl = info[S.labels[i]];
+    if(cl.medV === null) return;
+    var sp = (d.v / cl.medV - 1) * 100;
+    rows.push({ d: d, i: i, cl: cl, sp: sp });
+  });
+  rows.sort(function(a, b){ return a.sp - b.sp; });
+
+  var tgt = targetCluster(), html = '';
+  if(tgt !== null){
+    var tc = info[tgt], ax = AXES[S.axes];
+    var tv = ax.y === 'v' ? S.target.y : (ax.x === 'v' ? S.target.x : null);
+    html += '<tr class="tgtrow"><td class="tk"><span class="cdot" style="background:' + PAL[tgt] + '"></span>TARGET CO</td>'
+      + '<td class="r">' + (tv === null ? '—' : tv.toFixed(1) + 'x') + '</td>'
+      + '<td class="r">' + (tc.medV === null ? '—' : tc.medV.toFixed(1) + 'x') + '</td>'
+      + '<td class="r">' + (tv === null || tc.medV === null ? '—'
+          : spanSpread((tv / tc.medV - 1) * 100)) + '</td></tr>';
+  }
+  html += rows.map(function(r){
+    var flag = r.sp <= -15 ? '<span class="flag">screen</span>' : '';
+    return '<tr' + (S.hover === r.i ? ' class="hi"' : '') + ' data-i="' + r.i + '">'
+      + '<td class="tk"><span class="cdot" style="background:' + PAL[r.cl.j] + '"></span>' + r.d.t + '</td>'
+      + '<td class="r">' + r.d.v.toFixed(1) + 'x</td>'
+      + '<td class="r">' + r.cl.medV.toFixed(1) + 'x</td>'
+      + '<td class="r">' + spanSpread(r.sp) + flag + '</td></tr>';
+  }).join('');
+  body.innerHTML = html;
+
+  var screens = rows.filter(function(r){ return r.sp <= -15; });
+  document.getElementById('comps-note').innerHTML =
+    '<b>' + screens.length + '</b> of 40 trade at 15% or more below the median multiple of the peer group '
+    + 'the algorithm placed them in' + (screens.length ? ': ' + screens.slice(0, 6).map(function(r){ return r.d.t; }).join(', ') : '')
+    + '. A spread is a relative-valuation observation against an invented dataset, not a view on any security.';
+}
+function spanSpread(sp){
+  var cls = sp < 0 ? 'disc' : 'prem';
+  return '<span class="' + cls + '">' + (sp >= 0 ? '+' : '') + sp.toFixed(1) + '%</span>';
+}
+
+function renderDiag(){
+  var h = S.history, last = h.length ? h[h.length - 1] : null;
+  var prev = h.length > 1 ? h[h.length - 2] : null;
+  document.getElementById('d-it').textContent = S.iter;
+  document.getElementById('d-st').textContent = phaseText();
+  document.getElementById('d-wcss').textContent = last === null ? '—' : fmt(last);
+  drawSpark();
+  drawElbow();
+  var best = S.elbow ? bestElbowK(S.elbow) : null;
+  document.getElementById('d-bk').textContent = best === null ? '—' : 'k = ' + best;
+
+  /* K-Means only ever finds a LOCAL optimum. The elbow search already ran
+     six restarts at this k, so we can show how far this particular seed
+     landed from the best start it found. */
+  var bestAtK = S.elbow ? S.elbow[S.k - 1] : null;
+  var gap = (last !== null && bestAtK) ? (last / bestAtK - 1) * 100 : null;
+  document.getElementById('local').innerHTML =
+      '<div class="kv"><span>This run (seed #' + S.seed + ')</span><span>' + (last === null ? '—' : fmt(last)) + '</span></div>'
+    + '<div class="kv"><span>Best of 6 restarts at k=' + S.k + '</span><span>' + (bestAtK === null ? '—' : fmt(bestAtK)) + '</span></div>'
+    + '<div class="kv"><span>Gap</span><span style="color:'
+        + (gap === null ? '#5E677C' : (gap > 1 ? '#FB7185' : '#34D399')) + '">'
+        + (gap === null ? '—' : (gap > 0 ? '+' : '') + gap.toFixed(1) + '%') + '</span></div>'
+    + '<p class="hint" style="margin-top:8px">'
+      + (gap !== null && gap > 1
+          ? 'This seed settled into a worse local optimum than another start reached. Press <b>New seed</b> or switch to K-Means++ and watch the gap close — this is why production code restarts the algorithm several times and keeps the best.'
+          : 'This seed matched the best start found. K-Means only ever reaches a local optimum, so a different seed can still do worse.')
+      + '</p>';
+  document.getElementById('cfg').innerHTML = [
+    ['Points', DATA.length + ' companies'],
+    ['Feature space', AXES[S.axes].xl + ' × ' + AXES[S.axes].yl],
+    ['Standardization', S.zscore ? 'z-score, per column' : 'off — raw units'],
+    ['Distance', S.metric === 'manhattan' ? 'Manhattan (L1)' : 'Euclidean (L2)'],
+    ['Update rule', S.metric === 'manhattan' ? 'component median' : 'arithmetic mean'],
+    ['Cost', S.metric === 'manhattan' ? 'Σ distance' : 'Σ distance²'],
+    ['Seeding', S.seedMode === 'kpp' ? 'K-Means++, seed #' + S.seed : 'random rows, seed #' + S.seed],
+    ['Elbow suggests', best === null ? '—' : 'k = ' + best]
+  ].map(function(r){
+    return '<div class="kv"><span>' + r[0] + '</span><span>' + esc(r[1]) + '</span></div>';
+  }).join('');
+  document.getElementById('diag-note').innerHTML = S.metric === 'manhattan'
+    ? 'Under L1 the centre that minimises the cost is the component-wise median, not the mean, so the update step '
+      + 'switches to a median. That is what keeps the cost falling on every pass — strictly, this is k-medians.'
+    : 'Under L2 the mean of a cluster is the point that minimises the squared distance to its members, which is why '
+      + 'the update step is an average and why WCSS can never rise.';
+}
+function bestElbowK(e){
+  /* The k whose point sits furthest from the straight line joining k=1 to k=6. */
+  var x1 = 1, y1 = e[0], x2 = 6, y2 = e[5], best = -1, bk = null;
+  for(var i = 1; i < 5; i++){
+    var x0 = i + 1, y0 = e[i];
+    var d = Math.abs((y2 - y1) * x0 - (x2 - x1) * y0 + x2 * y1 - y2 * x1) / Math.hypot(y2 - y1, x2 - x1);
+    if(d > best){ best = d; bk = x0; }
+  }
+  return bk;
+}
+
+function phaseText(){
+  return { idle: 'Not started', seeded: 'Centroids placed', assigned: 'Companies assigned',
+           updated: 'Centroids moved', converged: 'Converged' }[S.phase];
+}
+
+/* ==========================================================================
+   9. REFRESH: state → every piece of chrome
+   ========================================================================== */
+function refresh(){
+  D = domain();
+  vorKey = '';
+  document.getElementById('s-k').textContent = S.k;
+  document.getElementById('s-it').textContent = S.iter;
+  var last = S.history.length ? S.history[S.history.length - 1] : null;
+  document.getElementById('s-wcss').textContent = last === null ? '—' : fmt(last);
+  document.getElementById('s-moved').textContent = S.moved === null ? '—' : S.moved;
+
+  var ph = document.getElementById('phase');
+  ph.className = 'phase' + (S.phase === 'converged' ? ' done' : (S.auto ? ' run' : ''));
+  document.getElementById('phaset').textContent = phaseText();
+  document.getElementById('ph-mini').textContent = S.phase;
+  document.getElementById('ax-x').textContent = AXES[S.axes].xl;
+  document.getElementById('ax-y').textContent = AXES[S.axes].yl;
+
+  var b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  b2.disabled = !S.centroids || S.phase === 'assigned' || S.phase === 'converged';
+  b3.disabled = S.phase !== 'assigned';
+  b1.classList.toggle('on', S.phase !== 'idle');
+  b2.classList.toggle('on', S.phase === 'assigned' || S.phase === 'updated' || S.phase === 'converged');
+  b3.classList.toggle('on', S.iter > 0);
+  document.getElementById('b1s').textContent = S.centroids ? S.k + ' placed' : '';
+  document.getElementById('b2s').textContent = S.moved === null ? (S.labels ? '40 assigned' : '') : S.moved + ' moved';
+  document.getElementById('b3s').textContent = S.iter ? 'iter ' + S.iter : '';
+  document.getElementById('bautot').textContent = S.auto ? 'Pause' : (S.phase === 'converged' ? 'Run again' : 'Auto-converge');
+  document.getElementById('bauto').className = 'step ' + (S.auto ? 'stop' : 'go');
+
+  document.getElementById('kval').textContent = S.k;
+  document.getElementById('seedno').textContent = '#' + S.seed;
+  document.getElementById('btgtt').textContent = S.target ? 'Remove target' : 'Add custom target';
+
+  document.getElementById('legend').innerHTML = (function(){
+    var info = clusterInfo(), out = '', j;
+    for(j = 0; j < S.k; j++){
+      out += '<div><span class="dotc" style="background:' + PAL[j] + '"></span>'
+          + 'Group ' + (j + 1) + (info.length ? ' · ' + info[j].n : '') + '</div>';
+    }
+    return out;
+  })();
+
+  renderComps();
+  if(S.tab === 'diag') renderDiag();
+  writeSummary();
+}
+function say(msg){ document.getElementById('live').textContent = msg; }
+function writeSummary(){
+  var info = clusterInfo();
+  document.getElementById('summary').textContent = info.length
+    ? 'Peer groups: ' + info.map(function(c){
+        return 'Group ' + (c.j + 1) + ', ' + c.n + ' companies, median EV/EBITDA '
+          + (c.medV === null ? 'none' : c.medV.toFixed(1) + ' times') + ' — '
+          + c.members.map(function(d){ return d.t; }).join(', ');
+      }).join('. ')
+    : 'No clusters formed yet.';
+}
+
+/* ==========================================================================
+   10. EVENTS
+   ========================================================================== */
+document.getElementById('b1').onclick = function(){ S.auto = false; doInit(); };
+document.getElementById('b2').onclick = function(){ S.auto = false; doAssign(); };
+document.getElementById('b3').onclick = function(){ S.auto = false; doUpdate(); };
+document.getElementById('breset').onclick = function(){ doReset(); say('Reset.'); };
+document.getElementById('bauto').onclick = function(){
+  if(S.phase === 'converged'){ doReset(); }
+  S.auto = !S.auto;
+  S.lastStep = 0;
+  if(S.auto) say('Running to convergence.');
+  refresh();
+};
+document.getElementById('breseed').onclick = function(){
+  S.seed = S.seed % 999 + 1;
+  S.auto = false;
+  doInit();
+};
+seg('speedg', function(b){ S.speed = +b.dataset.sp; });
+pair('seed-kpp', 'seed-rnd', function(kpp){
+  S.seedMode = kpp ? 'kpp' : 'rnd';
+  hints();
+  if(S.phase !== 'idle') doInit(); else refresh();
+});
+pair('z-on', 'z-off', function(on){
+  S.zscore = on; rebuildSpace(); hints();
+  if(S.phase !== 'idle') doInit(); else refresh();
+});
+pair('d-euc', 'd-man', function(euc){
+  S.metric = euc ? 'euclidean' : 'manhattan'; hints();
+  if(S.phase !== 'idle') doInit(); else refresh();
+});
+document.getElementById('axes').onchange = function(){
+  S.axes = +this.value; rebuildSpace(); S.target = null;
+  if(S.phase !== 'idle') doInit(); else refresh();
+};
+document.getElementById('krange').oninput = function(){
+  S.k = +this.value;
+  if(S.phase !== 'idle') doInit(); else refresh();
+};
+document.getElementById('btgt').onclick = function(){
+  if(S.target){ S.target = null; S.pick = false; }
+  else { S.pick = !S.pick; }
+  document.getElementById('pickbar').classList.toggle('on', S.pick);
+  plot.classList.toggle('pick', S.pick);
+  refresh();
+};
+document.getElementById('pickcancel').onclick = function(){
+  S.pick = false;
+  document.getElementById('pickbar').classList.remove('on');
+  plot.classList.remove('pick');
+};
+
+/* tabs */
+['comps', 'diag'].forEach(function(id){
+  document.getElementById('tab-' + id).onclick = function(){
+    S.tab = id;
+    ['comps', 'diag'].forEach(function(o){
+      document.getElementById('tab-' + o).setAttribute('aria-selected', String(o === id));
+      document.getElementById('pane-' + o).hidden = (o !== id);
+    });
+    if(id === 'diag') renderDiag();
+  };
+});
+
+/* plot interaction */
+plot.addEventListener('pointermove', function(e){
+  var r = plot.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  var ax = AXES[S.axes], best = -1, bd = 18 * 18, i;
+  for(i = 0; i < DATA.length; i++){
+    var dx = px(DATA[i][ax.x]) - mx, dy = py(DATA[i][ax.y]) - my, d = dx * dx + dy * dy;
+    if(d < bd){ bd = d; best = i; }
+  }
+  if(best !== S.hover){
+    S.hover = best;
+    plot.style.cursor = S.pick ? 'crosshair' : (best >= 0 ? 'pointer' : 'default');
+    renderComps();
+  }
+});
+plot.addEventListener('pointerleave', function(){ S.hover = -1; renderComps(); });
+plot.addEventListener('click', function(e){
+  if(!S.pick) return;
+  var r = plot.getBoundingClientRect();
+  S.target = { x: ux(e.clientX - r.left), y: uy(e.clientY - r.top) };
+  S.pick = false;
+  document.getElementById('pickbar').classList.remove('on');
+  plot.classList.remove('pick');
+  var cl = targetCluster();
+  say('Target placed' + (cl === null ? '.' : ' in peer group ' + (cl + 1) + '.'));
+  refresh();
+});
+document.getElementById('spreads').addEventListener('pointerover', function(e){
+  var tr = e.target.closest('tr[data-i]');
+  if(tr){ S.hover = +tr.dataset.i; }
+});
+document.getElementById('spreads').addEventListener('pointerleave', function(){ S.hover = -1; });
+
+/* small helpers for the segmented controls */
+function seg(id, fn){
+  var g = document.getElementById(id);
+  g.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    [].forEach.call(g.querySelectorAll('button'), function(o){ o.setAttribute('aria-pressed', String(o === b)); });
+    fn(b);
+  });
+}
+function pair(aId, bId, fn){
+  var a = document.getElementById(aId), b = document.getElementById(bId);
+  a.onclick = function(){ a.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-pressed', 'false'); fn(true); };
+  b.onclick = function(){ b.setAttribute('aria-pressed', 'true'); a.setAttribute('aria-pressed', 'false'); fn(false); };
+}
+function hints(){
+  document.getElementById('seedhint').innerHTML = S.seedMode === 'kpp'
+    ? 'Each centroid after the first is drawn with probability proportional to its <b>squared distance</b> from the nearest one already placed. Starts spread out, so it rarely collapses two groups into one.'
+    : 'k rows picked at random. Press <b>New seed</b> a few times with k = 5 or 6 and watch it land on a worse answer than K-Means++.';
+  document.getElementById('zhint').innerHTML = S.zscore
+    ? 'Both columns rescaled to mean 0, standard deviation 1, so each counts equally in the distance.'
+    : '<b>Raw units.</b> On the market-cap axes this is dramatic: a $2,980B company is thousands of units from a $18B one, while every multiple sits within 60 — so the clustering is decided almost entirely by size.';
+  document.getElementById('dhint').innerHTML = S.metric === 'manhattan'
+    ? 'Distance along the axes, |Δx| + |Δy|. Centroids become component <b>medians</b>, which is the centre L1 actually minimises, so outliers pull far less.'
+    : 'Straight-line distance, √(Δx² + Δy²). Centroids are plain <b>means</b>.';
+}
+
+/* keyboard: 1/2/3 run the steps, R resets, space toggles auto */
+document.addEventListener('keydown', function(e){
+  if(/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(document.activeElement.tagName)) return;
+  if(e.key === '1'){ doInit(); }
+  else if(e.key === '2' && !document.getElementById('b2').disabled){ doAssign(); }
+  else if(e.key === '3' && !document.getElementById('b3').disabled){ doUpdate(); }
+  else if(e.key.toLowerCase() === 'r'){ doReset(); }
+  else if(e.key === ' '){ e.preventDefault(); document.getElementById('bauto').click(); }
+});
+
+/* ==========================================================================
+   11. GO
+   ========================================================================== */
+rebuildSpace();
+resize();
+hints();
+refresh();
+requestAnimationFrame(frame);
+
+/* a tiny hook used by the automated checks */
+window.__diag = function(){
+  return {
+    n: DATA.length, k: S.k, phase: S.phase, iter: S.iter,
+    wcss: S.history.length ? S.history[S.history.length - 1] : null,
+    history: S.history.slice(),
+    labels: S.labels ? S.labels.slice() : null,
+    metric: S.metric, zscore: S.zscore, axes: S.axes,
+    elbow: S.elbow ? S.elbow.slice() : null
+  };
+};
+/* The same setters the controls use, so an automated run leaves the
+   interface showing what the algorithm is actually doing. */
+function press(onId, offId, on){
+  document.getElementById(on ? onId : offId).setAttribute('aria-pressed', 'true');
+  document.getElementById(on ? offId : onId).setAttribute('aria-pressed', 'false');
+}
+window.__api = { doInit: doInit, doAssign: doAssign, doUpdate: doUpdate, doReset: doReset,
+                 setK: function(k){ S.k = k; document.getElementById('krange').value = k;
+                                    document.getElementById('kval').textContent = k; doInit(); },
+                 setMetric: function(m){ S.metric = m; press('d-euc', 'd-man', m === 'euclidean'); hints(); doInit(); },
+                 setZ: function(z){ S.zscore = z; rebuildSpace(); press('z-on', 'z-off', z); hints(); doInit(); },
+                 setAxes: function(a){ S.axes = a; document.getElementById('axes').value = String(a);
+                                       rebuildSpace(); S.target = null; doInit(); },
+                 state: S, work: function(){ return WORK; },
+                 math: { distance: distance, wcss: wcss, assignAll: assignAll,
+                         updateCentroids: updateCentroids, seedPlusPlus: seedPlusPlus,
+                         columnStats: columnStats, median: median, mean: mean } };
+})();
+</script>
+</body>
+</html>

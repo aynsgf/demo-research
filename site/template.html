@@ -58,6 +58,7 @@ a{color:inherit;text-decoration:none}
 .snav__mark b{font-family:var(--mono);font-weight:400;letter-spacing:.1em;color:var(--muted);margin-left:14px;font-size:12px}
 .snav__links{display:flex;gap:30px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .snav__links a:hover{color:var(--text)}
+.snav__alt{color:var(--gold-ink);border-left:1px solid var(--line);padding-left:30px;margin-left:-6px}
 .snav__cta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--muted);display:inline-flex;align-items:center;min-height:40px}
 .snav__bar{position:absolute;left:0;bottom:-1px;height:1px;background:var(--gold);width:0}
 
@@ -212,7 +213,7 @@ footer a:hover{color:#fff}
 <nav class="snav" id="snav" aria-label="Main">
   <a class="snav__mark" href="#top">LUMEN<b id="snavtk">AAPL</b></a>
   <div class="snav__links">
-    <a href="#index">Index</a><a href="#brief">Brief</a><a href="#catalysts">Catalysts</a><a href="#risk">Risk</a>
+    <a href="#index">Index</a><a href="#brief">Brief</a><a href="#catalysts">Catalysts</a><a href="#risk">Risk</a><a class="snav__alt" href="comps/">CompsCluster</a>
   </div>
   <a class="snav__cta" href="#provenance" id="snavchk">check.py PASS</a>
   <div class="snav__bar" id="snavbar"></div>
@@ -307,6 +308,10 @@ footer a:hover{color:#fff}
       <div>
         <h5>Limits</h5>
         <p>Unaudited quarterly figures<br>No price or market data<br>Not investment advice</p>
+      </div>
+      <div>
+        <h5>Also here</h5>
+        <p><a href="comps/">CompsCluster &rarr;</a><br>K-Means written from scratch<br>on an illustrative comps set</p>
       </div>
     </div>
     <div class="fbot"><span id="fgen">Rebuilt daily from SEC EDGAR</span><span>Public filings only · no buy or sell views</span></div>

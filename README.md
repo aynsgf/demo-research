@@ -241,6 +241,63 @@ dashboard it loads its two display fonts from cdn.jsdelivr.net, so a browser
 opening it does contact that CDN; it sends nothing, and the only other
 addresses in the page are sec.gov links.
 
+## CompsCluster (`docs/comps/index.html`) — the site's second project
+
+A standalone single-file app that implements **K-Means clustering from
+scratch** and applies it to a comparable companies analysis. It shares the
+`docs/` site with the LUMEN page and is linked from its nav and footer, but
+it is a separate piece of work: no build step, no pipeline, nothing shared
+with the SEC code.
+
+Open `docs/comps/index.html` in a browser, or follow the CompsCluster link
+on the LUMEN page.
+
+**The data in it is invented.** The tickers and company names are real; every
+revenue growth, EBITDA margin, EV/EBITDA multiple and market cap is made up
+for the demonstration. EV/EBITDA needs an enterprise value, which needs a
+share price, and this repository deliberately contacts nothing but sec.gov —
+so those figures could not have come from the pipeline. The page carries an
+"illustrative data" marker in its header and says so again in the panel, and
+`tests/test_comps_site.py` fails if either disappears.
+
+What is implemented by hand, with no library of any kind:
+
+| Piece | Where |
+|---|---|
+| Z-score standardization | `columnStats`, `standardize` |
+| Euclidean (L2) and Manhattan (L1) distance | `distance` |
+| K-Means++ seeding | `seedPlusPlus` |
+| Random seeding (Fisher-Yates) | `seedRandom` |
+| Assignment step | `assignAll` |
+| Update step — mean under L2, component median under L1 | `updateCentroids` |
+| WCSS / inertia | `wcss` |
+| Full run for the elbow chart | `runToConvergence` |
+| Voronoi decision regions | `drawRegions`, by direct evaluation per pixel |
+
+Two things worth knowing about the implementation:
+
+* **Under Manhattan it is really k-medians.** The centre that minimises L1
+  cost is the component-wise median, not the mean. Using the mean with L1
+  would break the guarantee that the cost falls on every pass, so the update
+  step switches with the metric and the panel says which rule is in force.
+* **The decision regions are evaluated, not constructed.** Manhattan Voronoi
+  cells are not polygons, so the regions are drawn by asking, for each pixel
+  of a reduced-resolution buffer, which centroid is nearest — which stays
+  correct under either metric.
+
+The controls exist to make the maths visible: turn standardization off on the
+market-cap axes and the regions collapse into vertical stripes, because one
+column measured in hundreds of billions decides every distance. The
+diagnostics tab shows WCSS falling monotonically, an elbow chart over k = 1
+to 6, and how far the current seed landed from the best start found at that
+k — k-means only ever reaches a local optimum.
+
+Checked by `tests/test_comps_site.py`: the page is self-contained, no
+clustering library appears in it, every from-scratch function is present, the
+dataset is 40 companies across 4 sectors in sensible ranges, the illustrative
+marker is there, no buy or sell language is, and the two pages link to each
+other.
+
 ## About the committed outputs
 
 The outputs committed on this branch were fetched with a **placeholder**
