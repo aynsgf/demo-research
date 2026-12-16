@@ -14,6 +14,11 @@
      every tracked item in the 5 recent 8-Ks has a signal; every score is
      re-derived here from the item number and the snippet; the Item 1A
      surge flag matches risk_factor_changes.json; the composite is the max.
+  3a. The "8-Ks scanned" list: it matches the manifest field for field, and
+     every form, date and item list is confirmed against the cached EDGAR
+     filing history, so a lie copied into both pipeline files is still
+     caught. The filings are the most recent 8-Ks with none skipped, none
+     listed twice, and each URL belongs to the accession beside it.
   4. Retrieval log: every downloaded source is logged and its cache file exists.
   5. If SEC_CONTACT_EMAIL is set: the email appears in no file in the repo.
 
@@ -42,6 +47,11 @@ NUM = re.compile(r"(?<![\w.])([+\-−]?)(\$?)(\d[\d,]*(?:\.\d+)?)(%?)(\s+(?:mill
 DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 
 failures, warnings = [], []
+
+# How many recent 8-Ks the brief claims to cover. Written out here rather than
+# imported from fetch.py, so a change there has to be made deliberately in
+# both places instead of silently agreeing with itself.
+RECENT_8K_EXPECTED = 5
 
 
 def fail(section, msg):
@@ -296,17 +306,112 @@ def auditor_severe(s):
     return False
 
 
-def edgar_items(man):
-    """accession -> set of 8-K items, read from the cached EDGAR filing history."""
-    out = {}
+def edgar_filings(man):
+    """Read the cached EDGAR filing history.
+
+    Returns (by_accession, eight_ks) where by_accession maps an accession to
+    {form, filing_date, items} and eight_ks is every 8-K and 8-K/A in the
+    order EDGAR listed them, newest first. This is the only independent
+    record of what the company actually filed, so everything that claims to
+    describe a filing is checked against it rather than against the manifest.
+    """
+    by_acc, eight_ks = {}, []
     for d in man["documents"]:
         if d["role"] not in ("submissions", "submissions_page") or not d.get("cache_file"):
             continue
         j = json.loads(read_cached(d["cache_file"]))
         r = j["filings"]["recent"] if "filings" in j else j
-        for acc, items in zip(r["accessionNumber"], r["items"]):
-            out[acc] = {x.strip() for x in items.split(",") if x.strip()}
-    return out
+        for acc, items, form, date in zip(r["accessionNumber"], r["items"], r["form"], r["filingDate"]):
+            by_acc[acc] = {"form": form, "filing_date": date,
+                           "items": {x.strip() for x in items.split(",") if x.strip()}}
+            if form in ("8-K", "8-K/A"):
+                eight_ks.append(acc)
+    return by_acc, eight_ks
+
+
+def edgar_items(man):
+    """accession -> set of 8-K items, read from the cached EDGAR filing history."""
+    return {acc: v["items"] for acc, v in edgar_filings(man)[0].items()}
+
+
+# ------------------------------------------------------- the 8-Ks scanned
+def check_scanned(cat, man):
+    """Verify the "8-Ks scanned" list.
+
+    It is a claim about coverage -- these filings, these dates, these item
+    numbers, and no others -- and the brief and the site both print it. The
+    signals above are checked one by one, but a signal can only be wrong
+    about a filing that is listed; this list is what says which filings were
+    looked at in the first place. So check that it matches the manifest, that
+    every field matches the cached EDGAR history, and that it really is the
+    most recent 8-Ks, with none quietly skipped.
+    """
+    scanned = cat.get("scanned_8ks")
+    if not isinstance(scanned, list):
+        fail("scanned", "scanned_8ks is missing or is not a list")
+        return
+    recent = [d for d in man["documents"] if d["role"].startswith("recent_8k_")]
+    by_acc, eight_ks = edgar_filings(man)
+
+    roles, want_roles = [x.get("role") for x in scanned], [d["role"] for d in recent]
+    if roles != want_roles:
+        fail("scanned", f"scanned_8ks lists {roles}, the manifest has {want_roles}")
+        return
+
+    for x, d in zip(scanned, recent):
+        role = x.get("role")
+        # 1. a straight copy of the manifest row, field for field
+        for k in ("form", "filing_date", "accession", "url"):
+            if x.get(k) != d.get(k):
+                fail("scanned", f"{role}: {k} {x.get(k)!r} does not match the manifest's {d.get(k)!r}")
+        if x.get("items") != d.get("items", NOT_FOUND):
+            fail("scanned", f"{role}: items {x.get('items')!r} does not match the manifest's "
+                            f"{d.get('items', NOT_FOUND)!r}")
+        acc = x.get("accession")
+        if acc == NOT_FOUND or x.get("url") == NOT_FOUND:
+            continue                      # a gap the manifest already records
+        # 2. the filing exists in the cached EDGAR history, and says the same things
+        real = by_acc.get(acc)
+        if not real:
+            fail("scanned", f"{role}: accession {acc} is not in the cached EDGAR filing history")
+            continue
+        if x.get("form") != real["form"]:
+            fail("scanned", f"{role}: form {x.get('form')!r} but EDGAR lists {real['form']!r} for {acc}")
+        if x.get("filing_date") != real["filing_date"]:
+            fail("scanned", f"{role}: filed {x.get('filing_date')!r} but EDGAR lists "
+                            f"{real['filing_date']!r} for {acc}")
+        claimed = {i.strip() for i in str(x.get("items", "")).split(",") if i.strip()} - {NOT_FOUND}
+        if claimed != real["items"]:
+            fail("scanned", f"{role}: items {sorted(claimed)} but EDGAR lists "
+                            f"{sorted(real['items'])} for {acc}")
+        # 3. the URL points at that filing and nowhere else
+        if not x["url"].startswith("https://www.sec.gov/"):
+            fail("scanned", f"{role}: url is not on www.sec.gov: {x['url']}")
+        elif acc.replace("-", "") not in x["url"]:
+            fail("scanned", f"{role}: url does not belong to accession {acc}: {x['url']}")
+
+    # 4. no filing counted twice
+    accs = [x.get("accession") for x in scanned if x.get("accession") != NOT_FOUND]
+    if len(set(accs)) != len(accs):
+        fail("scanned", f"the same filing is listed more than once: {accs}")
+
+    # 5. these are the most recent 8-Ks, with none skipped. Rather than assume
+    #    a fixed count, require that every 8-K newer than the oldest one scanned
+    #    was scanned too -- which is the same thing, and stays right when two
+    #    filings share the cutoff date.
+    if not accs:
+        return
+    dates = [by_acc[a]["filing_date"] for a in accs if a in by_acc]
+    if not dates:
+        return
+    oldest = min(dates)
+    for a in eight_ks:
+        if by_acc[a]["filing_date"] > oldest and a not in accs:
+            fail("scanned", f"8-K {a} filed {by_acc[a]['filing_date']} is more recent than the oldest "
+                            f"filing scanned ({oldest}) but was left out")
+    if len(accs) < min(RECENT_8K_EXPECTED, len(eight_ks)):
+        fail("scanned", f"only {len(accs)} 8-Ks scanned; EDGAR has {len(eight_ks)} and the brief "
+                        f"claims the {RECENT_8K_EXPECTED} most recent")
 
 
 def near_same(a, b):
@@ -326,6 +431,7 @@ def check_catalysts(ticker, man):
     recent = [d for d in man["documents"] if d["role"].startswith("recent_8k_")]
     by_url = {d["url"]: d for d in recent}
     listed = edgar_items(man)
+    check_scanned(cat, man)
     ids = [x.get("id") for x in sigs]
     if ids != [f"C{n}" for n in range(1, len(sigs) + 1)]:
         fail("catalysts", f"signal ids are not C1..C{len(sigs)} in order: {ids}")

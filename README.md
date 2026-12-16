@@ -91,6 +91,17 @@ quotes were left unmerged, and that the composite is the highest score on the
 0-10 scale. `tests/test_catalyst_rules.py`
 checks both copies against the same sample sentences.
 
+It also verifies the **"8-Ks scanned" list** itself, which is the coverage
+claim the brief and the site both print. The signals are each checked against
+the filing they quote, but a signal can only be wrong about a filing that is
+listed at all, so the list is where a gap would hide. Every row must match the
+manifest field for field; every form, filing date and item list is then
+confirmed against the cached EDGAR filing history, so the same lie written
+into both pipeline files is still caught; the filings must be the most recent
+8-Ks with none skipped and none listed twice; and each URL must contain the
+accession beside it. `tests/test_scanned_8ks.py` breaks the list fifteen ways
+and asserts each one is rejected.
+
 ## How traceability works
 
 - **CSV rows** (`financials.csv`): every row has value, units, period,
@@ -116,6 +127,10 @@ checks both copies against the same sample sentences.
   - the brief uses investment-view words (buy, sell, price target, ...)
     outside verbatim quotes;
   - a source is missing from the retrieval log or cache;
+  - the "8-Ks scanned" list does not match the manifest, disagrees with the
+    cached EDGAR filing history about any form, date or item number, skips
+    a more recent 8-K, lists the same filing twice, or carries a URL that
+    does not belong to the accession beside it;
   - the contact email appears in any file (when the variable is set).
 
 ## Limits (also listed in each review.md)
