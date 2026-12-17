@@ -42,7 +42,7 @@ a{color:inherit}
 button,input,select{font-family:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:-999px;top:0;z-index:99;background:var(--bg);padding:12px 18px;border:1px solid var(--line)}
+.skip{position:fixed;left:-999px;top:0;z-index:99;background:var(--bg);padding:12px 18px;border:1px solid var(--line);display:inline-flex;align-items:center;min-height:44px}
 .skip:focus{left:12px;top:12px}
 
 /* ---------- header ---------- */
@@ -210,25 +210,64 @@ td.tk{font-weight:500;letter-spacing:.03em}
 .kv{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
 .kv span:first-child{color:var(--dim)}
 
+/* a shortcut between the controls and the results, where they are stacked */
+.jump{display:none}
+
 /* ---------- narrow screens ---------- */
 @media(max-width:1180px){
   body{height:auto;min-height:0;overflow:auto;grid-template-rows:auto auto}
-  header{position:sticky;top:0;z-index:20;flex-wrap:wrap;height:auto;padding:10px 14px;gap:10px}
-  .hstats{margin-left:0;order:3;width:100%}
-  .hstat{flex:1}
+  header{position:sticky;top:0;z-index:20;flex-wrap:wrap;height:auto;padding:8px 14px;gap:8px 12px}
+  .brand{flex:0 1 auto}
+  .home{margin-left:auto;order:2;min-height:44px;padding:0 14px}
+  .tagwarn{order:3}
+  .hstats{margin-left:0;order:4;width:100%}
+  .hstat{flex:1;padding:4px 8px;min-width:0}
+  .hstat i{font-size:10px;letter-spacing:.1em}
+  .hstat b{font-size:15px}
   .app{grid-template-columns:1fr}
   .stage{order:-1;height:66vh;min-height:430px}
-  .rail,.panel{overflow:visible}
+  .rail,.panel{overflow:visible;scroll-margin-top:104px}
   .panel{border-top:1px solid var(--line)}
   .tabs{position:static}
+
+  /* a finger is blunter than a cursor, and small print is harder held at arm's length */
+  .step{padding:13px 12px}
+  .step span{font-size:13px}
+  .step small,.cl header small{font-size:10.5px}
+  .step u{width:22px;height:22px;font-size:11px}
+  .seg button{min-height:44px;font-size:11px}
+  .seg.sm button{font-size:10.5px;padding:9px 3px}
+  select{min-height:44px;font-size:13px}
+  input[type=range]{height:44px}
+  label.fld,.grp h2,.sect{font-size:11px}
+  .hint,.note,.chartbox p{font-size:12px;line-height:1.6}
+  .legend div,.kv{font-size:11.5px}
+  .clm i,.dg i,.cl header small{font-size:9.5px}
+  th{font-size:9.5px}
+  td{font-size:12px;padding:9px 6px}
+  .stagebar{font-size:11.5px}
+  .jump{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;
+    border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);
+    font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  }
+  .jump:hover{border-color:var(--text);color:var(--text)}
+  .jump--up{margin:14px 16px 0}
 }
 @media(max-width:640px){
+  /* On a phone a sticky header costs a fifth of the screen for the whole
+     page. The step buttons carry their own counters, so let it scroll away. */
+  header{position:static}
+  .rail,.panel{scroll-margin-top:12px}
   .brand span{display:none}
   .stage{height:58vh;min-height:360px}
   .clm{grid-template-columns:1fr 1fr}
   .clm div:nth-child(2){border-right:0}
   .grp{padding:14px}
   .pane{padding:14px 12px 24px}
+  .brand h1{font-size:15px;letter-spacing:.1em}
+  .tagwarn{font-size:9.5px;padding:5px 8px;letter-spacing:.11em}
+  .home{font-size:10.5px;padding:0 11px}
 }
 @media(prefers-reduced-motion:reduce){
   .step,.seg button,.tabs button,.home{transition:none}
@@ -268,6 +307,7 @@ td.tk{font-weight:500;letter-spacing:.03em}
         <button class="step go" id="bauto" style="margin:0;justify-content:center"><span id="bautot">Auto-converge</span></button>
         <button class="step" id="breset" style="margin:0;justify-content:center"><span>Reset</span></button>
       </div>
+      <a class="jump" href="#panel">Peer groups &darr;</a>
       <div style="margin-top:12px">
         <label class="fld" for="speed">Auto speed</label>
         <div class="seg sm" role="group" id="speedg">
@@ -357,11 +397,12 @@ td.tk{font-weight:500;letter-spacing:.03em}
   </section>
 
   <!-- ============ right: the analytical panel ============ -->
-  <section class="panel" aria-label="Analysis">
+  <section class="panel" id="panel" aria-label="Analysis">
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-comps" aria-controls="pane-comps" aria-selected="true">IB valuation output</button>
       <button role="tab" id="tab-diag" aria-controls="pane-diag" aria-selected="false">Algorithm diagnostics</button>
     </div>
+    <a class="jump jump--up" href="#rail">&uarr; Back to the controls</a>
 
     <div class="pane" id="pane-comps" role="tabpanel" aria-labelledby="tab-comps">
       <div id="clusters"></div>
@@ -1031,15 +1072,23 @@ function drawTip(){
   for(i = 0; i < lines.length; i++) w = Math.max(w, ctx.measureText(lines[i]).width);
   w += 20;
   var h = lines.length * 14 + 14;
-  var bx = Math.min(W - M.r - w, Math.max(M.l, x + 16)), by = Math.min(H - M.b - h, Math.max(M.t, y - h / 2));
+  /* Keep the whole card on the canvas, not just inside the plot box: on a
+     narrow phone the card can be wider than the plotting area. */
+  var bx = x + 16;
+  if(bx + w > W - 4) bx = x - 16 - w;      /* no room on the right: go left of the dot */
+  bx = Math.max(4, Math.min(W - w - 4, bx));
+  var by = Math.max(4, Math.min(H - h - 4, y - h / 2));
   ctx.save();
+  /* drawAxes leaves textAlign centred, and these lines are set from the left */
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = INK.tipBg;
   ctx.strokeStyle = S.labels ? PAL[S.labels[S.hover]] : INK.line;
   ctx.lineWidth = 1;
   roundRect(bx, by, w, h, 5);
   ctx.fill(); ctx.stroke();
   for(i = 0; i < lines.length; i++){
-    ctx.fillStyle = i === 0 ? INK.ink : (i === 1 ? INK.tipDim : INK.tipText);
+    ctx.fillStyle = i === 0 ? INK.foam : (i === 1 ? INK.tipDim : INK.tipText);
     ctx.font = (i === 0 ? '500 11px ' : '10.5px ') + mono();
     ctx.fillText(lines[i], bx + 10, by + 18 + i * 14);
   }
@@ -1357,6 +1406,18 @@ function refresh(){
 function say(msg){ document.getElementById('live').textContent = msg; }
 function writeSummary(){
   var info = clusterInfo();
+  var ax = AXES[S.axes];
+  plot.setAttribute('aria-label',
+    'Scatter plot of ' + DATA.length + ' companies. Horizontal axis ' + ax.xl
+    + ', vertical axis ' + ax.yl + '. '
+    + (info.length
+        ? info.map(function(c){
+            return 'Peer group ' + (c.j + 1) + ' holds ' + c.n + ' compan'
+              + (c.n === 1 ? 'y' : 'ies')
+              + (c.medV === null ? '' : ' at a median of ' + c.medV.toFixed(1) + ' times');
+          }).join('. ') + '.'
+        : 'No peer groups formed yet.')
+    + ' The full membership follows this plot.');
   document.getElementById('summary').textContent = info.length
     ? 'Peer groups: ' + info.map(function(c){
         return 'Group ' + (c.j + 1) + ', ' + c.n + ' companies, median EV/EBITDA '
@@ -1433,20 +1494,47 @@ document.getElementById('pickcancel').onclick = function(){
 });
 
 /* plot interaction */
-plot.addEventListener('pointermove', function(e){
-  var r = plot.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  var ax = AXES[S.axes], best = -1, bd = 18 * 18, i;
+/* Which company is under a given screen point, or -1. */
+function nearestAt(clientX, clientY, reach){
+  var r = plot.getBoundingClientRect(), mx = clientX - r.left, my = clientY - r.top;
+  var ax = AXES[S.axes], best = -1, bd = reach * reach, i;
   for(i = 0; i < DATA.length; i++){
     var dx = px(DATA[i][ax.x]) - mx, dy = py(DATA[i][ax.y]) - my, d = dx * dx + dy * dy;
     if(d < bd){ bd = d; best = i; }
   }
+  return best;
+}
+/* There is no hovering on a touch screen: a finger is either down or gone.
+   So a tap selects a company and it stays selected until the next tap, and
+   the finger lifting is not treated as the pointer leaving the plot. */
+var touching = false;
+plot.addEventListener('pointermove', function(e){
+  if(e.pointerType === 'touch'){ touching = true; return; }
+  touching = false;
+  var best = nearestAt(e.clientX, e.clientY, 18);
   if(best !== S.hover){
     S.hover = best;
     plot.style.cursor = S.pick ? 'crosshair' : (best >= 0 ? 'pointer' : 'default');
     renderComps();
   }
 });
-plot.addEventListener('pointerleave', function(){ S.hover = -1; renderComps(); });
+plot.addEventListener('pointerdown', function(e){
+  if(e.pointerType !== 'touch') return;
+  touching = true;
+  if(S.pick) return;                       /* a tap is placing the M&A target instead */
+  var best = nearestAt(e.clientX, e.clientY, 26);   /* fingers need a wider reach */
+  if(best !== S.hover){
+    S.hover = best;
+    renderComps();
+    if(best >= 0) say(DATA[best].t + ', ' + DATA[best].n + ', EV/EBITDA '
+      + DATA[best].v.toFixed(1) + ' times'
+      + (S.labels ? ', peer group ' + (S.labels[best] + 1) : '') + '.');
+  }
+});
+plot.addEventListener('pointerleave', function(){
+  if(touching) return;
+  S.hover = -1; renderComps();
+});
 plot.addEventListener('click', function(e){
   if(!S.pick) return;
   var r = plot.getBoundingClientRect();
@@ -1459,10 +1547,14 @@ plot.addEventListener('click', function(e){
   refresh();
 });
 document.getElementById('spreads').addEventListener('pointerover', function(e){
+  if(e.pointerType === 'touch'){ touching = true; }
   var tr = e.target.closest('tr[data-i]');
   if(tr){ S.hover = +tr.dataset.i; }
 });
-document.getElementById('spreads').addEventListener('pointerleave', function(){ S.hover = -1; });
+document.getElementById('spreads').addEventListener('pointerleave', function(){
+  if(touching) return;
+  S.hover = -1;
+});
 
 /* small helpers for the segmented controls */
 function seg(id, fn){
