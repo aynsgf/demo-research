@@ -6,23 +6,30 @@
 <title>CompsCluster — algorithmic peer group &amp; valuation visualizer</title>
 <meta name="description" content="K-Means clustering written from scratch, applied to a comparable companies analysis. Step through the algorithm, change the distance metric and watch peer groups form.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
 <style>
 :root{
-  --bg:#0B0D12;
-  --panel:#131722;
-  --panel-2:#171C2A;
-  --line:#242B3D;
-  --line-soft:#1B2130;
-  --text:#E8ECF5;
-  --muted:#8A93A8;
-  --dim:#5E677C;
-  --c0:#F43F5E; --c1:#8B5CF6; --c2:#06B6D4; --c3:#10B981; --c4:#F59E0B; --c5:#3B82F6;
+  --bg:#F5EEE3;
+  --panel:#EDE3D4;
+  --panel-2:#E5D8C4;
+  --line:#D0BFA6;
+  --line-soft:#DFD2BC;
+  --text:#231710;
+  --muted:#6A5847;
+  --dim:#9A8670;
+  --amber:#A8703A;
+  --foam:#F3E7D2;
+  --pos:#19624A;
+  --neg:#8F3526;
+  --c0:#B4304A; --c1:#6D4A9E; --c2:#1A6E7E; --c3:#1E6B4E; --c4:#9A6214; --c5:#2F5BA8;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -33,31 +40,39 @@ body{
 }
 a{color:inherit}
 button,input,select{font-family:inherit;color:inherit}
-:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px;border-radius:2px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:-999px;top:0;z-index:99;background:var(--panel);padding:12px 18px;border:1px solid var(--line)}
+.skip{position:fixed;left:-999px;top:0;z-index:99;background:var(--bg);padding:12px 18px;border:1px solid var(--line)}
 .skip:focus{left:12px;top:12px}
 
 /* ---------- header ---------- */
 header{
   display:flex;align-items:center;gap:18px;padding:0 20px;height:58px;
-  background:linear-gradient(180deg,#141927,#0E121B);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#F8F2E9,#F0E7DA);border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:baseline;gap:11px;min-width:0}
-.brand h1{margin:0;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand h1{
+  margin:0;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.13em;
+  text-transform:uppercase;white-space:nowrap;
+}
+.brand h1 i{font-style:italic;font-weight:400}
 .brand span{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
 .tagwarn{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:#FBBF24;border:1px solid rgba(251,191,36,.34);background:rgba(251,191,36,.07);
+  color:#845213;border:1px solid rgba(154,98,20,.4);background:rgba(154,98,20,.09);
   padding:5px 9px;border-radius:3px;white-space:nowrap;
 }
 .hstats{margin-left:auto;display:flex;gap:0;align-items:stretch;border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.hstat{padding:6px 14px;background:var(--panel);border-right:1px solid var(--line)}
+.hstat{padding:5px 14px;background:var(--panel);border-right:1px solid var(--line)}
 .hstat:last-child{border-right:0}
 .hstat i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.hstat b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;margin-top:3px;letter-spacing:.02em}
-.home{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:0 8px;display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:4px}
-.home:hover{color:var(--text)}
+.hstat b{display:block;font-family:var(--serif);font-weight:700;font-size:16px;margin-top:1px;letter-spacing:0}
+.home{
+  font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-decoration:none;
+  white-space:nowrap;padding:0 14px;display:inline-flex;align-items:center;min-height:40px;
+  border:1px solid var(--line);border-radius:999px;transition:.2s;
+}
+.home:hover{color:var(--text);border-color:var(--text)}
 
 /* ---------- three columns ---------- */
 .app{display:grid;grid-template-columns:270px minmax(0,1fr) 384px;gap:1px;background:var(--line-soft);min-height:0}
@@ -77,21 +92,21 @@ header{
   background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:10px 12px;margin-bottom:7px;
   transition:border-color .16s,background .16s,transform .1s;
 }
-.step:hover:not(:disabled){border-color:#3A4660;background:var(--panel-2)}
+.step:hover:not(:disabled){border-color:var(--muted);background:var(--panel-2)}
 .step:active:not(:disabled){transform:translateY(1px)}
-.step:disabled{opacity:.34;cursor:not-allowed}
+.step:disabled{opacity:.42;cursor:not-allowed}
 .step u{
   text-decoration:none;font-family:var(--mono);font-size:10px;color:var(--dim);
   border:1px solid var(--line);border-radius:3px;width:19px;height:19px;
   display:grid;place-items:center;flex:0 0 auto;
 }
-.step.on u{color:var(--bg);background:#7DD3FC;border-color:#7DD3FC}
+.step.on u{color:var(--foam);background:var(--amber);border-color:var(--amber)}
 .step span{font-size:12px;letter-spacing:.01em}
 .step small{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.step.go{background:rgba(125,211,252,.1);border-color:rgba(125,211,252,.4)}
-.step.go span{color:#BAE6FD}
-.step.stop{background:rgba(244,63,94,.11);border-color:rgba(244,63,94,.42)}
-.step.stop span{color:#FDA4AF}
+.step.go{background:rgba(168,112,58,.12);border-color:rgba(168,112,58,.46)}
+.step.go span{color:#7A4E1F}
+.step.stop{background:rgba(143,53,38,.1);border-color:rgba(143,53,38,.4)}
+.step.stop span{color:var(--neg)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel)}
 .seg button{
@@ -100,7 +115,7 @@ header{
 }
 .seg button+button{border-left:1px solid var(--line)}
 .seg button:hover{color:var(--text);background:var(--panel-2)}
-.seg button[aria-pressed="true"]{background:#293349;color:#fff}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--foam)}
 .seg.sm button{font-size:9.5px;padding:7px 3px}
 label.fld{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
 select{
@@ -108,8 +123,8 @@ select{
   padding:9px 10px;font-size:11.5px;min-height:38px;cursor:pointer;
 }
 .krow{display:flex;align-items:center;gap:12px}
-input[type=range]{flex:1;accent-color:#7DD3FC;height:40px;cursor:pointer}
-.kval{font-family:var(--mono);font-size:17px;font-weight:500;width:18px;text-align:right}
+input[type=range]{flex:1;accent-color:var(--amber);height:40px;cursor:pointer}
+.kval{font-family:var(--serif);font-weight:700;font-size:20px;width:20px;text-align:right}
 .hint{font-size:10.5px;line-height:1.55;color:var(--dim);margin:9px 0 0}
 .hint b{color:var(--muted);font-weight:500}
 .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:4px}
@@ -127,20 +142,20 @@ input[type=range]{flex:1;accent-color:#7DD3FC;height:40px;cursor:pointer}
   padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
 }
 .phase i{width:6px;height:6px;border-radius:50%;background:var(--dim);font-style:normal}
-.phase.run i{background:#7DD3FC;animation:bl 1.1s infinite}
-.phase.done i{background:#10B981}
+.phase.run i{background:var(--amber);animation:bl 1.1s infinite}
+.phase.done i{background:var(--pos)}
 @keyframes bl{50%{opacity:.25}}
 .canvasbox{position:relative;flex:1;min-height:0}
 #plot{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #plot.pick{cursor:crosshair}
 .pickbar{
   position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:2;
-  background:rgba(19,23,34,.94);border:1px solid rgba(125,211,252,.45);border-radius:999px;
-  padding:9px 16px;font-size:11px;color:#BAE6FD;display:none;align-items:center;gap:10px;
+  background:rgba(35,23,16,.93);border:1px solid rgba(168,112,58,.6);border-radius:999px;
+  padding:9px 16px;font-size:11px;color:var(--foam);display:none;align-items:center;gap:10px;
   backdrop-filter:blur(6px);
 }
 .pickbar.on{display:flex}
-.pickbar button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:11px;text-decoration:underline;padding:4px}
+.pickbar button{background:none;border:0;color:#D6C3A8;cursor:pointer;font-size:11px;text-decoration:underline;padding:4px}
 
 /* ---------- right panel ---------- */
 .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
@@ -149,7 +164,7 @@ input[type=range]{flex:1;accent-color:#7DD3FC;height:40px;cursor:pointer}
   font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);transition:.18s;min-height:44px;
 }
 .tabs button:hover{color:var(--muted)}
-.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:#7DD3FC}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--amber)}
 .pane{padding:16px 16px 28px}
 .pane[hidden]{display:none}
 .cl{
@@ -157,13 +172,13 @@ input[type=range]{flex:1;accent-color:#7DD3FC;height:40px;cursor:pointer}
   border-left-width:3px;
 }
 .cl header{display:flex;align-items:center;gap:9px;padding:11px 13px;height:auto;background:none;border:0}
-.cl header b{font-size:12px;font-weight:500}
+.cl header b{font-family:var(--serif);font-size:14px;font-weight:700}
 .cl header small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--dim)}
 .clm{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line-soft)}
 .clm div{padding:9px 13px;border-right:1px solid var(--line-soft)}
 .clm div:last-child{border-right:0}
 .clm i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
-.clm b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;margin-top:4px}
+.clm b{display:block;font-family:var(--serif);font-weight:700;font-size:16px;margin-top:2px}
 .sect{margin:20px 0 10px;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 table{width:100%;border-collapse:collapse;font-size:11.5px}
 th{
@@ -173,23 +188,23 @@ th{
 th.r,td.r{text-align:right}
 td{padding:7px 6px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px}
 tbody tr:hover{background:var(--panel)}
-tbody tr.hi{background:rgba(125,211,252,.09)}
+tbody tr.hi{background:rgba(168,112,58,.15)}
 td.tk{font-weight:500;letter-spacing:.03em}
 .cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
-.disc{color:#34D399}.prem{color:#FB7185}
+.disc{color:var(--pos)}.prem{color:var(--neg)}
 .flag{
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;border:1px solid rgba(52,211,153,.4);
-  color:#34D399;border-radius:3px;padding:1px 5px;margin-left:6px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;border:1px solid rgba(25,98,74,.45);
+  color:var(--pos);border-radius:3px;padding:1px 5px;margin-left:6px;
 }
-.tgtrow{background:rgba(125,211,252,.08)}
+.tgtrow{background:rgba(168,112,58,.13)}
 .note{font-size:10.5px;line-height:1.6;color:var(--dim);margin:14px 0 0;border-top:1px solid var(--line-soft);padding-top:12px}
 .note b{color:var(--muted);font-weight:500}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
 .dg div{background:var(--panel);padding:11px 13px}
 .dg i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
-.dg b{display:block;font-family:var(--mono);font-weight:500;font-size:14px;margin-top:4px}
+.dg b{display:block;font-family:var(--serif);font-weight:700;font-size:17px;margin-top:2px}
 .chartbox{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:12px;margin-bottom:14px}
-.chartbox h3{margin:0 0 2px;font-size:11px;font-weight:500}
+.chartbox h3{margin:0 0 2px;font-family:var(--serif);font-size:13px;font-weight:700}
 .chartbox p{margin:0 0 10px;font-size:10px;color:var(--dim);line-height:1.5}
 .chartbox canvas{display:block;width:100%;height:118px}
 .kv{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
@@ -216,7 +231,7 @@ td.tk{font-weight:500;letter-spacing:.03em}
   .pane{padding:14px 12px 24px}
 }
 @media(prefers-reduced-motion:reduce){
-  .step,.seg button,.tabs button{transition:none}
+  .step,.seg button,.tabs button,.home{transition:none}
   .phase.run i{animation:none}
 }
 </style>
@@ -226,7 +241,7 @@ td.tk{font-weight:500;letter-spacing:.03em}
 
 <header>
   <div class="brand">
-    <h1>CompsCluster</h1>
+    <h1>Comps<i>Cluster</i></h1>
     <span>K-Means from scratch · comparable companies analysis</span>
   </div>
   <span class="tagwarn" title="The financial metrics in this app are invented for the demonstration.">Illustrative data</span>
@@ -447,7 +462,15 @@ var DATA = [
   {t:'DHR',  n:'Danaher',         s:3, g: 4.4, m:29.8, v:19.2, c:186}
 ];
 var SECTORS = ['Enterprise SaaS','Semiconductors','Consumer Retail','Industrials / Healthcare'];
-var PAL = ['#F43F5E','#8B5CF6','#06B6D4','#10B981','#F59E0B','#3B82F6'];
+var PAL = ['#B4304A','#6D4A9E','#1A6E7E','#1E6B4E','#9A6214','#2F5BA8'];
+/* Everything the canvases draw with, named in one place so the page and
+   the plots cannot drift apart. */
+var INK = {
+  ink:'#231710', muted:'#6A5847', dim:'#9A8670', cream:'#F5EEE3', foam:'#F3E7D2',
+  amber:'#A8703A', violet:'#6D4A9E', pos:'#19624A', neg:'#8F3526',
+  grid:'rgba(35,23,16,0.075)', line:'#D0BFA6', label:'rgba(35,23,16,0.62)',
+  tipBg:'rgba(35,23,16,0.95)', tipDim:'#C7B399', tipText:'rgba(243,231,210,0.85)'
+};
 
 var AXES = [
   {x:'g', y:'v', xl:'Revenue growth YoY (%)', yl:'EV / EBITDA (x)',    xu:'%', yu:'x'},
@@ -643,6 +666,9 @@ function doInit(){
     : seedRandom(WORK, S.k, rnd);
   S.labels = null; S.prevLabels = null; S.iter = 0; S.history = []; S.moved = null;
   S.phase = 'seeded'; S.lines = 0;
+  /* Re-seeding can change k, so drop any update animation still in flight:
+     its from/to arrays are the old length. */
+  S.anim = { t: 1, from: null, to: null, start: 0, dur: 520 };
   say('Centroids placed with ' + (S.seedMode === 'kpp' ? 'K-Means++' : 'random seeding') + '.');
   refresh();
 }
@@ -824,7 +850,7 @@ function drawRegions(){
           if(d < best){ best = d; bi = j; }
         }
         var o = (yi * pw + xi) * 4, col = rgb[bi];
-        data[o] = col[0]; data[o + 1] = col[1]; data[o + 2] = col[2]; data[o + 3] = 30;
+        data[o] = col[0]; data[o + 1] = col[1]; data[o + 2] = col[2]; data[o + 3] = 34;
       }
     }
     vctx.putImageData(img, 0, 0);
@@ -840,8 +866,8 @@ function hexToRgb(h){
 
 function drawAxes(){
   var ax = AXES[S.axes], i;
-  ctx.strokeStyle = 'rgba(255,255,255,0.055)';
-  ctx.fillStyle = '#5E677C';
+  ctx.strokeStyle = INK.grid;
+  ctx.fillStyle = INK.dim;
   ctx.font = '10px ' + mono();
   ctx.lineWidth = 1;
   for(i = 0; i <= 5; i++){
@@ -856,7 +882,7 @@ function drawAxes(){
     ctx.textAlign = 'right';
     ctx.fillText(tick(w, ax.yu), M.l - 10, y + 3.5);
   }
-  ctx.fillStyle = '#8A93A8';
+  ctx.fillStyle = INK.muted;
   ctx.font = '500 10px ' + sans();
   ctx.textAlign = 'center';
   ctx.fillText(ax.xl.toUpperCase(), M.l + (W - M.l - M.r) / 2, H - 12);
@@ -895,7 +921,7 @@ function drawLines(){
 /* During the update animation the drawn centroid lags behind the real one. */
 function centroidNow(j){
   var a = S.anim;
-  if(a.t >= 1 || !a.from) return S.centroids[j];
+  if(a.t >= 1 || !a.from || !a.from[j] || !a.to[j]) return S.centroids[j];
   var e = a.t < 0.5 ? 4 * a.t * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 3) / 2;   /* ease in-out */
   return [a.from[j][0] + (a.to[j][0] - a.from[j][0]) * e,
           a.from[j][1] + (a.to[j][1] - a.from[j][1]) * e];
@@ -906,14 +932,14 @@ function drawPoints(){
   for(i = 0; i < DATA.length; i++){
     var d = DATA[i], x = px(d[ax.x]), y = py(d[ax.y]), r = radius(d.c);
     var lab = S.labels ? S.labels[i] : -1;
-    var col = lab >= 0 ? PAL[lab] : '#5E677C';
+    var col = lab >= 0 ? PAL[lab] : INK.dim;
     var on = S.hover === i;
     ctx.beginPath();
     ctx.arc(x, y, r + (on ? 2.5 : 0), 0, 6.2832);
     ctx.fillStyle = col + (lab >= 0 ? 'd9' : '66');
     ctx.fill();
     ctx.lineWidth = on ? 2 : 1;
-    ctx.strokeStyle = on ? '#fff' : col;
+    ctx.strokeStyle = on ? INK.ink : col;
     ctx.stroke();
     /* ticker labels, skipped where they would collide */
     var tx = x + r + 4, ty = y + 3.2;
@@ -926,7 +952,12 @@ function drawPoints(){
     }
     if(!clash || on){
       placed.push(box);
-      ctx.fillStyle = on ? '#fff' : 'rgba(232,236,245,0.5)';
+      /* a cream halo, so a label stays readable where it lands on a dot */
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(245,238,227,0.9)';
+      ctx.strokeText(d.t, tx, ty);
+      ctx.fillStyle = on ? INK.ink : INK.label;
       ctx.fillText(d.t, tx, ty);
     }
   }
@@ -958,7 +989,7 @@ function drawCentroids(){
 function drawTarget(){
   if(!S.target) return;
   var x = px(S.target.x), y = py(S.target.y), cl = targetCluster();
-  var col = cl === null ? '#E8ECF5' : PAL[cl];
+  var col = cl === null ? INK.ink : PAL[cl];
   ctx.save();
   if(cl !== null && S.centroids){
     var c = destandardize(centroidNow(cl), ST, S.zscore);
@@ -971,12 +1002,12 @@ function drawTarget(){
   ctx.translate(x, y);
   ctx.rotate(Math.PI / 4);
   ctx.fillStyle = col;
-  ctx.strokeStyle = '#fff';
+  ctx.strokeStyle = INK.cream;
   ctx.lineWidth = 1.6;
   ctx.fillRect(-7, -7, 14, 14);
   ctx.strokeRect(-7, -7, 14, 14);
   ctx.rotate(-Math.PI / 4);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = INK.ink;
   ctx.font = '500 10px ' + mono();
   ctx.textAlign = 'center';
   ctx.fillText('TARGET CO', 0, -15);
@@ -1002,13 +1033,13 @@ function drawTip(){
   var h = lines.length * 14 + 14;
   var bx = Math.min(W - M.r - w, Math.max(M.l, x + 16)), by = Math.min(H - M.b - h, Math.max(M.t, y - h / 2));
   ctx.save();
-  ctx.fillStyle = 'rgba(11,13,18,0.95)';
-  ctx.strokeStyle = S.labels ? PAL[S.labels[S.hover]] : '#242B3D';
+  ctx.fillStyle = INK.tipBg;
+  ctx.strokeStyle = S.labels ? PAL[S.labels[S.hover]] : INK.line;
   ctx.lineWidth = 1;
   roundRect(bx, by, w, h, 5);
   ctx.fill(); ctx.stroke();
   for(i = 0; i < lines.length; i++){
-    ctx.fillStyle = i === 0 ? '#fff' : (i === 1 ? '#8A93A8' : 'rgba(232,236,245,0.82)');
+    ctx.fillStyle = i === 0 ? INK.ink : (i === 1 ? INK.tipDim : INK.tipText);
     ctx.font = (i === 0 ? '500 11px ' : '10.5px ') + mono();
     ctx.fillText(lines[i], bx + 10, by + 18 + i * 14);
   }
@@ -1064,7 +1095,7 @@ function drawSpark(){
   var cv = document.getElementById('spark'), g = smallChart(cv), c = g.c;
   var h = S.history, pad = { l: 42, r: 8, t: 10, b: 20 };
   if(h.length < 2){
-    c.fillStyle = '#5E677C'; c.font = '10px ' + mono(); c.textAlign = 'center';
+    c.fillStyle = INK.dim; c.font = '10px ' + mono(); c.textAlign = 'center';
     c.fillText('Run a step to start the series', g.w / 2, g.h / 2);
     return;
   }
@@ -1072,18 +1103,18 @@ function drawSpark(){
   var span = (max - min) || 1;
   var X = function(i){ return pad.l + i / (h.length - 1) * (g.w - pad.l - pad.r); };
   var Y = function(v){ return pad.t + (1 - (v - min) / span) * (g.h - pad.t - pad.b); };
-  c.strokeStyle = 'rgba(255,255,255,0.07)';
+  c.strokeStyle = INK.grid;
   c.lineWidth = 1;
   [0, 0.5, 1].forEach(function(f){
     var y = Math.round(pad.t + f * (g.h - pad.t - pad.b)) + 0.5;
     c.beginPath(); c.moveTo(pad.l, y); c.lineTo(g.w - pad.r, y); c.stroke();
   });
-  c.fillStyle = '#5E677C'; c.font = '9px ' + mono(); c.textAlign = 'right';
+  c.fillStyle = INK.dim; c.font = '9px ' + mono(); c.textAlign = 'right';
   c.fillText(fmt(max), pad.l - 6, pad.t + 4);
   c.fillText(fmt(min), pad.l - 6, g.h - pad.b + 4);
   var grd = c.createLinearGradient(0, pad.t, 0, g.h - pad.b);
-  grd.addColorStop(0, 'rgba(125,211,252,0.26)');
-  grd.addColorStop(1, 'rgba(125,211,252,0)');
+  grd.addColorStop(0, 'rgba(168,112,58,0.30)');
+  grd.addColorStop(1, 'rgba(168,112,58,0)');
   c.beginPath();
   c.moveTo(X(0), Y(h[0]));
   h.forEach(function(v, i){ c.lineTo(X(i), Y(v)); });
@@ -1091,12 +1122,12 @@ function drawSpark(){
   c.closePath(); c.fillStyle = grd; c.fill();
   c.beginPath();
   h.forEach(function(v, i){ i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v)); });
-  c.strokeStyle = '#7DD3FC'; c.lineWidth = 1.6; c.stroke();
+  c.strokeStyle = INK.amber; c.lineWidth = 1.6; c.stroke();
   h.forEach(function(v, i){
     c.beginPath(); c.arc(X(i), Y(v), i === h.length - 1 ? 3 : 1.8, 0, 6.2832);
-    c.fillStyle = i === h.length - 1 ? '#fff' : '#7DD3FC'; c.fill();
+    c.fillStyle = i === h.length - 1 ? INK.ink : INK.amber; c.fill();
   });
-  c.fillStyle = '#5E677C'; c.font = '9px ' + mono();
+  c.fillStyle = INK.dim; c.font = '9px ' + mono();
   c.textAlign = 'left';  c.fillText('step 1', X(0) - 4, g.h - 6);
   c.textAlign = 'right'; c.fillText('step ' + h.length, X(h.length - 1) + 4, g.h - 6);
 }
@@ -1119,25 +1150,25 @@ function drawElbow(){
   var max = Math.max.apply(null, e), min = 0, span = max - min || 1;
   var X = function(i){ return pad.l + i / 5 * (g.w - pad.l - pad.r); };
   var Y = function(v){ return pad.t + (1 - (v - min) / span) * (g.h - pad.t - pad.b); };
-  c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
+  c.strokeStyle = INK.grid; c.lineWidth = 1;
   [0, 0.5, 1].forEach(function(f){
     var y = Math.round(pad.t + f * (g.h - pad.t - pad.b)) + 0.5;
     c.beginPath(); c.moveTo(pad.l, y); c.lineTo(g.w - pad.r, y); c.stroke();
   });
   c.beginPath();
   e.forEach(function(v, i){ i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v)); });
-  c.strokeStyle = '#8B5CF6'; c.lineWidth = 1.8; c.stroke();
+  c.strokeStyle = INK.violet; c.lineWidth = 1.8; c.stroke();
   e.forEach(function(v, i){
     var cur = (i + 1) === S.k;
     c.beginPath(); c.arc(X(i), Y(v), cur ? 4.5 : 2.6, 0, 6.2832);
-    c.fillStyle = cur ? '#fff' : '#8B5CF6'; c.fill();
-    if(cur){ c.strokeStyle = '#8B5CF6'; c.lineWidth = 2; c.stroke(); }
-    c.fillStyle = cur ? '#fff' : '#5E677C';
+    c.fillStyle = cur ? INK.ink : INK.violet; c.fill();
+    if(cur){ c.strokeStyle = INK.violet; c.lineWidth = 2; c.stroke(); }
+    c.fillStyle = cur ? INK.ink : INK.dim;
     c.font = (cur ? '500 9px ' : '9px ') + mono();
     c.textAlign = i === 0 ? 'left' : (i === 5 ? 'right' : 'center');
     c.fillText('k=' + (i + 1), X(i) + (i === 0 ? -4 : (i === 5 ? 6 : 0)), g.h - 6);
   });
-  c.fillStyle = '#5E677C'; c.font = '9px ' + mono(); c.textAlign = 'right';
+  c.fillStyle = INK.dim; c.font = '9px ' + mono(); c.textAlign = 'right';
   c.fillText(fmt(max), pad.l - 6, pad.t + 4);
   c.fillText('0', pad.l - 6, g.h - pad.b + 4);
 }
@@ -1158,7 +1189,7 @@ function renderComps(){
   if(!info.length){
     host.innerHTML = '<p class="hint" style="margin:0">Run <b>Initialize</b> then <b>Assign</b> to form the peer groups. '
       + 'Until the algorithm has assigned the companies there are no clusters to take medians of.</p>';
-    body.innerHTML = '<tr><td colspan="4" style="color:#5E677C">No assignment yet</td></tr>';
+    body.innerHTML = '<tr><td colspan="4" style="color:#9A8670">No assignment yet</td></tr>';
     document.getElementById('comps-note').innerHTML = '';
     return;
   }
@@ -1234,7 +1265,7 @@ function renderDiag(){
       '<div class="kv"><span>This run (seed #' + S.seed + ')</span><span>' + (last === null ? '—' : fmt(last)) + '</span></div>'
     + '<div class="kv"><span>Best of 6 restarts at k=' + S.k + '</span><span>' + (bestAtK === null ? '—' : fmt(bestAtK)) + '</span></div>'
     + '<div class="kv"><span>Gap</span><span style="color:'
-        + (gap === null ? '#5E677C' : (gap > 1 ? '#FB7185' : '#34D399')) + '">'
+        + (gap === null ? INK.dim : (gap > 1 ? INK.neg : INK.pos)) + '">'
         + (gap === null ? '—' : (gap > 0 ? '+' : '') + gap.toFixed(1) + '%') + '</span></div>'
     + '<p class="hint" style="margin-top:8px">'
       + (gap !== null && gap > 1
